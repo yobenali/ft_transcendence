@@ -10,9 +10,10 @@ export class UserController {
     constructor(private readonly userService: UserService){}
 
  @Get('me')
- getUserData(@GetUser() req: Request){
-    const token = req.cookies;
-    console.log(token);
+ getUserData(@GetUser() req){
+   //  const token = req.cookies;
+   const r : Request = req;
+    console.log(r.headers.cookie);
     
     return '1234';
  }
