@@ -10,7 +10,7 @@ const App = () => {
     <Router>
       <Routes>
         <Route path="/login" Component={login} />
-        <Route path="/game" Component={Game} />
+        <Route path="/game" element={<Game/>} />
         <Route path="/auth/42/callback" Component={Callback} />
       </Routes>
     </Router>

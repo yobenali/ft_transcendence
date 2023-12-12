@@ -5,9 +5,12 @@ import { UserService } from './user.service';
 import { JwtModule } from '@nestjs/jwt';
 
 @Module({
-  imports: [JwtModule.register({
-    secret: 'lmodpas'
-  })],
+  imports: [
+        // {
+    // provide: APP_GUARD,
+    // useClass: AtGuard
+  // }
+  ],
   controllers: [UserController],
   providers: [PrismaService, UserService],
 })

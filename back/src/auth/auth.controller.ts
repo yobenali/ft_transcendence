@@ -13,46 +13,14 @@ export class AuthController {
   @UseGuards(AuthGuard('42'))
   @Get('42')
   fortyTwoAuth() {
+    console.log("aezaze");
     // This route will initiate the 42 authentication process
   }
 
   @UseGuards(AuthGuard('42'))
   @Get('42/callback')
  async fortyTwoAuthCallback(@Req() req: Request, @Res() res: Response) :Promise<void>{
-  // try{
-    // console.log("img d si l user:", req['image']);
 
-      // const user = req;
-      // const code = req.query.code as string;
-      // console.log("-->",code);
-
-      // console.log("--",user);
-      
-      //   res.cookie('X-Access-Token', user['token'], {httpOnly: true});
-      //   res.cookie('X-Refresh-Token', user['rfsh'], {
-      //     httpOnly: true,
-      //     path: '/auth'
-      //   });
-      //   this.authService.createUser(user);
-
-      //   res.redirect('http://localhost:3000/game');
-      // // const userResponse = await axios.get('https://api.intra.42.fr/v2/me', {
-      // //   headers: {
-      // //     Authorization: `Bearer ${user.token}`,
-      // //   },
-      // // });
-      // // res.cookie(user.token, );
-      // res.cookie('access_token', user['token'], {
-      //   httpOnly: true,
-      //   domain: 'http://localhost:3000'})
-      // res.cookie('refresh_token', user['rfsh'], {
-      //   httpOnly: true,
-      //   domain: 'http://localhost:3000'
-      // })
-      // return'aze';
-    // }catch(error){
-      // console.error('error:', error.response.data);
-    // }
   }
     
   // @Get('check')

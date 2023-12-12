@@ -9,11 +9,11 @@ function login() {
     try {
       // cookies.
       // Redirect to your server's 42 authentication route
-      // window.location.href = 'http://localhost:3003/auth/42';
+      window.location.href = 'http://localhost:3003/auth/42';
       // const resp = await axios.get("http://localhost:3003/auth/42", {withCredentials: true});
       // if (resp.status)
         // console.log("azeazeazeaze");
-      window.open('http://localhost:3003/auth/42', "_self");
+      // window.open('http://localhost:3003/auth/42', "_self");
       
     } catch (error) {
       console.error('Login failed:', error);

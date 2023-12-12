@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { RequestMethod} from '@nestjs/common';
 import * as passport from 'passport';
+import * as cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -10,8 +11,9 @@ async function bootstrap() {
     methods: ['POST', 'PUT', 'GET', 'PATCH'],
     credentials: true,
     preflightContinue: false,
-    optionsSuccessStatus: 204,
+    optionsSuccessStatus: 204
 });
+  app.use(cookieParser());
 app.use(passport.initialize());
   await app.listen(3003);
 }
