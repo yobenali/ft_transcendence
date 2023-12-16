@@ -15,7 +15,7 @@ export class tokenStrat extends PassportStrategy(Strategy, 'jwt'){
             jwtFromRequest: ExtractJwt
             .fromExtractors([
                 (req: Request)=>{
-                    return (req.cookies['X-Access-Token'])}]),
+                    return (req.cookies['Access-Token'])}]),
             secretOrKey: 'lmodpas'
         });
     }
@@ -25,7 +25,8 @@ export class tokenStrat extends PassportStrategy(Strategy, 'jwt'){
                 id: +payload
             }
         })
-        if (!user) throw new UnauthorizedException("azeaze");
-        return user;
+        // throw new UnauthorizedException("azeaze");
+        if (user)
+            return user;
     }
 }

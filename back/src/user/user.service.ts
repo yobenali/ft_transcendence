@@ -5,7 +5,13 @@ import { PrismaService } from "prisma/prisma.service";
 export class UserService{
     constructor(private prisma: PrismaService){}
 
- getUserData(){
-    
- }
+async logout(user: number){
+    await this.prisma.user.updateMany({
+      where: {
+        id: user,
+    },data:{
+        rt: null
+    }
+})
+}
 }

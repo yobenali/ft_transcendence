@@ -22,18 +22,34 @@ function Game(): JSX.Element {
                 SetUSer(user);
             }
         })
-        // .catch((err)=>{
-            // console.log(err);
-        // })
-        // User = (await responce).data;
-        // const responce = await 
+        .catch((err)=>{
+            console.log(err);
+        })
+    }
+    const handleLogout =() => {
+        const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
+        req.then((responce)=>{
+            if (responce.status===200){
+                localStorage.setItem('Logged', 'false')
+                window.location.reload()
+            }
+        }).catch((err)=>{
+            if (err.code == "ERR_BAD_REQUEST"){
+                localStorage.setItem('Logged', 'false')
+                window.location.reload()
+            }
+            console.log(err)
+        })
+        
     }
     useEffect(()=>{
     fetchUser();
 }, []);
 return (
     <div>
-        <h1>L3eeeb lia mea krk a si </h1>
+        <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
+        <h1>L3eeeb lia mea krk a si {User?.username}</h1>
+        <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>
     </div>
     );
 }

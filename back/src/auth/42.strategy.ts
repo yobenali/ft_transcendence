@@ -29,6 +29,7 @@ export class FortyTwoStrategy extends PassportStrategy(Strategy, '42')
           })
       ]);
       const hashed = await argon.hash(rt);
+
       const user = {
         token: at,
         rfsh: hashed,
@@ -38,11 +39,9 @@ export class FortyTwoStrategy extends PassportStrategy(Strategy, '42')
         id: profile.id,
         image: profile._json.image.link,
       };
-        const us = await this.authService.createUser(user);
-        if (us)
-          res.redirect('http://localhost:3000/game');
-        // console.log('=> ', profile); 
-        cb(null, profile);
+
+        // // console.log('=> ', profile); 
+        cb(null, user);
         return user; 
     }
 }

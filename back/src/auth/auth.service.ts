@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { PrismaService } from 'prisma/prisma.service';
 
@@ -9,6 +9,25 @@ export class AuthService {
     return 'Hello World!';
   }
 
+
+  async checkExistUser(userId: string): Promise<boolean>{
+    const user = await this.prisma.user.findUnique({where:{
+      id: parseInt(userId)
+    }})
+    if (user)
+      return true;
+    return false;
+  }
+  
+  async updateUSerRT(userId:string, rfToken: string): Promise<void> {
+    await this.prisma.user.updateMany({
+      where : {id: parseInt(userId)},
+      data: {
+        rt: rfToken
+      }
+    })
+  }
+
   async createUser(obj: any): Promise<any>{
     // localStorage.setItem('loggedIN', 'tr');
     const user = await this.prisma.user.findUnique({
@@ -17,17 +36,17 @@ export class AuthService {
         
       },
     });
-    if (!user){
-      return await this.prisma.user.create({data: {
+    if (user){
+      return;
+    }
+    return await this.prisma.user.create({data: {
         email: obj.email,
         name: obj.name,
         login: obj.login,
         id: parseInt(obj.id),
         image: obj.image,
-        at: obj.token,
-        rt: obj.rfsh
+        rt: obj.rt
       }})
       }
-    }
-    return;
+    
 }

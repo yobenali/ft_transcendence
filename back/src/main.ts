@@ -10,7 +10,7 @@ async function bootstrap() {
     origin: ["http://localhost:3000"], // Add the home page URL to the allowed origins
     methods: ['POST', 'PUT', 'GET', 'PATCH'],
     credentials: true,
-    preflightContinue: false,
+    // preflightContinue: false,
     optionsSuccessStatus: 204
 });
   app.use(cookieParser());
