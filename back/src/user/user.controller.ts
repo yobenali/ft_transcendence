@@ -9,8 +9,7 @@ import { AtGuard } from "src/auth/guards/at.guard";
 
 @Controller('user')
 export class UserController {
-   constructor(private prisma: PrismaService,
-      private readonly userService: UserService){}
+   constructor(private readonly userService: UserService){}
    
  @UseGuards(AtGuard)
  @Get('me')

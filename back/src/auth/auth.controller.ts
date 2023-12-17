@@ -38,6 +38,10 @@ export class AuthController {
     }
     res.cookie('Access-Token', req.user['token'], {httpOnly: true});
     res.cookie('Refresh-Token', req.user['rfsh'], {httpOnly: true});
+    if (this.authService.check2FaStatus(user.id))
+    {
+      console.log('double auth is on')
+    }
     res.redirect('http://localhost:3000/game');
 
   }

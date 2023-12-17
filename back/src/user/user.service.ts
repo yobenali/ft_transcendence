@@ -14,4 +14,15 @@ async logout(user: number){
     }
 })
 }
+
+ async set2FACode(code:string, user) {
+    await this.prisma.user.update({
+        where: {
+            id: user.id
+        },
+        data:{
+            code2fa: code
+        }
+    })
+ }
 }

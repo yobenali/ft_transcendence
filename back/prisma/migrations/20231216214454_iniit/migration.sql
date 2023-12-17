@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "User" ADD COLUMN     "is2fa" BOOLEAN NOT NULL DEFAULT true;

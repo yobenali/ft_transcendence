@@ -9,6 +9,7 @@ interface User {
 
 function Game(): JSX.Element {
     const [User, SetUSer] = useState<User | null>();
+    const [dfa, Set2Fa] = useState<boolean | null>(true);
     const fetchUser = () => {
         const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
@@ -42,6 +43,17 @@ function Game(): JSX.Element {
         })
         
     }
+    const change2faState = () => {
+        Set2Fa(!dfa);
+        console.log('==>', dfa)
+        axios.post('http://localhost:3003/2fa/status', { is2FA: dfa}, {withCredentials: true})
+    }
+    const post2faData = async () => {
+        await axios.post('http://localhost:3003/2fa/validate', {code :"321797"}, {withCredentials: true})
+        .then((rsp)=>{
+            console.log(rsp)
+        })
+    }
     useEffect(()=>{
     fetchUser();
 }, []);
@@ -50,6 +62,8 @@ return (
         <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
         <h1>L3eeeb lia mea krk a si {User?.username}</h1>
         <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>
+        <button onClick={change2faState}>2fa</button>
+        <button onClick={post2faData}>submit</button>
     </div>
     );
 }

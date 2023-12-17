@@ -1,5 +1,5 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { PrismaClient } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from 'prisma/prisma.service';
 
 @Injectable()
@@ -47,6 +47,19 @@ export class AuthService {
         image: obj.image,
         rt: obj.rt
       }})
-      }
-    
+  }
+  
+  async check2FaStatus(userId : string): Promise<boolean>{
+    const is2fa: Prisma.UserSelect = {
+      is2fa: true
+    }
+    const user = await this.prisma.user.findUnique({
+      where:{ 
+        id: parseInt(userId)
+      },
+      select: is2fa
+    })
+    return (user? true:false)
+  }
+
 }
