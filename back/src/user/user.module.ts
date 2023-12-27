@@ -4,6 +4,7 @@ import { UserController } from './user.controller';
 import { UserService } from './user.service';
 import { JwtModule } from '@nestjs/jwt';
 import { AtGuard } from 'src/auth/guards/at.guard';
+import { ProfileService } from 'src/profile/profile.service';
 @Module({
   imports: [
   //       {
@@ -12,6 +13,6 @@ import { AtGuard } from 'src/auth/guards/at.guard';
   // }
   ],
   controllers: [UserController],
-  providers: [PrismaService, UserService],
+  providers: [PrismaService, UserService, ProfileService],
 })
 export class UserModule {}

@@ -8,11 +8,17 @@ import { JwtModule } from '@nestjs/jwt';
 import { APP_GUARD } from '@nestjs/core';
 import { AtGuard } from './auth/guards/at.guard';
 import { dfaModule } from './2fa/2fa.module';
+import { ProfileModule } from './profile/profile.module';
+import { FriendModule } from './relation/friend/friend.module';
+import { BlockModule } from './relation/Block/block.module';
 
 @Module({
   imports: [AuthModule,
             UserModule,
-            dfaModule],
+            dfaModule,
+            ProfileModule,
+            FriendModule,
+            BlockModule],
   controllers: [],
   providers: [
 

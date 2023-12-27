@@ -1,4 +1,5 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { create } from "domain";
 import { PrismaService } from "prisma/prisma.service";
 
 @Injectable()
@@ -24,5 +25,37 @@ async logout(user: number){
             code2fa: code
         }
     })
+ }
+
+ changeUsername(newName: string, user){
+    if (newName != user.name)
+    {
+        const tt = this.prisma.user.update({
+            where:{
+                id: user.id
+            }, 
+            data: {
+                name: newName
+            }
+        })
+        return tt
+    }
+    return
+ }
+
+ changeAvatar(newAvatar: string, user){
+    if (newAvatar != user.image)
+    {
+        const tt = this.prisma.user.update({
+            where:{
+                id: user.id
+            }, 
+            data: {
+                image: newAvatar
+            }
+        })
+        return tt;
+    }
+    return
  }
 }

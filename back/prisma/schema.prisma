@@ -11,15 +11,56 @@ datasource db {
 }
 
 model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String  @unique
-  login  String?
-  image  String?
-  at     String?
-  rt     String?
-  is2fa Boolean @default(true)
-  code2fa String?
+  id          Int       @id @default(autoincrement())
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+  
+  email       String    @unique
+  name        String    @unique
+  login       String?
+  image       String?
+  at          String?
+  rt          String?
+  is2fa       Boolean   @default(false)
+  code2fa     String?
+
+  friends     User[]    @relation("Friend")
+  friendOf     User[]    @relation("Friend")
+
+  sentFriendReq FriendReq[] @relation("Sent")
+  receivedReq   FriendReq[] @relation("Received")
+
+  blockedBy      Block[] @relation("userBlocked")
+  blocked     Block[] @relation("blockedBy")
+
+}
+
+model FriendReq{
+  id          Int      @id @default(autoincrement())
+
+  status      ReqStatus @default(PENDING)
+  sending     User @relation("Sent", fields:[sendID], references:[id])
+  receiving   User @relation("Received", fields:[receiveID], references:[id])
+  sendID      Int
+  receiveID   Int
+
+  @@unique([sendID, receiveID])
+}
+
+model Block{
+  id            Int @id @default(autoincrement())
+
+  blocked       User  @relation("userBlocked", fields:[blockedId], references:[id])
+  blockedBy     User  @relation("blockedBy", fields:[blockedById], references:[id])
+  blockedId     Int
+  blockedById   Int
+
+  @@unique([blockedId, blockedById])
+}
+
+
+enum ReqStatus{
+  ACCEPTED
+  PENDING
+  REFUSED
 }

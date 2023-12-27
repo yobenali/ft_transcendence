@@ -17,7 +17,7 @@ export class dfaController {
     this.dfa.update2FA(body.is2FA, req.user['id'])
   }
 
-
+//use this to trigger 2fa
   @Get('generate')
   @UseGuards(AtGuard)
   generate(@Req() req, @Res() res:Response){
@@ -32,10 +32,10 @@ export class dfaController {
   @Post('validate')
   @UseGuards(AtGuard)
   validate2FA(@Body() bod, @Req() req){
-    console.log(bod)
-    console.log(req.user)
+    // console.log(bod)
+    // console.log(req.user)
     const o = this.dfa.validate(bod.code, req.user['code2fa'])
-    console.log(o)
+    // console.log(o)
     return o
   }
   

@@ -35,7 +35,7 @@ function Game(): JSX.Element {
                 window.location.reload()
             }
         }).catch((err)=>{
-            if (err.code == "ERR_BAD_REQUEST"){
+            if (err.code === "ERR_BAD_REQUEST"){
                 localStorage.setItem('Logged', 'false')
                 window.location.reload()
             }
@@ -58,6 +58,7 @@ function Game(): JSX.Element {
     fetchUser();
 }, []);
 return (
+
     <div>
         <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
         <h1>L3eeeb lia mea krk a si {User?.username}</h1>
