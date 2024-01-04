@@ -11,9 +11,27 @@ async logout(user: number){
       where: {
         id: user,
     },data:{
-        rt: null
+        rt: null,
+        isOnline: false
     }
 })
+}
+
+async setFirstLogOff(userID: number){
+    const user = await this.prisma.user.update({
+        where:{
+            id: userID
+        },data:{
+            isFirstLog: false
+        }
+    })
+}
+
+async getIs1stLog(userID: number){
+    const Log = await this.prisma.user.findUnique({where:{
+        id: userID
+    }})
+    return Log.isFirstLog
 }
 
  async set2FACode(code:string, user) {
@@ -44,14 +62,18 @@ async logout(user: number){
  }
 
  changeAvatar(newAvatar: string, user){
+    
     if (newAvatar != user.image)
     {
+        //TODO : GET PATH FROM ENV
+        let path = 'http://localhost:3003/user/'+newAvatar
+        console.log('=>',path)
         const tt = this.prisma.user.update({
             where:{
                 id: user.id
             }, 
             data: {
-                image: newAvatar
+                image: path
             }
         })
         return tt;

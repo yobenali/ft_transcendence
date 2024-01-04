@@ -1,4 +1,4 @@
-import { Controller, Get, Req, Res, Post, UseGuards, HttpCode, HttpStatus, Body, Param } from "@nestjs/common";
+import { Controller, Get, Req, Res, Post, UseGuards, HttpCode, HttpStatus, Body, Param, UseInterceptors, UploadedFile } from "@nestjs/common";
 import { PrismaService } from "prisma/prisma.service";
 import { UserService } from "./user.service";
 import { Request, Response } from "express";
@@ -7,6 +7,7 @@ import { GetUser} from "./user.decorator";
 import { AuthGuard } from "@nestjs/passport";
 import { AtGuard } from "src/auth/guards/at.guard";
 import { ProfileService } from "src/profile/profile.service";
+import { FileInterceptor } from "@nestjs/platform-express";
 
 @Controller('user')
 export class UserController {
@@ -18,6 +19,12 @@ export class UserController {
   getUserData(@GetUser() req:any){
     return req;
    }
+
+ @Get('uploads/:img')
+ getImage(@Param('img') image, @Res() res){
+  return res.sendFile(image, {root: './uploads'})
+ }
+
  @HttpCode(HttpStatus.OK)
  @UseGuards(AtGuard)
  @Get('logout')
@@ -27,26 +34,38 @@ export class UserController {
    this.userService.logout(user.id);
    res.end();
  }
+
  //TODO modify it to post (body constains new name)
  @UseGuards(AtGuard)
- @Get('modify_name/:newName')
- modifyPlayerName(@GetUser() user ,@Param() param){
-  const username = param.newName
-  console.log(username)
+ @Post('modify_name')
+ modifyPlayerName(@GetUser() user ,@Body() body){
+  const username = body.data
+  console.log(body.data)
   return this.userService.changeUsername(username, user)
- }
+}
 
 //TODO: test this one
  @UseGuards(AtGuard)
- @Get('modify_avatar/:newAvatar')
- modifyPlayerAvatar(@GetUser() user ,@Param() param){
-  const username = param.newAvatar
-  console.log(username)
-  return this.userService.changeUsername(username, user)
+ @UseInterceptors(FileInterceptor('photo', {dest:"./uploads"}))
+ @Post('modify_avatar')
+ modifyPlayerAvatar(@GetUser() user ,@UploadedFile() file){
+  console.log('=>',file.path)
+  return this.userService.changeAvatar(file.path, user)
  }
 
+  @UseGuards(AtGuard)
+  @Get('isFirstLog')
+  async getIsFirstLog(@GetUser() user, @Res() res){
+    const state = await this.userService.getIs1stLog(user.id)
+    res.json(state)
+  }
+  
+  @UseGuards(AtGuard)
+  @Post('isFirstLog')
+  async setIsFirstLog(@GetUser() user, @Req() req){
+    const off = await this.userService.setFirstLogOff(user.id)
 
-
+  }
 
  //TODO change avatar 
  //TODO change username

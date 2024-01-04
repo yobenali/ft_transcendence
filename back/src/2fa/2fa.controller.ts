@@ -10,11 +10,11 @@ export class dfaController {
     constructor(private readonly dfa: dfaService,
                 private readonly user: UserService){}
 
-  @Post('status')
+  @Get('status')
   @UseGuards(AtGuard)
-  update2fa(@Req() req, @Body() body){
-    console.log(body.is2FA)
-    this.dfa.update2FA(body.is2FA, req.user['id'])
+  async getIs2FA(@GetUser() user){
+    // console.log(body.is2FA)
+    return await this.dfa.is2FA(user.id)
   }
 
 //use this to trigger 2fa

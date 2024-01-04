@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-
+import './Game.css'
+import FirstPop from "./Popup/firstLoginPop";
 interface User {
     id: number,
     username: string,
@@ -9,7 +10,10 @@ interface User {
 
 function Game(): JSX.Element {
     const [User, SetUSer] = useState<User | null>();
-    const [dfa, Set2Fa] = useState<boolean | null>(true);
+    const [showPopup, setPop] = useState(
+        localStorage.getItem('show') !== 'false'
+    )
+
     const fetchUser = () => {
         const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
@@ -27,44 +31,41 @@ function Game(): JSX.Element {
             console.log(err);
         })
     }
+    const closePopup = () => {
+        setPop(false)
+        localStorage.setItem('show', 'false');
+    }
     const handleLogout =() => {
         const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
         req.then((responce)=>{
             if (responce.status===200){
                 localStorage.setItem('Logged', 'false')
+                localStorage.setItem('show', 'true')
                 window.location.reload()
             }
         }).catch((err)=>{
             if (err.code === "ERR_BAD_REQUEST"){
                 localStorage.setItem('Logged', 'false')
+                localStorage.setItem('show', 'true')
                 window.location.reload()
             }
             console.log(err)
         })
         
     }
-    const change2faState = () => {
-        Set2Fa(!dfa);
-        console.log('==>', dfa)
-        axios.post('http://localhost:3003/2fa/status', { is2FA: dfa}, {withCredentials: true})
-    }
-    const post2faData = async () => {
-        await axios.post('http://localhost:3003/2fa/validate', {code :"321797"}, {withCredentials: true})
-        .then((rsp)=>{
-            console.log(rsp)
-        })
-    }
     useEffect(()=>{
     fetchUser();
-}, []);
+}, [User]);
 return (
+    <div>
 
     <div>
         <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
         <h1>L3eeeb lia mea krk a si {User?.username}</h1>
         <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>
-        <button onClick={change2faState}>2fa</button>
-        <button onClick={post2faData}>submit</button>
+    </div>
+    <FirstPop close={closePopup}/>
+
     </div>
     );
 }

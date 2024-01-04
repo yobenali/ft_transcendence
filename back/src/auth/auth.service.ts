@@ -23,7 +23,8 @@ export class AuthService {
     await this.prisma.user.updateMany({
       where : {id: parseInt(userId)},
       data: {
-        rt: rfToken
+        rt: rfToken,
+        isOnline: true
       }
     })
   }
@@ -45,7 +46,8 @@ export class AuthService {
         login: obj.login,
         id: parseInt(obj.id),
         image: obj.image,
-        rt: obj.rt
+        rt: obj.rt,
+        isOnline: true
       }})
   }
   

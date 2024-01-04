@@ -11,6 +11,7 @@ import { dfaModule } from './2fa/2fa.module';
 import { ProfileModule } from './profile/profile.module';
 import { FriendModule } from './relation/friend/friend.module';
 import { BlockModule } from './relation/Block/block.module';
+import { ChatModule } from './chat/chat.module';
 
 @Module({
   imports: [AuthModule,
@@ -18,7 +19,8 @@ import { BlockModule } from './relation/Block/block.module';
             dfaModule,
             ProfileModule,
             FriendModule,
-            BlockModule],
+            BlockModule,
+            ChatModule],
   controllers: [],
   providers: [
 

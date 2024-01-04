@@ -34,6 +34,7 @@ export class AuthController {
       await this.authService.updateUSerRT(user.id, user.rt);
     }else{
       //signup
+      //TODO set firstLogin here
       const us = await this.authService.createUser(user);
     }
     res.cookie('Access-Token', req.user['token'], {httpOnly: true});

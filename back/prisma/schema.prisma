@@ -23,6 +23,8 @@ model User {
   rt          String?
   is2fa       Boolean   @default(false)
   code2fa     String?
+  isFirstLog  Boolean @default(true)
+  isOnline    Boolean @default(false)
 
   friends     User[]    @relation("Friend")
   friendOf     User[]    @relation("Friend")

@@ -47,4 +47,11 @@ export class dfaService {
             secret: user
         })
     }
+
+    async is2FA(userID: number){
+        const user = await this.prisma.user.findUnique({where:{
+            id: userID
+        }})
+        return user.is2fa
+    }
 }

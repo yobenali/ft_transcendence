@@ -81,7 +81,7 @@ export class FriendController {
     // console.log('>', friend)
     await this.friendService.refuseReq(me, friend)
    }
-  
+
   //TODO : POST METHOD or Delete
   @HttpCode(HttpStatusCode.Accepted)
   @Get('remove/:friend')
