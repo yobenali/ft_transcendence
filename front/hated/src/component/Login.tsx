@@ -13,28 +13,28 @@ const Login: React.FC = () => {
 
       setTimeout(() => {
         elements4.forEach((element) => {
-          element.style.opacity = '1'; // Show the element by changing its opacity
-          element.style.visibility = 'visible'; // Make the element visible
+          (element as HTMLElement).style.opacity = '1'; // Show the element by changing its opacity
+          (element as HTMLElement).style.visibility = 'visible'; // Make the element visible
         });
       }, 1200); // Apply a 2000ms (2 seconds) delay for elements with class 'hiddenElement
       setTimeout(() => {
         elements1.forEach((element) => {
-          element.style.opacity = '1'; // Show the element by changing its opacity
-          element.style.visibility = 'visible'; // Make the element visible
+          (element as HTMLElement).style.opacity = '1'; // Show the (element as HTMLElement) by changing its opacity
+          (element as HTMLElement).style.visibility = 'visible'; // Make the element visible
         });
-      }, 1700); // Apply a 2000ms (2 seconds) delay for elements with class 'hiddenElement'
+      }, 1700); // A(element as HTMLElement)2000ms (2 seconds) delay for elements with class 'hiddenElement'
 
       setTimeout(() => {
         elements2.forEach((element) => {
-          element.style.opacity = '1'; // Show the element by changing its opacity
-          element.style.visibility = 'visible'; // Make the element visible
+          (element as HTMLElement).style.opacity = '1'; // Show the element by changing its opacity
+          (element as HTMLElement).style.visibility = 'visible'; // Make the element visible
         });
       }, 2700); // Apply a 4000ms (4 seconds) delay for elements with class 'firstGrp'
 
       setTimeout(() => {
         elements3.forEach((element) => {
-          element.style.opacity = '1'; // Show the element by changing its opacity
-          element.style.visibility = 'visible'; // Make the element visible
+          (element as HTMLElement).style.opacity = '1'; // Show the element by changing its opacity
+          (element as HTMLElement).style.visibility = 'visible'; // Make the element visible
         });
       }, 3700); // Apply a 4000ms (4 seconds) delay for elements with class 'firstGrp'
     };
