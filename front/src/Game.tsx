@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import Chat from "./Chat";
 import './Game.css'
 import FirstPop from "./Popup/firstLoginPop";
 interface User {
@@ -63,6 +64,7 @@ return (
         <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
         <h1>L3eeeb lia mea krk a si {User?.username}</h1>
         <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>
+        <Chat/>
     </div>
     <FirstPop close={closePopup}/>
 

@@ -21,6 +21,7 @@ export class FortyTwoStrategy extends PassportStrategy(Strategy, '42')
     {
       const res: Response = req.res;
       const [at, rt] = await Promise.all([
+        //TODO ENV
         await this.jwt.signAsync(profile.id, {
           secret: 'lmodpas',
         }),
