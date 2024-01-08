@@ -1,0 +1,188 @@
+.chat{
+
+    width: 10%;
+    box-shadow: inset;
+
+
+}
+
+.ChatBox {
+    height: 80vh; /* 80% of the viewport height */
+    width: 70vw;   /* 70% of the viewport width */
+    position: absolute;
+    left: 7%;
+    top: 10%;
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        50deg,
+        rgba(2, 8, 39, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+      );
+      box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+}
+
+.List{
+    height: 80vh; /* 80% of the viewport height */
+    width: 15%;   /* 70% of the viewport width */
+    position: absolute;
+    right: 5%;
+
+    top: 10%;
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+      );
+      box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+}
+
+.User{
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 5%;
+    /* margin-top: 1%; */
+    margin: 1%;
+    /* top: 1%;
+    left: 1%; */
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+      );
+      box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+}
+
+.Msgs{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1%;
+    height: 85%;
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+      );
+      box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+}
+
+
+.TBox {
+    position: relative;
+    height: 5%;
+    margin: 1%;
+    border-color: 10px aliceblue;
+    border-radius: 40px;
+    
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.Send{
+    position: absolute;
+    height: 80%;
+    width: 5%;
+    left: 94%;
+    top: 8px;
+    /* top:%; */
+    border-color: 10px aliceblue;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        50deg,
+        rgb(207, 207, 207) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+      );
+      box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+}
+
+.Toggle {
+    position: absolute;
+    height: 5%;
+    width: 90%;
+    margin: 5%;
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+    /* left: 5%; */
+    
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.CreateGroup {
+    position: absolute;
+    height: 5%;
+    width: 42%;
+    margin: 5%;
+    bottom: 1%;
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+    /* left: 5%; */
+    
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.JoinGroup {
+    position: absolute;
+    height: 5%;
+    width: 42%;
+    margin: 5%;
+    bottom: 1%;
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+    right: 1%;
+    
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+.img{
+    width: 10px;
+}
