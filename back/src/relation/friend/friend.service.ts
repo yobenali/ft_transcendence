@@ -10,6 +10,7 @@ import { UserDto } from '../User_dto/user.dto'
 export class FriendService {
     constructor(private prisma: PrismaService,
                 private profile: ProfileService){}
+                
     
     async sendRequest(user, me){
         const checkUser = await this.prisma.friendReq.findFirst({
