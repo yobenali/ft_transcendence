@@ -33,7 +33,8 @@ const Chat = () => {
         if (resp.status === 200){
           setUser(resp.data)
         }
-        console.log(resp.data)}
+        // console.log(resp.data)
+      }
         )
       }
   const joinGroup = () =>{
