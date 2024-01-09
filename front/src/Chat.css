@@ -7,9 +7,9 @@
 }
 
 .ChatBox {
+    position: absolute;
     height: 80vh; /* 80% of the viewport height */
     width: 70vw;   /* 70% of the viewport width */
-    position: absolute;
     left: 7%;
     top: 10%;
     border-color: 10px aliceblue;
@@ -25,7 +25,7 @@
       -webkit-backdrop-filter: blur(5px);
 }
 
-.List{
+.Friend_List{
     height: 80vh; /* 80% of the viewport height */
     width: 15%;   /* 70% of the viewport width */
     position: absolute;
@@ -43,6 +43,31 @@
       box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
+}
+
+.List{
+    position: absolute;
+    height: 80vh;
+    width: auto;
+    bottom: 10%;
+    left: 80%;
+
+
+
+
+    top: 10%;
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+      );
+      box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+
 }
 
 .User{
@@ -147,7 +172,7 @@
 .CreateGroup {
     position: absolute;
     height: 5%;
-    width: 42%;
+    width: 40%;
     margin: 5%;
     bottom: 1%;
     border-color: 10px aliceblue;
@@ -167,7 +192,7 @@
 .JoinGroup {
     position: absolute;
     height: 5%;
-    width: 42%;
+    width: 40%;
     margin: 5%;
     bottom: 1%;
     border-color: 10px aliceblue;
@@ -183,6 +208,43 @@
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
 }
-.img{
-    width: 10px;
+
+.friend{
+    position: relative;
+    top: 10%;
+    border-color: 10px aliceblue;
+    border-radius: 10px;
+    width: 80%;
+    background: linear-gradient(
+        50deg,
+        rgba(255, 255, 255, 0.4) 12%,
+        rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
 }
+
+/* Add margin and style for the container */
+.friend-container {
+    margin: 10px; /* Adjust the margin as per your preference */
+  }
+  
+  /* Style for each user box */
+  .friend {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 10px; /* Adjust the margin between each user box */
+    border: 1px solid #ccc; /* Border for the box */
+    cursor: pointer; /* Change cursor to pointer on hover to indicate clickability */
+  }
+  
+  /* Style for user images */
+  .img {
+    width: 50px; /* Adjust the width of the user image as needed */
+    height: 50px; /* Adjust the height of the user image as needed */
+    border-radius: 50%; /* Make the image circular */
+    margin-right: 10px; /* Adjust the margin between image and user name */
+  }
+  

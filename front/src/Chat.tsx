@@ -60,12 +60,17 @@ const Chat = () => {
                   </div>
                 </div>
                 <div className='List'>
+                  {/* <div className='Toggle'></div> */}
+                  <div className='friend-container'>
                 {users && users.map((User, index) => (
-          <div key={index}> <img className='img' src={User.image}/> {User.name}</div>
-        ))}
-                  <div className='Toggle'></div>
-                  <button className='CreateGroup'></button>
-                  <button className='JoinGroup'></button>
+                  <button onClick={()=>{console.log(User)}} className='friend' key={index}>
+                    <img className='img' src={User.image} alt={User.name} />
+                    {User.name}
+                  </button>
+                ))}
+                <button className='CreateGroup'></button> 
+                <button className='JoinGroup'></button>
+                </div>
                 </div>
                 {/* <h1>HEEE</h1> */}
 
