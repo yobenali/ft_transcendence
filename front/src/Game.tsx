@@ -57,7 +57,7 @@ function Game(): JSX.Element {
     }
     useEffect(()=>{
     fetchUser();
-}, [User]);
+}, []);
 return (
     <div>
 

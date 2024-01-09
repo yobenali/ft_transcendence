@@ -42,8 +42,9 @@ const Chat = () => {
   }
   useEffect(() =>{
     fetch();
-  }, [users]);
+  }, []);
   useEffect(() => {
+    
     socket.on('message', (message) => {
         console.log('==', message)
       setMsg([...messages, message]);
