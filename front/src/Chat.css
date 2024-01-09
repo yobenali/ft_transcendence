@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 .chat{
 
     width: 10%;
@@ -8,8 +12,8 @@
 
 .ChatBox {
     position: absolute;
-    height: 80vh; /* 80% of the viewport height */
-    width: 70vw;   /* 70% of the viewport width */
+    height: 80%; /* 80% of the viewport height */
+    width: 70%;   /* 70% of the viewport width */
     left: 7%;
     top: 10%;
     border-color: 10px aliceblue;
@@ -26,7 +30,7 @@
 }
 
 .Friend_List{
-    height: 80vh; /* 80% of the viewport height */
+    height: 80vh;
     width: 15%;   /* 70% of the viewport width */
     position: absolute;
     right: 5%;
@@ -47,10 +51,11 @@
 
 .List{
     position: absolute;
-    height: 80vh;
-    width: auto;
+    /* height: 80vh; */
+    /* width: auto; */
     bottom: 10%;
     left: 80%;
+    width: 10%;
 
 
 
@@ -114,9 +119,12 @@
 
 
 .TBox {
-    position: relative;
-    height: 5%;
-    margin: 1%;
+    position: absolute;
+    height: 7%;
+    /* bottom: 0%; */
+    margin-left: 1%;
+    margin-top: 1%;
+    width: 90%;
     border-color: 10px aliceblue;
     border-radius: 40px;
     
@@ -132,11 +140,9 @@
 
 .Send{
     position: absolute;
-    height: 80%;
-    width: 5%;
-    left: 94%;
-    top: 8px;
-    /* top:%; */
+    height: 7%;
+    width: 6%;
+    left: 93%;
     border-color: 10px aliceblue;
     border-radius: 25px;
 
@@ -212,6 +218,7 @@
 .friend{
     position: relative;
     top: 10%;
+    /* size-adjust:initial; */
     border-color: 10px aliceblue;
     border-radius: 10px;
     width: 80%;
@@ -232,12 +239,14 @@
   
   /* Style for each user box */
   .friend {
+    width: 99%;
+    /* align-items: center; */
     display: flex;
+    /* flex: 10%; */
     align-items: center;
     padding: 10px;
     margin-bottom: 10px; /* Adjust the margin between each user box */
     border: 1px solid #ccc; /* Border for the box */
-    cursor: pointer; /* Change cursor to pointer on hover to indicate clickability */
   }
   
   /* Style for user images */

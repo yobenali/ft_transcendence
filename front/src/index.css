@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -245,7 +249,7 @@ h1 {
   font-size: 24px;
   color: #ffffff;
 }
-button {
+/* button {
   border-radius: 20px;
   border: 1px solid transparent;
   margin: -5px 0 0 -2px;
@@ -255,7 +259,7 @@ button {
   background-color: transparent;
   cursor: pointer;
   transition: border-color 0.25s;
-}
+} */
 
 button:focus,
 button:focus-visible {

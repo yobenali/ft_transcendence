@@ -55,9 +55,9 @@ const Chat = () => {
                 <div className="ChatBox">
                   <div className="User"></div>
                   <div className="Msgs"></div>
-                  <div className="TBox">
+                  <input className="TBox">
+                  </input>
                     <button className="Send"></button>
-                  </div>
                 </div>
                 <div className='List'>
                   {/* <div className='Toggle'></div> */}
@@ -68,7 +68,7 @@ const Chat = () => {
                     {User.name}
                   </button>
                 ))}
-                <button className='CreateGroup'></button> 
+                <button className='CreateGroup'></button>
                 <button className='JoinGroup'></button>
                 </div>
                 </div>
