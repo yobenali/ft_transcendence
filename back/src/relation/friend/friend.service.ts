@@ -81,7 +81,14 @@ export class FriendService {
                 }
             }
         })
-    //TODO create channel to send/receive msg    
+        //TODO create channel to send/receive msg    
+        const channel = await this.prisma.channel.create({
+            data: {
+                members:{
+                    connect:[{id: me.id},{id: user.id}]
+                }
+            }
+        })
     }
 
     async refuseReq(me: UserDto, friend: UserDto){

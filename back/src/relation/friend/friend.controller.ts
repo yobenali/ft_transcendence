@@ -25,7 +25,6 @@ import { ChatService } from 'src/chat/chat.service';
     friends = await Promise.all( friendIds.map(async (value)=>{
       let frs = await this.profileService.getUserById(value.id, me.id, false)
       let channel = await this.chat.getChannelID(me.id, frs.id.toString())
-      console.log(channel.id)
     return {...frs, channelID: channel.id}
     }))
     console.log(friends)
@@ -74,10 +73,10 @@ import { ChatService } from 'src/chat/chat.service';
       console.log(user)
       const friendReq = await this.friendService.acceptFriendReq(user, me).then().catch((e)=>{
             // console.log(e)
-            res.status(404).json(e.message)
+            res.status(404).json('apaaah',e.message)
           }).then(()=>res.status(200).json("Success"))
         }).catch((e)=>{
-          
+          if (e)
           res.status(404).json("not Found")
     })
   }

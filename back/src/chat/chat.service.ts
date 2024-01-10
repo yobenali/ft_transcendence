@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { ConnectedSocket } from '@nestjs/websockets';
 import { PrismaService } from 'prisma/prisma.service';
 
 @Injectable()
@@ -60,5 +61,20 @@ export class ChatService {
         if (channel)
             return channel
         return
+    }
+
+    async createMsg(channelID: string,
+        sendID: number,
+        msg: string){
+            //TODO TAR9AA3
+            if (!channelID)
+                return 
+            const message = await this.prisma.message.create({
+                data: {
+                    authorID:  parseInt(sendID.toString()),
+                    room: channelID,
+                    content: msg
+                }
+            })
     }
 }

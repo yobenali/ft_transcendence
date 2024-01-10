@@ -36,7 +36,7 @@ model User {
   blocked     Block[] @relation("blockedBy")
 
   channel     Channel[]
-  msg         Message[] @relation("")
+  msg         Message[]
 
 }
 
@@ -54,9 +54,10 @@ model Message{
   id        Int @id @default(autoincrement())
   content   String?
   time      DateTime  @default(now())
-  author    User @relation(")
+  author    User @relation(fields:[authorID], references: [id])
   authorID  Int
-  channel   Channel @relation("chat")
+  channel   Channel @relation("chat", fields:[room], references: [id])
+  room      String
 }
 
 model FriendReq{

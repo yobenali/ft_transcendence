@@ -30,13 +30,13 @@ export class ChatGateway implements OnGatewayConnection{
 
       const channels = await this.chat.getChannels(userId)
       channels.forEach((channel)=>{
-        console.log(channel.id,'===')
-        console.log(this.connected.get(userId).rooms.has(channel.id))
+        // console.log(channel.id,'===')
+        // console.log(this.connected.get(userId).rooms.has(channel.id))
         if(!this.connected.get(userId).rooms.has(channel.id))
           this.connected.get(userId).join(channel.id)
-        console.log(this.connected.get(userId).rooms.has(channel.id))
+        // console.log(this.connected.get(userId).rooms.has(channel.id))
       })
-      console.log('>>>> <<<<<')
+      // console.log('>>>> <<<<<')
     }
   }
 
@@ -45,12 +45,9 @@ export class ChatGateway implements OnGatewayConnection{
     console.log('=>', msg)
     const user = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
     console.log('=>', user)
-    const channel = await this.chat.getChannelID(user, msg.receiveID)
-    console.log(channel.id)
-    console.log(' msg=>', socket.rooms.has(channel.id))
-
-    this.server.to(channel.id).emit('message', { id: user ,msg: msg.msg})
-
+        //POST MSG
+    await this.chat.createMsg(msg.roomName, user, msg.msg)
+    this.server.to(msg.roomName).emit('message', { sendID: user ,msg: msg.msg})
     //TODO should create a socket room == channelID right after choosin user to have a conv with
       // then send msg to client socket through room(channelID)
   }
