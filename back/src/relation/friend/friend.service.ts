@@ -81,6 +81,7 @@ export class FriendService {
                 }
             }
         })
+    //TODO create channel to send/receive msg    
     }
 
     async refuseReq(me: UserDto, friend: UserDto){
@@ -99,10 +100,10 @@ export class FriendService {
         // return req
     }
 
-    async getUserFriend(me){
+    async getUserFriend(usrId:number){
         const user = await this.prisma.user.findMany({
             where:{
-                id: me.id
+                id: usrId
             },include:{
                 friends:{
                     select: {
@@ -120,7 +121,7 @@ export class FriendService {
         let friends1
         const user1 = await this.prisma.user.findMany({
             where:{
-                id: me.id
+                id: usrId
             },include:{
                 friendOf:{
                     select: {

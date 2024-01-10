@@ -35,6 +35,28 @@ model User {
   blockedBy      Block[] @relation("userBlocked")
   blocked     Block[] @relation("blockedBy")
 
+  channel     Channel[]
+  msg         Message[] @relation("")
+
+}
+
+model Channel{
+  id        String @id @default(uuid())
+
+  name      String?
+  ownerId   Int?
+  type      MsgType @default(DUO)
+  members   User[]
+  message   Message[] @relation("chat")
+}
+
+model Message{
+  id        Int @id @default(autoincrement())
+  content   String?
+  time      DateTime  @default(now())
+  author    User @relation(")
+  authorID  Int
+  channel   Channel @relation("chat")
 }
 
 model FriendReq{
@@ -60,6 +82,11 @@ model Block{
   @@unique([blockedId, blockedById])
 }
 
+enum MsgType{
+  PRIVATE
+  PUBLIC
+  DUO
+}
 
 enum ReqStatus{
   ACCEPTED

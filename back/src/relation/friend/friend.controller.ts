@@ -7,22 +7,26 @@ import { UserService } from 'src/user/user.service';
 import { FriendService } from './friend.service';
 import { json } from 'stream/consumers';
 import { HttpStatusCode } from 'axios';
+import { ChatService } from 'src/chat/chat.service';
 
 @Controller('friend')
 @UseGuards(AtGuard)
-export class FriendController {
+      export class FriendController {
     constructor(private readonly profileService: ProfileService,
                 private readonly userService: UserService,
+                private readonly chat: ChatService,
                 private readonly friendService: FriendService){}
 
   @Get()
   async getAllFriends(@GetUser() me){
-    const friendIds = await this.friendService.getUserFriend(me)
+    const friendIds = await this.friendService.getUserFriend(parseInt(me.id))
       // this.friendService.getAllFriendRequests(me.id)}
     let friends
     friends = await Promise.all( friendIds.map(async (value)=>{
-       let frs = await this.profileService.getUserById(value.id, me.id, false)
-        return frs
+      let frs = await this.profileService.getUserById(value.id, me.id, false)
+      let channel = await this.chat.getChannelID(me.id, frs.id.toString())
+      console.log(channel.id)
+    return {...frs, channelID: channel.id}
     }))
     console.log(friends)
     return friends

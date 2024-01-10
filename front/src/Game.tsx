@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import Chat from "./Chat";
 import './Game.css'
+import { io } from 'socket.io-client';
 import FirstPop from "./Popup/firstLoginPop";
 
 interface User {
@@ -9,6 +10,7 @@ interface User {
     username: string,
     image:string
 }
+// const socket = io('http://localhost:3003', {transports: ['websocket']})
 
 function Game(): JSX.Element {
     const [User, SetUSer] = useState<User | null>();

@@ -6,7 +6,9 @@ import axios from 'axios';
 import { seteuid } from 'process';
 const socket = io('http://localhost:3003', {transports: ['websocket']})
 interface Msg{
-  id: number,
+  sendID: number,
+  roomName: string
+  reveiveID: number,
   msg: string
 }
 
@@ -18,11 +20,15 @@ interface User {
 const Chat = () => {
 
     const [messages, setMsg] = useState<Msg[]>([
-      {id: 89,msg: "hi"}
+      // {sendID: 89,msg: "hi"}
     ]);
     const [newMsg, setNewMsg] = useState<string>('');
     const sendMessage = () => {
-        socket.emit('message', newMsg)
+        socket.emit('message', {
+          sendID: 99099,
+          roomName: '7a597ef5-7891-46a2-a65c-2b087f8e5a4e' ,
+          msg: newMsg, receiveID:99053
+        })
         setNewMsg('')
     }
     const [users, setUser] = useState<User[] | null >([]);
@@ -50,6 +56,7 @@ const Chat = () => {
       setMsg([...messages, message]);
     });
   }, [messages]);
+
     return (<div>
               <div className="chat">
                 <div className="ChatBox">
