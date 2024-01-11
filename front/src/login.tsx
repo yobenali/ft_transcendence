@@ -1,6 +1,5 @@
 import axios from 'axios';
 import React, { Dispatch, useEffect } from 'react';
-import { Link, redirect } from 'react-router-dom';
 import './App.css';
 // import {Cookies} from 'react-cookie'
 
@@ -18,33 +17,39 @@ function Login({isLogged, setIsLogged}: {isLogged: boolean, setIsLogged: Dispatc
       const elements2 = document.querySelectorAll('.firstGrp');
       const elements3 = document.querySelectorAll('.secGrp');
       const elements4 = document.querySelectorAll('.Grp');
-
+      const elements5 = document.querySelectorAll('.div8');
+      setTimeout(() => {
+        elements5.forEach((element) => {
+          (element as HTMLElement).style.opacity = '1'; 
+          (element as HTMLElement).style.visibility = 'visible'; 
+        });
+      }, 4350);
       setTimeout(() => {
         elements4.forEach((element) => {
-          (element as HTMLElement).style.opacity = '1'; // Show the element by changing its opacity
-          (element as HTMLElement).style.visibility = 'visible'; // Make the element visible
+          (element as HTMLElement).style.opacity = '1'; 
+          (element as HTMLElement).style.visibility = 'visible'; 
         });
-      }, 1200); // Apply a 2000ms (2 seconds) delay for elements with class 'hiddenElement
+      }, 1250); 
       setTimeout(() => {
         elements1.forEach((element) => {
-          (element as HTMLElement).style.opacity = '1'; // Show the (element as HTMLElement) by changing its opacity
-          (element as HTMLElement).style.visibility = 'visible'; // Make the element visible
+          (element as HTMLElement).style.opacity = '1';
+          (element as HTMLElement).style.visibility = 'visible';
         });
-      }, 1700); // A(element as HTMLElement)2000ms (2 seconds) delay for elements with class 'hiddenElement'
+      }, 1750);
 
       setTimeout(() => {
         elements2.forEach((element) => {
-          (element as HTMLElement).style.opacity = '1'; // Show the element by changing its opacity
-          (element as HTMLElement).style.visibility = 'visible'; // Make the element visible
+          (element as HTMLElement).style.opacity = '1'; 
+          (element as HTMLElement).style.visibility = 'visible';
         });
-      }, 2700); // Apply a 4000ms (4 seconds) delay for elements with class 'firstGrp'
+      }, 2500);
 
       setTimeout(() => {
         elements3.forEach((element) => {
-          (element as HTMLElement).style.opacity = '1'; // Show the element by changing its opacity
-          (element as HTMLElement).style.visibility = 'visible'; // Make the element visible
+          (element as HTMLElement).style.opacity = '1';
+          (element as HTMLElement).style.visibility = 'visible'; 
         });
-      }, 3700);
+      }, 3050);
     };
 
     const getLoggedstatus = async () => {
@@ -58,6 +63,7 @@ function Login({isLogged, setIsLogged}: {isLogged: boolean, setIsLogged: Dispatc
     showDelayedElements();
       getLoggedstatus();
   },[]);
+  
   return (
     <div className="parent">
       <div className="div1 Grp"></div>
@@ -69,7 +75,7 @@ function Login({isLogged, setIsLogged}: {isLogged: boolean, setIsLogged: Dispatc
       <div className="div7 firstGrp"> </div>
       <div className="div8"> <div className="logo"></div>
       <div className="login">
-        <button onClick={handleLogin}></button>
+        <button className='loginButton' onClick={handleLogin}></button>
       </div> </div>
       <div className="div9 hiddenElement"> </div>
       <div className="div10 Grp"> </div>

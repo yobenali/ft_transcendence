@@ -71,7 +71,10 @@ export class FriendController {
       const friendReq = await this.friendService.acceptFriendReq(user, me).then().catch((e)=>{
             // console.log(e)
             res.status(404).json(e.message)
-        }).then(()=>res.status(200).json("Success"))
+          }).then(()=>res.status(200).json("Success"))
+        }).catch((e)=>{
+          
+          res.status(404).json("not Found")
     })
   }
 
