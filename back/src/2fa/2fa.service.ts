@@ -33,6 +33,14 @@ export class dfaService {
     }
     
     generateQr(steam: Response, path){
+        const qrCodeOptions = {
+            errorCorrectionLevel: 'H',
+            margin: 1,
+            color: {
+              dark: 'rgba(0, 0, 0, 0)', 
+              light: 'rgba(0, 0, 0, 0)',
+            },
+          };
         return toFileStream(steam, path)
         // console.log(apah)
         // const token:string = "078573"

@@ -5,7 +5,7 @@ import './Game.css'
 import { io } from 'socket.io-client';
 import FirstPop from "./Popup/firstLoginPop";
 
-interface User {
+ interface User {
     id: number,
     username: string,
     image:string

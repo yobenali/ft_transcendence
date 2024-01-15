@@ -1,4 +1,4 @@
-.popup-overlay {
+/* .popup-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -8,9 +8,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-  }
+  } */
   
-  .popup-content {
+  /* .popup-content {
     background: #fff;
     padding: 20px;
     border-radius: 8px;
@@ -26,4 +26,4 @@
     cursor: pointer;
   }
   
-  
+   */
