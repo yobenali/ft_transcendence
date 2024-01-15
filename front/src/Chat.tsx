@@ -55,7 +55,8 @@ const Chat = () => {
     });
   }, [messages]);
 
-    return (<div>
+    return (
+    <div>
               <div className="chat">
                 <div className="ChatBox">
                 <div className="User"></div>
