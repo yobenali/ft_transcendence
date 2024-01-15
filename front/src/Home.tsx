@@ -12,7 +12,7 @@ interface User {
 }
 // const socket = io('http://localhost:3003', {transports: ['websocket']})
 
-function Game(): JSX.Element {
+function Home(): JSX.Element {
     const [User, SetUSer] = useState<User | null>();
     const [showPopup, setPop] = useState(
         localStorage.getItem('show') !== 'false'
@@ -74,4 +74,4 @@ return (
     </div>
     );
 }
-export default Game;
+export default Home;

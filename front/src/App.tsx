@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import Login from './login';
-import Game  from './Game';
+import Home  from './Home';
 import Chat from './Chat';
 function App (){
   const [isLogged, setIsLogged] = useState(()=>{
@@ -17,9 +17,9 @@ function App (){
   return (
     <Router>
       <Routes>
-        <Route path="/login" element={isLogged?<Navigate to='/game' replace/> : <Login isLogged={isLogged} setIsLogged={setIsLogged} />} />
-        <Route path="/game" element={!isLogged? <Navigate to='/login' replace/>: <Game/>} />
-        <Route path="/chat" element={!isLogged? <Navigate to='/login' replace/>: <Chat/>} />
+        <Route path="/" element={isLogged?<Navigate to='/home' replace/> : <Login isLogged={isLogged} setIsLogged={setIsLogged} />} />
+        <Route path="/home" element={!isLogged? <Navigate to='/' replace/>: <Home/>} />
+        <Route path="/chat" element={!isLogged? <Navigate to='/' replace/>: <Chat/>} />
       </Routes>
     </Router>
   );

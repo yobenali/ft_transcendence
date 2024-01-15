@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { io } from 'socket.io-client';
-import User from './Game'
+import User from './Home'
 import './Chat.css'
 import axios from 'axios';
 
