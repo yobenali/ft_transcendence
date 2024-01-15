@@ -1,18 +1,3 @@
-:root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 body {
   margin: 0;
   padding: 0;
@@ -35,7 +20,6 @@ body {
 
 .div1, .div2, .div3, .div4, .div5, .div6, .div7, .div8, .div9, .div10, .div11, .div12, .div13, .div14, .div15, .div16, .div17{
     background-size: cover;
-    /* background-position: center; */
     background-repeat: no-repeat;
     position: relative;
   }  
@@ -76,7 +60,7 @@ body {
 .div5 { 
   grid-area: 1 / 9 / 2 / 13; 
   z-index: 2;
-  height: 240px;
+  background-size: 85%;
   background-image: url('./assets/Mougli.png');
   animation: slideInRight 1.5s;
   animation-delay: 2.9s;
@@ -166,11 +150,11 @@ body {
 .div14 { 
   grid-area: 3 / 7 / 5 / 9;
   background-image: url('./assets/Hamtaro.png');
-  background-size: 85%;
+  background-size:90%;
   z-index: 1;
   animation: fadeInUp 1.5s;
   animation-delay: 2.2s;
-  bottom: -32%;
+  bottom: -38%;
   left: -13%;
 }
 .div15 {
@@ -206,11 +190,6 @@ body {
 .Grp , .hiddenElement, .firstGrp, .secGrp {
   opacity: 0;
   visibility: hidden;
-}
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
 .logo {
@@ -258,31 +237,7 @@ h1 {
   opacity: 0;
   transition: opacity 1s;
 }
-button {
-  border-radius: 20px;
-  border: 1px solid transparent;
-  background-color: transparent;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
 
-button:focus,
-button:focus-visible {
-  outline: 8px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
 @media (max-width: 1500px) or (max-height: 700px) {
 
   .div1, .div2, .div3, .div4, .div5, .div6, .div7, .div9, .div10, .div11, .div12, .div13, .div14, .div15, .div16, .div17{

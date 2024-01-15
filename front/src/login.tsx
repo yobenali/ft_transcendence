@@ -61,9 +61,9 @@ function Login({isLogged, setIsLogged}: {isLogged: boolean, setIsLogged: Dispatc
       })
     }
     showDelayedElements();
-      getLoggedstatus();
+    getLoggedstatus();
   },[]);
-  
+
   return (
     <div className="parent">
       <div className="div1 Grp"></div>

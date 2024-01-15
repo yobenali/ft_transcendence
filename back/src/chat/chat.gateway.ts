@@ -1,33 +1,80 @@
 import {  UseGuards, Req } from '@nestjs/common';
 import { Request } from "express";
-import { ConnectedSocket, MessageBody, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
+import { ConnectedSocket, MessageBody, OnGatewayConnection, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { AtGuard } from 'src/auth/guards/at.guard';
 import { GetUser } from 'src/user/user.decorator';
 import { ChatService } from './chat.service';
+import { FriendService } from 'src/relation/friend/friend.service';
+import { join } from 'path';
+import { channel } from 'diagnostics_channel';
 type msgLoad = {
   id: number,
   msg: string
 }
 
 @WebSocketGateway()
-export class ChatGateway {
+export class ChatGateway implements OnGatewayConnection{
   constructor(
-    private readonly chat: ChatService
-  ){}
+    private readonly chat: ChatService,
+    private readonly friend: FriendService,
+    ){}
+    private connected: Map<string, Socket> = new Map();
   @WebSocketServer() server: Server
-  @SubscribeMessage('message')
-  handleMessage(@ConnectedSocket() socket: Socket, @MessageBody() msg): void{
-    console.log(' msg=>', socket.id)
-    const user = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
-    // console.log('=>', socket.handshake.headers.cookie)
-    this.server.to('room').emit('message', { id: user ,msg: msg})
+  
+  async handleConnection(client: Socket, ...args: any[]) {
+    console.log(client.id)
+    if (client.handshake.headers.cookie){
+      let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
+      this.connected.set(userId, client)
+
+      const channels = await this.chat.getChannels(userId)
+      channels.forEach((channel)=>{
+        // console.log(channel.id,'===')
+        // console.log(this.connected.get(userId).rooms.has(channel.id))
+        if(!this.connected.get(userId).rooms.has(channel.id))
+          this.connected.get(userId).join(channel.id)
+        // console.log(this.connected.get(userId).rooms.has(channel.id))
+      })
+      // console.log('>>>> <<<<<')
+    }
   }
 
-  @SubscribeMessage('join_group')
-  joinGroup(@ConnectedSocket() socket:Socket){
-    this.server.in(socket.id).socketsJoin("room")
+  @SubscribeMessage('message')
+  async handleMessage(@ConnectedSocket() socket: Socket, @MessageBody() msg){
+    console.log('=>', msg)
+    const user = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
+    console.log('=>', user)
+        //POST MSG
+    await this.chat.createMsg(msg.roomName, user, msg.msg)
+    this.server.to(msg.roomName).emit('message', { sendID: user ,msg: msg.msg})
+    //TODO should create a socket room == channelID right after choosin user to have a conv with
+      // then send msg to client socket through room(channelID)
   }
+
+  //ON CLICK => emit to server/client join room
+        //   => create channel with both users in db
+  @SubscribeMessage('join_channel')
+  async joinChannel(@ConnectedSocket() socket: Socket, @MessageBody() msg){
+    const userID = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
+    console.log(socket.id, ' ', userID)
+    socket.rooms.forEach((v,v2, s)=>{
+      console.log(s)
+    })
+
+    
+    const channel = await this.chat.getChannelID(userID, msg.receiveID)
+    if (!socket.rooms.has(channel.id))
+      socket.join(channel.id)
+  }
+  //should find a way to add both users socket to room
+
+
+  // @SubscribeMessage('join_group')
+
+  // joinGroup(@ConnectedSocket() socket:Socket){
+  //   this.server.in(socket.id).socketsJoin("room")
+  // }
 }
 
 

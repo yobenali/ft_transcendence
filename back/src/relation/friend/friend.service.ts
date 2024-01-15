@@ -10,6 +10,7 @@ import { UserDto } from '../User_dto/user.dto'
 export class FriendService {
     constructor(private prisma: PrismaService,
                 private profile: ProfileService){}
+                
     
     async sendRequest(user, me){
         const checkUser = await this.prisma.friendReq.findFirst({
@@ -80,6 +81,14 @@ export class FriendService {
                 }
             }
         })
+        //TODO create channel to send/receive msg    
+        const channel = await this.prisma.channel.create({
+            data: {
+                members:{
+                    connect:[{id: me.id},{id: user.id}]
+                }
+            }
+        })
     }
 
     async refuseReq(me: UserDto, friend: UserDto){
@@ -98,10 +107,10 @@ export class FriendService {
         // return req
     }
 
-    async getUserFriend(me){
+    async getUserFriend(usrId:number){
         const user = await this.prisma.user.findMany({
             where:{
-                id: me.id
+                id: usrId
             },include:{
                 friends:{
                     select: {
@@ -119,7 +128,7 @@ export class FriendService {
         let friends1
         const user1 = await this.prisma.user.findMany({
             where:{
-                id: me.id
+                id: usrId
             },include:{
                 friendOf:{
                     select: {
