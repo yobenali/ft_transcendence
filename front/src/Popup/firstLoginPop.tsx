@@ -127,7 +127,7 @@ const FirstPop = ({close}:PopupProps)=>{
         <div className="Popup-parent">
             <div className="Popup-content">
           <button> 
-            <img className="img" alt="Avatar" src={User?.image} style={{width: 100, height:100}}/> 
+            <img className="OGimg" alt="Avatar" src={User?.image} style={{width: 100, height:100}}/> 
           </button> 
           <br/> <br/>
           <label htmlFor="SUI" className="SetUserImg">Choose File</label>

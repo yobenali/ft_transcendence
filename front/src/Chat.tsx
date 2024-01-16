@@ -66,7 +66,7 @@ const Chat = () => {
     <div>
               <div className="chat">
                 <div className="ChatBox">
-                <div className="User"> <img className='img' src={SelectedUser?.image} alt="img" /></div>
+                <div className="User"> <img className='SelectedUserImage' src={SelectedUser?.image} alt="img" /></div>
                   <div className="Msgs">
                     <div>
 
@@ -91,8 +91,9 @@ const Chat = () => {
                 {users && users.map((User, index) => (
                   <button onClick={()=>{setConv(User.channelID); handleFriendClick(User);}}
                    className='friend' key={index}>
-                    <img className='img' src={User.image} alt={User.login} />
+                    <img placeholder='login' className='img' src={User.image} style={{width:35, height:35}} alt={User.login} />
                     {User.login}
+
                   </button>
                 ))}
                 <button> <img className='CreateGroup' /></button>
