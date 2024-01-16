@@ -17,6 +17,7 @@ interface User {
   id: number,
   name: string,
   image:string,
+  login:string,
   channelID: string
 }
 const Chat = () => {
@@ -24,6 +25,7 @@ const Chat = () => {
     const [conv, setConv] = useState<string>('');
     const [messages, setMsg] = useState<Msg[]>([ ]);
     const [newMsg, setNewMsg] = useState<string>('');
+    const [SelectedUser, setSelectedUser] = useState<User | null>(null);
     const sendMessage = () => {
         socket.emit('message', {
           roomName:  conv,
@@ -32,6 +34,9 @@ const Chat = () => {
         
         setNewMsg('')
     }
+    const handleFriendClick = (user: User) => {
+      setSelectedUser(user);
+    };
 
     const [users, setUser] = useState<User[] | null >([]);
     const fetch = () => {
@@ -46,7 +51,8 @@ const Chat = () => {
   }
   useEffect(() =>{
     fetch();
-  }, []);
+  }, [User]);
+
   useEffect(() => {
     
     socket.on('message', (message) => {
@@ -54,12 +60,13 @@ const Chat = () => {
       setMsg([...messages, message]);
     });
   }, [messages]);
-
+  
+  //TODO:Instead of using Name, let's use login for optimal resizability.
     return (
     <div>
               <div className="chat">
                 <div className="ChatBox">
-                <div className="User"></div>
+                <div className="User"> <img className='img' src={SelectedUser?.image} alt="img" /></div>
                   <div className="Msgs">
                     <div>
 
@@ -80,15 +87,16 @@ const Chat = () => {
                 <div className='List'>
                   {/* <div className='Toggle'></div> */}
                   <div className='friend-container'>
+
                 {users && users.map((User, index) => (
-                  <button onClick={()=>{setConv(User.channelID)}}
+                  <button onClick={()=>{setConv(User.channelID); handleFriendClick(User);}}
                    className='friend' key={index}>
-                    <img className='img' src={User.image} alt={User.name} />
-                    {User.name}
+                    <img className='img' src={User.image} alt={User.login} />
+                    {User.login}
                   </button>
                 ))}
-                <button className='CreateGroup'></button>
-                <button className='JoinGroup'></button>
+                <button> <img className='CreateGroup' /></button>
+                <button> <img className='JoinGroup' /></button>
                 </div>
                 </div>
                 {/* <h1>HEEE</h1> */}
