@@ -65,7 +65,7 @@ function Login({isLogged, setIsLogged}: {isLogged: boolean, setIsLogged: Dispatc
   },[]);
 
   return (
-    <div className="parent">
+    <div className="loginParent">
       <div className="div1 Grp"></div>
       <div className="div2 secGrp"> </div>
       <div className="div3"> </div>

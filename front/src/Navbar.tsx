@@ -62,9 +62,9 @@ const Navbar = () => {
         <li>
             <Link to="/profile" className="ProfileIcon"><FontAwesomeIcon icon={faUser} /></Link>
         </li>
-        <li>
+        {/* <li>
             <Link to="/game" className="gameIcon"><FontAwesomeIcon icon={faTableTennisPaddleBall} /></Link>
-        </li>
+        </li> */}
         <li>
           <Link to="/chat" className="friendsIcon"><FontAwesomeIcon icon={faUserGroup} /></Link>
         </li>

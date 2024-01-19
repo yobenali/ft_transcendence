@@ -1,4 +1,3 @@
-// src/App.js
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import Login from './login';
@@ -16,7 +15,7 @@ function App (){
   })
   useEffect(()=> {
     localStorage.setItem('Logged', isLogged)
-    console.log(isLogged);
+    // console.log(isLogged);
   },[isLogged]);
 
   return (
