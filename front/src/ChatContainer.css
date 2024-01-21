@@ -1,5 +1,6 @@
 body {
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-family:Arial, Helvetica, sans-serif;
+  color: white;
 }
 
 .Chat_Container {
@@ -32,7 +33,7 @@ body {
     50deg,
     rgba(2, 8, 39, 0.4) 12%,
     rgba(255, 255, 255, 0.1) 77%
-  );
+    );
   box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(5px);
   margin: 10px;
@@ -55,7 +56,22 @@ body {
 
 .Msgs {
   height: 75vh;
+  overflow-y: scroll;
+
 }
+
+.User_Header{
+  display: flex;
+  align-items: center; 
+  }
+
+::-webkit-scrollbar{
+  width: 0px;
+  background: transparent;
+}
+
+.TBox{
+text-indent: 10px;}
 
 /* Additional styling for specific classes */
 .SelectedUserImage {
@@ -63,8 +79,11 @@ body {
   border-radius: 10px;
   border-color: blue;
   border: 10%;
+  margin-right: 10px;
 }
 
 .bubble {
-  /* Add specific styling for bubble if needed */
+  text-indent: 2px;
+  word-wrap: break-word;
+  word-break: keep-all;
 }

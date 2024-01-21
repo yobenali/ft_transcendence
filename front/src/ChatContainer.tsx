@@ -3,6 +3,7 @@ import './ChatContainer.css';
 
 interface User {
   image: string;
+  login: string;
 }
 
 interface ChatContainerProps {
@@ -20,6 +21,7 @@ const ChatContainer = ({ SelectedUser, messages, newMsg, setNewMsg, sendMessage 
       <div className="Chat_Container">
         <div className="User_Header">
           <img className='SelectedUserImage' src={SelectedUser?.image} alt="img" />
+          <span className='SelectedUserName'> {SelectedUser?.login}</span>
         </div>
         <div className="Msgs">
           {messages && messages.map((value, index) => (

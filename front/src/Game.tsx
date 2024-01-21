@@ -63,7 +63,7 @@ function Game(): JSX.Element {
 return (
     <div>
 
-    <div>
+    <div className="DIV">
         <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
         <h1>L3eeeb lia mea krk a si {User?.username}</h1>
         <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>

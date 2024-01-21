@@ -30,15 +30,18 @@ const Chat = () => {
     const [conv, setConv] = useState<string>('');
     const [messages, setMsg] = useState<Msg[]>([ ]);
     const [newMsg, setNewMsg] = useState<string>('');
-    const [SelectedUser, setSelectedUser] = useState<User | null>(null);
     const sendMessage = () => {
-        socket.emit('message', {
-          roomName:  conv,
-          msg: newMsg,
-          login: Login,
-        })
-        setNewMsg('')
+      if(newMsg.trim() === ''){
+        return;
+      }
+      socket.emit('message', {
+        roomName:  conv,
+        msg: newMsg,
+        login: Login,
+      })
+      setNewMsg('')
     }
+    const [SelectedUser, setSelectedUser] = useState<User | null>(null);
     const handleFriendClick = (user: User) => {
       setSelectedUser(user);
     };
@@ -71,7 +74,7 @@ const Chat = () => {
     return (
       <>
 
-  <div style={{ display: 'flex', flexDirection: 'row' }}>
+  <div style={{ display: 'flex', flexDirection: 'row' , justifyContent: 'center', marginTop: '3%', marginLeft: '10%'}}>
     <ChatContainer 
     SelectedUser={SelectedUser}
     messages={messages}

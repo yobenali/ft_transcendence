@@ -1,16 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './ListContainer.css';
 // import Msg from './Chat';
 import User from './Chat';
-
+import Create from './Buttons/CreateGroup.png'
+import Join from './Buttons/JoinGroup.png'
 
 interface User {
-  id: number,
-  name: string,
-  image:string,
-  login:string,
-  channelID: string
+  id: number;
+  name: string;
+  image: string;
+  login: string;
+  channelID: string;
 }
+
 interface ListContainerProps {
   users: User[] | null;
   setConv: (channelID: string) => void;
@@ -19,21 +21,30 @@ interface ListContainerProps {
 }
 
 const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListContainerProps) => {
+  const [activeFriend, setActiveFriend] = useState<string | null>(null);
+
+  const setConvAndHandleClick = (channelID: string, user: User) => {
+    setConv(channelID);
+    handleFriendClick(user);
+    setActiveFriend(user.channelID); // Set the active friend
+  };
+
   return (
-    // <div className='list-container'>
-      <div className='friend-container'>
-        {users && users.map((user, index) => (
-          <button onClick={() => { setConv(user.channelID); handleFriendClick(user); }}
-            className='friend' key={index}>
-            <img className='img' src={user.image} style={{ width: 35, height: 35 }} alt={user.login} />
-          </button>
-        ))}
-        <div className='Join_Create'>
-          <button  onClick={joinGroup}> </button>
-          <button> <img className='JoinGroup' /></button>
-        </div>
+    <div className='friend-container'>
+      {users && users.map((user, index) => (
+        <button
+          onClick={() => setConvAndHandleClick(user.channelID, user)}
+          className={`friend ${activeFriend === user.channelID ? 'active' : ''}`}
+          key={index}
+        >
+          <img className='img' src={user.image} style={{ width: 35, height: 35 }} alt={user.login} />
+        </button>
+      ))}
+      <div className='Join_Create'>
+        <button className='JoinGroup'> <img src={Join} alt="Join Group" /></button>
+        <button className='CreateGroup'> <img src={Create} alt="Create Group" /></button>
       </div>
-    // </div>
+    </div>
   );
 }
 
