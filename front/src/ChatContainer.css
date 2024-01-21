@@ -1,0 +1,70 @@
+body {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.Chat_Container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border: 1px solid rgb(83, 149, 207);
+  border-radius: 10px;
+  background: linear-gradient(
+    50deg,
+    rgba(2, 8, 39, 0.4) 12%,
+    rgba(255, 255, 255, 0.1) 77%
+  );
+  box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(5px);
+  padding: 10px;
+  /* margin-top: 5%; */
+  margin-left: -10%;
+  width: 70vw;
+}
+
+.User_Header,
+.Msgs,
+.bubble,
+.TBox,
+.Send {
+  border: 1px solid rgb(83, 149, 207);
+  border-radius: 10px;
+  background: linear-gradient(
+    50deg,
+    rgba(2, 8, 39, 0.4) 12%,
+    rgba(255, 255, 255, 0.1) 77%
+  );
+  box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(5px);
+  margin: 10px;
+}
+
+.Com{
+  display: flex;
+  flex-direction: row;
+}
+
+.TBox {
+  width: 99%;
+  margin-right: 1px;
+}
+
+.Send {
+  width: 25px;
+  height: 25px;
+}
+
+.Msgs {
+  height: 75vh;
+}
+
+/* Additional styling for specific classes */
+.SelectedUserImage {
+  width: 25px;
+  border-radius: 10px;
+  border-color: blue;
+  border: 10%;
+}
+
+.bubble {
+  /* Add specific styling for bubble if needed */
+}

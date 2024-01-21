@@ -1,19 +1,24 @@
 import React, { useEffect, useState } from 'react'
 import { io } from 'socket.io-client';
 import User from './Game'
-import './Chat.css'
+// import './Chat.css'
 import axios from 'axios';
+import Login from './login';
+import ChatContainer from './ChatContainer';
+import ListContainer from './ListContainer';
+import { join } from 'path';
 
 const socket = io('http://localhost:3003', {transports: ['websocket']})
 
 interface Msg{
+  login: string,
   sendID: number,
   roomName: string
   reveiveID: number,
   msg: string
 }
 
-interface User {
+export interface User {
   id: number,
   name: string,
   image:string,
@@ -30,8 +35,8 @@ const Chat = () => {
         socket.emit('message', {
           roomName:  conv,
           msg: newMsg,
+          login: Login,
         })
-        
         setNewMsg('')
     }
     const handleFriendClick = (user: User) => {
@@ -51,65 +56,39 @@ const Chat = () => {
   }
   useEffect(() =>{
     fetch();
-  }, [User]);
+  }, [users]);
 
   useEffect(() => {
-    
     socket.on('message', (message) => {
-        console.log('==', message)
-      setMsg([...messages, message]);
+        console.log('==', message);
+        setMsg([...messages, message]);
+        // fetch();
     });
-  }, [messages]);
+}, [messages]);
+
   
   //TODO:Instead of using Name, let's use login for optimal resizability.
     return (
-    <div>
-              <div className="chat">
-                <div className="ChatBox">
-                <div className="User"> <img className='SelectedUserImage' src={SelectedUser?.image} alt="img" /></div>
-                  <div className="Msgs">
-                    <div>
+      <>
 
-                    {messages && messages.map((value, index) => (
-                      <div key={index}> {value.sendID} {value.msg}
-                  </div>
-                ))}
-                </div>
-                  </div>
-                  <input className="TBox"
-                  value={newMsg}
-                  onChange={(e)=>{
-                    setNewMsg(e.target.value)
-                  }}>
-                  </input>
-                    <button className="Send" onClick={sendMessage}></button>
-                </div>
-                <div className='List'>
-                  {/* <div className='Toggle'></div> */}
-                  <div className='friend-container'>
+  <div style={{ display: 'flex', flexDirection: 'row' }}>
+    <ChatContainer 
+    SelectedUser={SelectedUser}
+    messages={messages}
+    newMsg={newMsg}
+    setNewMsg={setNewMsg}
+    sendMessage={sendMessage}
+    />
+    <ListContainer
+    users={users}
+    setConv={setConv}
+    joinGroup={joinGroup}
+    handleFriendClick={handleFriendClick}
+    />
+  </div>
+</>
 
-                {users && users.map((User, index) => (
-                  <button onClick={()=>{setConv(User.channelID); handleFriendClick(User);}}
-                   className='friend' key={index}>
-                    <img placeholder='login' className='img' src={User.image} style={{width:35, height:35}} alt={User.login} />
-                    {User.login}
-
-                  </button>
-                ))}
-                <button> <img className='CreateGroup' /></button>
-                <button> <img className='JoinGroup' /></button>
-                </div>
-                </div>
-                {/* <h1>HEEE</h1> */}
-
-      </div>
-      <div>
-        {/* "HELLLO" */}
-        {/* <input type='text' value={newMsg} onChange={(e)=>setNewMsg(e.target.value)}/> */}
-        {/* <button onClick={sendMessage}>Send</button> */}
-        {/* <button onClick={joinGroup}>join grp</button> */}
-      </div> 
-    </div>)
+      )
 }
 
 export default Chat;
