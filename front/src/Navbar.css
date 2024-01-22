@@ -18,7 +18,17 @@ nav {
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
 }
-  
+.searchPopup {
+  position: absolute;
+  top: -50%;  
+  left: 30vw;
+  width: 40vw;
+  z-index: 1; /* Ensure the popup appears on top of other content */
+  background-color: #fff; /* Set the background color of the popup */
+  border: 1px solid #ccc; /* Add a border to the popup */
+  padding: 10px; /* Add padding to the popup content */
+  /* Add any additional styles to customize the appearance of the popup */
+}
 nav ul {
     list-style: none;
     padding: 0;
@@ -37,4 +47,3 @@ nav ul li a {
 .navIcons {
     font-size: 30px;
 }
-  

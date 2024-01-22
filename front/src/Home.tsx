@@ -68,7 +68,7 @@ return (
     <div className="home"> </div>
     <div className="friends"> </div>
     <div className="profile"> </div>
-    <div className="anno"></div>
+    <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
     
     <FirstPop close={closePopup}/>
 

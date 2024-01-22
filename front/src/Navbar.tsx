@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import './Navbar.css';
 import axios from "axios";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHouseUser, faMagnifyingGlass, faUser, faTableTennisPaddleBall, faUserGroup, faGear, faPowerOff} from '@fortawesome/free-solid-svg-icons'
+import { faHouseUser, faMagnifyingGlass, faUser, faUserGroup, faGear, faPowerOff} from '@fortawesome/free-solid-svg-icons'
 
 interface User {
     id: number,
@@ -12,6 +12,8 @@ interface User {
 }
 const Navbar = () => {
     const [User, SetUSer] = useState<User | null>();
+    const [searchVisible, setSearchVisible] = useState(false);
+    const [searchTerm, setSearchTerm] = useState("");
     const fetchUser = () => {
         const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
@@ -44,12 +46,20 @@ const Navbar = () => {
                 window.location.reload()
             }
             console.log(err)
-        })
-        
+        })    
     }
+    const toggleSearch = () => {
+      setSearchVisible(!searchVisible);
+  };
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+      setSearchTerm(e.target.value);
+      // Your search logic
+  };
     useEffect(()=>{
     fetchUser();
 }, []);
+  
   return (
     <nav>
       <ul className="navIcons">
@@ -57,14 +67,24 @@ const Navbar = () => {
           <Link to="/home" className="homeIcon"><FontAwesomeIcon icon={faHouseUser} /></Link>
         </li>
         <li>
-            <Link to="/chat" className="searchIcon"><FontAwesomeIcon icon={faMagnifyingGlass} /></Link>
+        <div className="searchIcon" onClick={toggleSearch}>
+            <FontAwesomeIcon icon={faMagnifyingGlass} />
+          </div>
+          {searchVisible && (
+            <div className="searchPopup">
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={handleSearch}
+                placeholder="Search..."
+              />
+              {/* Additional search functionality or results can be displayed here */}
+            </div>
+          )}
         </li>
         <li>
             <Link to="/profile" className="ProfileIcon"><FontAwesomeIcon icon={faUser} /></Link>
         </li>
-        {/* <li>
-            <Link to="/game" className="gameIcon"><FontAwesomeIcon icon={faTableTennisPaddleBall} /></Link>
-        </li> */}
         <li>
           <Link to="/chat" className="friendsIcon"><FontAwesomeIcon icon={faUserGroup} /></Link>
         </li>
