@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import './ListContainer.css';
 // import Msg from './Chat';
 import User from './Chat';
 import Create from './Buttons/CreateGroup.png'
 import Join from './Buttons/JoinGroup.png'
+import JoinPOP from './Popup/JoinPop';
+import { Context } from './Chat';
 
 interface User {
   id: number;
@@ -21,6 +23,7 @@ interface ListContainerProps {
 }
 
 const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListContainerProps) => {
+  const [JoinBool, setJoinBool] = useContext(Context);
   const [activeFriend, setActiveFriend] = useState<string | null>(null);
 
   const setConvAndHandleClick = (channelID: string, user: User) => {
@@ -41,7 +44,7 @@ const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListCon
         </button>
       ))}
       <div className='Join_Create'>
-        <button className='JoinGroup'> <img src={Join} alt="Join Group" /></button>
+        <button className='JoinGroup'> <img src={Join} alt="Join Group"  onClick={()=>{setJoinBool(true)}}/></button>
         <button className='CreateGroup'> <img src={Create} alt="Create Group" /></button>
       </div>
     </div>

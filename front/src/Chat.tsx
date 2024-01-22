@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { io } from 'socket.io-client';
 import User from './Game'
-// import './Chat.css'
 import axios from 'axios';
 import Login from './login';
 import ChatContainer from './ChatContainer';
 import ListContainer from './ListContainer';
 import { join } from 'path';
+import JoinPOP from './Popup/JoinPop';
+
 
 const socket = io('http://localhost:3003', {transports: ['websocket']})
 
@@ -18,6 +19,7 @@ interface Msg{
   msg: string
 }
 
+export const Context = React.createContext();
 export interface User {
   id: number,
   name: string,
@@ -69,29 +71,32 @@ const Chat = () => {
     });
 }, [messages]);
 
+const[JoinBool, setJoinBool] = useState(false);
+
   
   //TODO:Instead of using Name, let's use login for optimal resizability.
-    return (
-      <>
-
-  <div style={{ display: 'flex', flexDirection: 'row' , justifyContent: 'center', marginTop: '3%', marginLeft: '10%'}}>
-    <ChatContainer 
-    SelectedUser={SelectedUser}
-    messages={messages}
-    newMsg={newMsg}
-    setNewMsg={setNewMsg}
-    sendMessage={sendMessage}
-    />
-    <ListContainer
-    users={users}
-    setConv={setConv}
-    joinGroup={joinGroup}
-    handleFriendClick={handleFriendClick}
-    />
-  </div>
-</>
-
-      )
+  return (
+    <Context.Provider value={[JoinBool, setJoinBool]}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center' }}>
+        <ChatContainer
+          SelectedUser={SelectedUser}
+          messages={messages}
+          newMsg={newMsg}
+          setNewMsg={setNewMsg}
+          sendMessage={sendMessage}
+        />
+        <ListContainer
+          users={users}
+          setConv={setConv}
+          joinGroup={joinGroup}
+          handleFriendClick={handleFriendClick}
+        />
+      </div>
+      {JoinBool && <JoinPOP ClosePop={setJoinBool} />}
+    </div>
+  </Context.Provider> 
+  )
 }
 
 export default Chat;
