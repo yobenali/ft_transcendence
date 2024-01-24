@@ -65,7 +65,7 @@ return (
         <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>
         
     </div> */}
-    <div className="home"> </div>
+    <div className="home"><p>Welcome to our cutting-edge web project! Experience real-time multiplayer Pong, a sleek user interface, and interactive chat. Our NestJS backend and React frontend ensure a secure, seamless experience. With stringent security measures, OAuth login, two-factor authentication, and comprehensive user profiles, we prioritize user safety. Our chat feature allows channel creation, direct messaging, and seamless player interaction. The game offers live Pong matches, a matchmaking system, and customizable gameplay options, all within a responsive environment. Join us as we redefine online gaming with innovation and excitement.</p></div>
     <div className="friends"> </div>
     <div className="profile"> </div>
     <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>

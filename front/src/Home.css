@@ -35,42 +35,75 @@
   grid-row-gap: 2%;
   height: 90vh;
   }
-.home, .friends, .profile{
+.home, .friends, .profile, .anno{
   background-color: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   border-radius: 20px;
+  background: linear-gradient(to right, rgba(255, 192, 203, 0.15), rgba(144, 238, 144, 0.13));}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
+
+.home p {
+  color: #e7e7e7e7;
+  font-size: 2em;
+  text-align: center;
+  animation: fadeIn 4s forwards;
+  z-index: 1;
+  /* Apply the animation to the text */
+}
+
     
 .home {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 20px;
   height: 40vh;
   margin: 2% 1% 0% 7%;
-  grid-area: 1 / 1 / 2 / 3; 
+  grid-area: 1 / 1 / 2 / 3;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
 .home::before {
   content: "";
-  flex: 1;
-  background-image: url('./assets/home/Todo\ playing\ pong.png');
-  margin: 1.2% 0 0% 0%;
-  background-size: 70%;
-  background-repeat: no-repeat;
+  position: absolute;
+  top: 5%;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
   filter: grayscale(100%);
   opacity: 0.6;
-  z-index: -1;
+  background-image: url('./assets/home/Todo playing pong.png');
+  background-size: 70%;
+  background-repeat: no-repeat;
+  width: 50%; /* Adjust the width as needed */
 }
 
 .home::after {
   content: "";
-  flex: 1;
-  background-image: url('./assets/home/Nerd\ 1.png');
-  background-size: 60%;
-  margin: 0.5% 0 0% 0%;
-  background-repeat: no-repeat;
+  position: absolute;
+  top: 2%;
+  bottom: 0;
+  right: 0;
+  z-index: -1;
   filter: grayscale(100%);
   opacity: 0.6;
-  z-index: -1;
+  background-image: url('./assets/home/Nerd 1.png');
+  background-size: 60%;
+  background-repeat: no-repeat;
+  width: 50%; /* Adjust the width as needed */
 }
 
 .friends {
@@ -98,12 +131,13 @@
   align-items: center; 
   justify-content: center;
   overflow: hidden;
+
 }
 
 
 .anno h1 {
   text-align: center;
-  color: #04003b;
+  color: #d6d6d694;
   font-size: 2em;
   white-space: nowrap;
   animation: marquee 6s linear infinite;
