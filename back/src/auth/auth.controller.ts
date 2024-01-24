@@ -44,7 +44,7 @@ export class AuthController {
     //   res.redirect('https://localhost:3000/2fa')
     //   console.log('double auth is on')
     // }
-    res.redirect('http://localhost:3000/game');
+    res.redirect('http://localhost:3000/home');
 
   }
     

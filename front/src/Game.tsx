@@ -73,5 +73,6 @@ return (
 
     </div>
     );
-}
+};
+
 export default Game;
