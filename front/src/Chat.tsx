@@ -62,7 +62,7 @@ const Chat = () => {
   }
   useEffect(() =>{
     fetch();
-  }, [users]);
+  }, []);
 
   useEffect(() => {
     socket.on('message', (message) => {

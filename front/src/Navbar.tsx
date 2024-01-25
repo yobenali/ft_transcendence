@@ -4,6 +4,7 @@ import './Navbar.css';
 import axios from "axios";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faHouseUser, faMagnifyingGlass, faUser, faUserGroup, faGear, faPowerOff} from '@fortawesome/free-solid-svg-icons'
+import JoinPOP from "./Popup/JoinPop";
 
 interface User {
     id: number,
@@ -59,6 +60,8 @@ const Navbar = () => {
     useEffect(()=>{
     fetchUser();
 }, []);
+
+const[JoinBool, setJoinBool] = useState(false);
   
   return (
     <nav>
@@ -71,15 +74,8 @@ const Navbar = () => {
             <FontAwesomeIcon icon={faMagnifyingGlass} />
           </div>
           {searchVisible && (
-            <div className="searchPopup">
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={handleSearch}
-                placeholder="Search..."
-              />
-              {/* Additional search functionality or results can be displayed here */}
-            </div>
+            <JoinPOP ClosePop={setJoinBool} />
+              // {/* Additional search functionality or results can be displayed here */}
           )}
         </li>
         <li>

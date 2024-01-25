@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
+import React from "react";
+import { useLocation } from 'react-router-dom';
+
 import './Profile.css';
 
 interface User {
@@ -13,21 +14,26 @@ interface ProfileProps {
     user: User;
 }
 
-function Profile({ user }: ProfileProps) {
+const Profile=() => {
+    const location = useLocation();
+    const user = location.state.user;
+    const userImage = "./assets/mcharouh.jpg";
 
     return (
-        <div className="Profile">
-        <div className="Container">
-            <div className="overview">
-                <img src={user.image} alt="UserImg" className="UserImg" style={{width:"100px"}} />
-                <p> {user.name} </p>
-                <div className="progress">
-                    <div className="progress-value"></div>
-                </div>
+      <div className="Profile">
+        <div className="Container" style={{ backgroundSize: 'cover', backgroundImage: `url(${user?.image || userImage})` }}>
+          <div className="overview">
+            <img src={user?.image} alt="UserImg" className="UserImg" style={{ width: "100px" }} />
+            <p>{user?.name}</p>
+            <div className="progress">
+              <div className="progress-value"></div>
             </div>
+          </div>
         </div>
         <div className="History"></div>
-        </div>
+      </div>
     );
+    
 }
+
 export default Profile;
