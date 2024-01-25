@@ -26,7 +26,7 @@ body {
 .Msgs,
 .bubble,
 .TBox,
-.Send {
+.Send, .UserOptContainer {
   border: 1px solid rgb(83, 149, 207);
   border-radius: 10px;
   background: linear-gradient(
@@ -87,3 +87,31 @@ text-indent: 10px;}
   word-wrap: break-word;
   word-break: keep-all;
 }
+
+.UserOptContainer{
+  margin-left: auto;
+  /* border-radius: px; */
+
+}
+.UserOpt {
+  appearance: none;
+  background-color: transparent;
+  /* width: max-content; */
+  padding: 5px;
+  padding-right: 25px; 
+  position: relative; 
+}
+
+.UserOpt option {
+  padding: 10px;
+  color: #333;
+}
+
+/* .UserOpt:after {
+  content: '\25BC';
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  pointer-events: none; 
+} */
