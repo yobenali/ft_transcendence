@@ -3,6 +3,8 @@ import { io } from 'socket.io-client';
 import User from './Game'
 import './Chat.css'
 import axios from 'axios';
+import ChatView from './ChatView';
+
 
 const socket = io('http://localhost:3003', {transports: ['websocket']})
 
@@ -22,7 +24,7 @@ interface User {
 const Chat = () => {
 
     const [conv, setConv] = useState<string>('');
-    const [messages, setMsg] = useState<Msg[]>([ ]);
+    const [messages, setMsg] = useState<Msg[]>([]);
     const [newMsg, setNewMsg] = useState<string>('');
     const sendMessage = () => {
         socket.emit('message', {
@@ -60,13 +62,7 @@ const Chat = () => {
                 <div className="ChatBox">
                 <div className="User"></div>
                   <div className="Msgs">
-                    <div>
-
-                    {messages && messages.map((value, index) => (
-                      <div key={index}> {value.sendID} {value.msg}
-                  </div>
-                ))}
-                </div>
+                    <ChatView message={messages}/>
                   </div>
                   <input className="TBox"
                   value={newMsg}

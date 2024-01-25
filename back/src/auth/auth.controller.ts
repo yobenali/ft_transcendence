@@ -6,6 +6,7 @@ import { Request, Response } from 'express';
 // import { Request, Response } from 'express';
 import { PrismaService } from 'prisma/prisma.service';
 import { AuthService } from './auth.service';
+import { AtGuard } from './guards/at.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -37,7 +38,7 @@ export class AuthController {
       //TODO set firstLogin here
       const us = await this.authService.createUser(user);
     }
-    res.cookie('Access-Token', req.user['token'], {httpOnly: true});
+    res.cookie('Access-Token', req.user['token'], {httpOnly: true, });
     res.cookie('Refresh-Token', req.user['rfsh'], {httpOnly: true});
     // if (this.authService.check2FaStatus(user.id))
     // {
@@ -49,7 +50,9 @@ export class AuthController {
   }
     
   @Get('check')
+  // @UseGuards(AtGuard)
   checkLoggedStatus(@Req() req:Request){
+    
     if (req.cookies['Access-Token'] === undefined){
       // req.res.redirect('http://localhost:3000/login')
       return {status: 404, msg: 'Not Logged'}

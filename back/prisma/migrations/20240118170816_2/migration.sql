@@ -1,15 +1,17 @@
--- CreateEnum
-CREATE TYPE "MsgType" AS ENUM ('PRIVATE', 'PUBLIC', 'DUO');
+/*
+  Warnings:
 
--- CreateTable
-CREATE TABLE "Channel" (
-    "id" TEXT NOT NULL,
-    "name" TEXT,
-    "ownerId" INTEGER,
-    "type" "MsgType" NOT NULL DEFAULT 'DUO',
+  - You are about to drop the `_members` table. If the table is not empty, all the data it contains will be lost.
 
-    CONSTRAINT "Channel_pkey" PRIMARY KEY ("id")
-);
+*/
+-- DropForeignKey
+ALTER TABLE "_members" DROP CONSTRAINT "_members_A_fkey";
+
+-- DropForeignKey
+ALTER TABLE "_members" DROP CONSTRAINT "_members_B_fkey";
+
+-- DropTable
+DROP TABLE "_members";
 
 -- CreateTable
 CREATE TABLE "_ChannelToUser" (
