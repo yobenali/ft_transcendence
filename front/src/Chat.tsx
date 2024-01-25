@@ -3,35 +3,52 @@ import { io } from 'socket.io-client';
 import User from './Home'
 import './Chat.css'
 import axios from 'axios';
+import Login from './login';
+import ChatContainer from './ChatContainer';
+import ListContainer from './ListContainer';
+import { join } from 'path';
+import JoinPOP from './Popup/JoinPop';
+import ChatView from './ChatView';
+
 
 const socket = io('http://localhost:3003', {transports: ['websocket']})
 
 interface Msg{
+  login: string,
   sendID: number,
   roomName: string
   reveiveID: number,
   msg: string
 }
 
-interface User {
+export const Context = React.createContext();
+export interface User {
   id: number,
   name: string,
   image:string,
+  login:string,
   channelID: string
 }
 const Chat = () => {
 
     const [conv, setConv] = useState<string>('');
-    const [messages, setMsg] = useState<Msg[]>([ ]);
+    const [messages, setMsg] = useState<Msg[]>([]);
     const [newMsg, setNewMsg] = useState<string>('');
     const sendMessage = () => {
-        socket.emit('message', {
-          roomName:  conv,
-          msg: newMsg,
-        })
-        
-        setNewMsg('')
+      if(newMsg.trim() === ''){
+        return;
+      }
+      socket.emit('message', {
+        roomName:  conv,
+        msg: newMsg,
+        login: Login,
+      })
+      setNewMsg('')
     }
+    const [SelectedUser, setSelectedUser] = useState<User | null>(null);
+    const handleFriendClick = (user: User) => {
+      setSelectedUser(user);
+    };
 
     const [users, setUser] = useState<User[] | null >([]);
     const fetch = () => {
@@ -47,59 +64,41 @@ const Chat = () => {
   useEffect(() =>{
     fetch();
   }, []);
+
   useEffect(() => {
-    
     socket.on('message', (message) => {
-        console.log('==', message)
-      setMsg([...messages, message]);
+        console.log('==', message);
+        setMsg([...messages, message]);
+        // fetch();
     });
-  }, [messages]);
+}, [messages]);
 
-    return (<div>
-              <div className="chat">
-                <div className="ChatBox">
-                <div className="User"></div>
-                  <div className="Msgs">
-                    <div>
+const[JoinBool, setJoinBool] = useState(false);
 
-                    {messages && messages.map((value, index) => (
-                      <div key={index}> {value.sendID} {value.msg}
-                  </div>
-                ))}
-                </div>
-                  </div>
-                  <input className="TBox"
-                  value={newMsg}
-                  onChange={(e)=>{
-                    setNewMsg(e.target.value)
-                  }}>
-                  </input>
-                    <button className="Send" onClick={sendMessage}></button>
-                </div>
-                <div className='List'>
-                  {/* <div className='Toggle'></div> */}
-                  <div className='friend-container'>
-                {users && users.map((User, index) => (
-                  <button onClick={()=>{setConv(User.channelID)}}
-                   className='friend' key={index}>
-                    <img className='img' src={User.image} alt={User.name} />
-                    {User.name}
-                  </button>
-                ))}
-                <button className='CreateGroup'></button>
-                <button className='JoinGroup'></button>
-                </div>
-                </div>
-                {/* <h1>HEEE</h1> */}
-
+  
+  //TODO:Instead of using Name, let's use login for optimal resizability.
+  return (
+    <Context.Provider value={[JoinBool, setJoinBool]}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center' }}>
+        <ChatContainer
+          SelectedUser={SelectedUser}
+          messages={messages}
+          newMsg={newMsg}
+          setNewMsg={setNewMsg}
+          sendMessage={sendMessage}
+        />
+        <ListContainer
+          users={users}
+          setConv={setConv}
+          joinGroup={joinGroup}
+          handleFriendClick={handleFriendClick}
+        />
       </div>
-      <div>
-        {/* "HELLLO" */}
-        {/* <input type='text' value={newMsg} onChange={(e)=>setNewMsg(e.target.value)}/> */}
-        {/* <button onClick={sendMessage}>Send</button> */}
-        {/* <button onClick={joinGroup}>join grp</button> */}
-      </div> 
-    </div>)
+      {JoinBool && <JoinPOP ClosePop={setJoinBool} />}
+    </div>
+  </Context.Provider> 
+  )
 }
 
 export default Chat;
