@@ -23,13 +23,15 @@ const ChatContainer = ({ SelectedUser, messages, newMsg, setNewMsg, sendMessage 
 
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedValue = event.target.value;
-    setSelects(selectedValue);
-    
+    // setSelects(selectedValue);
+    if (selectedValue !== selects) {
+      setSelects(selectedValue);
+    }
     if (selectedValue === 'block'){
       console.log("Blocking triggered");
       //implimentation of blocking a guy
     }
-    else if (selectedValue === 'invite'){
+    else if (selectedValue === 'invite for a game'){
       console.log("invite triggered");
       //impliment of inviting a guy (already exists z3ma ana 3arfha kayna)
     }
@@ -54,7 +56,7 @@ const ChatContainer = ({ SelectedUser, messages, newMsg, setNewMsg, sendMessage 
             <select name="" id="" className="UserOpt" onChange={handleSelectChange}>
               <option value="" disabled selected>Select an option</option>
               <option value="block" className="block">Block</option>
-              <option value="invite" className="invite">Invite</option>
+              <option value="invite" className="invite">Invite for a game</option>
               <option value="mute" className="mute">Mute</option>
               <option value="viewProfile" className="viewProfile">View Profile</option>
             </select>
