@@ -41,7 +41,7 @@ const ChatContainer = ({ SelectedUser, messages, newMsg, setNewMsg, sendMessage 
     }
     else if (selectedValue === 'viewProfile'){
       console.log("profile triggered");
-      navigate('/profile')
+      navigate('/profile', { state: { user: SelectedUser } });
       //la hadi ana sf dw
     }
   };

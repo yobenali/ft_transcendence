@@ -125,7 +125,6 @@ const FirstPop = ({close}:PopupProps)=>{
     },[dfa])
     return (
         <div className="Popup-parent">
-            <p> HdsaII </p>
             <div className="Popup-content">
           <button> 
             <img className="OGimg" alt="Avatar" src={User?.image} style={{width: 100, height:100}}/> 
