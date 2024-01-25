@@ -27,9 +27,9 @@ import { ChatService } from 'src/chat/chat.service';
       let channel = await this.chat.getChannelID(me.id, frs.id.toString())
     return {...frs, channelID: channel.id}
     }))
-    console.log(friends)
     return friends
   }
+
  // TODO change it to post
   @Get('invite/:user')
   async sendFriendRequest(@GetUser() me, @Param() param,@Res() res: Response){
@@ -55,7 +55,6 @@ import { ChatService } from 'src/chat/chat.service';
           res.status(404).json('User not found')
       }
   }
-
 
   @Get('list')
   @UseGuards(AtGuard)

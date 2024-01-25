@@ -58,6 +58,7 @@ function Game(): JSX.Element {
         
     }
     useEffect(()=>{
+        console.log(localStorage.getItem("Logged"))
     fetchUser();
 }, []);
 return (

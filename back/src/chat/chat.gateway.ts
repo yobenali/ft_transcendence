@@ -47,26 +47,26 @@ export class ChatGateway implements OnGatewayConnection{
     console.log('=>', user)
         //POST MSG
     await this.chat.createMsg(msg.roomName, user, msg.msg)
-    this.server.to(msg.roomName).emit('message', { sendID: user ,msg: msg.msg})
+    this.server.to(msg.roomName).emit('message', { sendID: user ,msg: msg.msg, roomName: msg.roomName})
     //TODO should create a socket room == channelID right after choosin user to have a conv with
       // then send msg to client socket through room(channelID)
   }
 
   //ON CLICK => emit to server/client join room
         //   => create channel with both users in db
-  @SubscribeMessage('join_channel')
-  async joinChannel(@ConnectedSocket() socket: Socket, @MessageBody() msg){
-    const userID = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
-    console.log(socket.id, ' ', userID)
-    socket.rooms.forEach((v,v2, s)=>{
-      console.log(s)
-    })
+  // @SubscribeMessage('join_channel')
+  // async joinChannel(@ConnectedSocket() socket: Socket, @MessageBody() msg){
+  //   const userID = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
+  //   console.log(socket.id, ' ', userID)
+  //   socket.rooms.forEach((v,v2, s)=>{
+  //     console.log(s)
+  //   })
 
     
-    const channel = await this.chat.getChannelID(userID, msg.receiveID)
-    if (!socket.rooms.has(channel.id))
-      socket.join(channel.id)
-  }
+  //   const channel = await this.chat.getChannelID(userID, msg.receiveID)
+  //   if (!socket.rooms.has(channel.id))
+  //     socket.join(channel.id)
+  // }
   //should find a way to add both users socket to room
 
 

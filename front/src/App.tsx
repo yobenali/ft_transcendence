@@ -8,17 +8,25 @@ import Profile from './Profile';
 import Settings from './Settings';
 import Navbar from './Navbar';
 
+import axios from 'axios';
 function App (){
   const [isLogged, setIsLogged] = useState(()=>{
     const status = localStorage.getItem('Logged');
     return status? JSON.parse(status): false;
   })
-  const [isFirstLog, SetisFirstLogin] = useState(() =>{
-    const status = localStorage.getItem('Firstlog')
-  })
+   const check = ()=>{
+     console.log("===")
+    const m = axios.get("http://localhost:3003/auth/check", {withCredentials: true})
+    m.then((rsp)=>{
+      const d = rsp.data
+      // if (rsp.status === 200)
+      console.log(d)
+    })
+   }
   useEffect(()=> {
     localStorage.setItem('Logged', isLogged)
-    // console.log(isLogged);
+    check()
+    console.log('==', isLogged);
   },[isLogged]);
 
   interface User{
@@ -29,6 +37,7 @@ function App (){
   }
 
   return (
+    
     <Router>
       {isLogged && <Navbar />} 
       <Routes>

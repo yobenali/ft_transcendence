@@ -18,7 +18,7 @@ export class UserController {
  @Get('me')
   getUserData(@GetUser() req:any){
     return req;
-   }
+  }
 
  @Get('uploads/:img')
  getImage(@Param('img') image, @Res() res){

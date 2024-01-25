@@ -35,9 +35,10 @@ model User {
   blockedBy      Block[] @relation("userBlocked")
   blocked     Block[] @relation("blockedBy")
 
-  channel     Channel[]
   msg         Message[]
 
+  channel     Channel[] 
+  adminAt     Channel[] @relation("admins")
 }
 
 model Channel{
@@ -46,8 +47,12 @@ model Channel{
   name      String?
   ownerId   Int?
   type      MsgType @default(DUO)
-  members   User[]
   message   Message[] @relation("chat")
+  code      String?
+  image     String?
+
+  members   User[]
+  admins    User[] @relation("admins")
 }
 
 model Message{
