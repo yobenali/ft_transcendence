@@ -19,6 +19,7 @@ model User {
   name        String    @unique
   login       String?
   image       String?
+  bio         String?
   at          String?
   rt          String?
   is2fa       Boolean   @default(false)

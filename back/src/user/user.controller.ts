@@ -58,6 +58,18 @@ export class UserController {
  }
 
   @UseGuards(AtGuard)
+  @Get('bio')
+  async getUsersBio(@GetUser() me){
+    return await this.userService.getBio(me.id)
+  }
+
+  @UseGuards(AtGuard)
+  @Post('bio')
+  async setUsersBio(@GetUser() me, @Body() body){
+    await this.userService.setBio(me.id, body.bio)
+  }
+
+  @UseGuards(AtGuard)
   @Get('isFirstLog')
   async getIsFirstLog(@GetUser() user, @Res() res){
     const state = await this.userService.getIs1stLog(user.id)
