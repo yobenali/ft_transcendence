@@ -1,5 +1,5 @@
 import axios from "axios";
-import 'animate.css';
+// import 'animate.css';
 import { type } from "os";
 import React, { ChangeEvent, useEffect, useState, useTransition } from "react";
 import './firstLoginPop.css';

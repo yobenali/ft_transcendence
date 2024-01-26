@@ -1,0 +1,123 @@
+.Settings-Container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border: 1px solid rgb(83, 149, 207);
+    border-radius: 40px;
+    margin: 1% 0 0 1%;
+    background: linear-gradient(
+      50deg,
+      rgba(2, 8, 39, 0.4) 12%,
+      rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    padding: 10px;
+    /* margin-top: 5%; */
+    /* margin-left: 10%; */
+    width: 90vw;
+    height: 97vh;
+  }
+
+.tfa {
+  margin-left: 2%;
+  content: url("./assets/Settings/2FA.png");
+  width: 20%;
+  margin-top: 5%;
+}
+
+.change-name {
+  margin-left: 2%;  
+  content: url("./assets/Settings/Change\ User\ Name.png");
+  width: 60%;
+  margin-top: 5%;
+}
+
+.change-background {
+  margin-left: 2%;
+  width: 60%;
+  margin-top: 5%;
+}
+
+.delete-account {
+  content: url("./assets/Settings/Delete\ Account.png");
+  width: 60%;
+  margin-top: 5%;
+  margin-left: 2%;
+}
+
+h2 {
+    margin-left: 2%;
+}
+
+.switch {
+    align-self: flex-end; /* Align the SwitchButton to the right */
+    position: relative;
+    display: inline-block;
+    width: 10%; /* Increased width */
+    height: 7%; /* Increased height */
+}
+  
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: transparent; /* Transparent background */
+    border: 2px solid #ccc; /* Border for visibility */
+    border-radius: 50px;
+    transition: background-color 0.4s;
+}
+  
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 6vh; /* Increased height */
+    width: 4vw; /* Increased width */
+    background-color: rgba(172, 170, 170, 0.849); /* Thumb color */
+    border-radius: 50%;
+    transition: transform 0.4s;
+}
+
+input:checked + .slider {
+    background-color: #282f7777; /* Blue night color */
+    border-color: #282e7777; /* Blue night color for the border */
+}
+
+input:checked + .slider:before {
+    transform: translateX(100%); /* Adjusted transform for the checked state */
+}
+
+.slider.round {
+    border-radius: 50px;
+}
+.slider.round:before {
+    border-radius: 80%;
+}
+
+.userlabel {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1a237e;
+    margin-top: 5%;
+}
+  
+#usernameInput {
+    background-color: transparent;
+    border: 1px solid #ccc; /* Add a border for visibility */
+    color: #fff; /* Set text color to white */
+    padding: 8px; /* Add padding for better appearance */
+    width: 50%; /* Set a default width */
+    border-radius: 20px;
+    margin-left: 2%;
+
+}
+  

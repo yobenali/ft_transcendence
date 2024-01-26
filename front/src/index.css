@@ -221,7 +221,7 @@ h1 {
   color: #ffffff;
 }
 
-button {
+.loginButton {
   border-radius: 20px;
   border: 1px solid transparent;
   background-image: url('./assets/Subtract.png');
