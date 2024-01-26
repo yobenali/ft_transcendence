@@ -32,8 +32,18 @@ export class ChatController {
       data.baningID = me.id
       data.bannedID =  parseInt(body.bannedID)
       data.grpName = body.grpName
+      console.log(data)
       return await this.chat.kickUser(data)
 }
+    @Post("ban")
+    @UseGuards(AtGuard)
+    async banFromGrp(@Body() body, @GetUser() me){
+      const data = new BanDto
+      data.baningID = me.id
+      data.bannedID = +body.bannedID
+      data.grpName = body.grpName
+      return await this.chat.banUserFromGrp(data)
+    }
 
     @Post("admins/add")
     @UseGuards(AtGuard)

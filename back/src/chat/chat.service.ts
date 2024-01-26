@@ -144,11 +144,17 @@ export class ChatService {
         try{
             if (joinData.code == undefined)
                 joinData.code = ""
+            
             const grp = await this.prisma.channel.findUniqueOrThrow({
                 where:{
                     id : joinData.grpName
                 }
             })
+            grp.banned.forEach((value)=>{
+                if (value == joinData.joininID)
+                    throw new Error("banned from this grp")
+            })
+                
             if (grp.type === 'PRIVATE' && joinData.code !== grp.code){
                 throw new Error("Error in code")
             }
@@ -285,6 +291,8 @@ export class ChatService {
         })
     }
     async kickUser(data:BanDto){
+        if (data.baningID === data.bannedID)
+            return 'can\'t ban '
         const getGrp = await this.prisma.channel.findFirst({
             where: {
                 id: data.grpName
@@ -301,22 +309,103 @@ export class ChatService {
                 }
             }
         })
+        //cant ban grp owner
         if (data.bannedID === getGrp.ownerId)
             return 'Grp owner can\'t be banned'
         const isBaninAdmin = getGrp.admins.filter((value)=> {
             if (value.id == data.baningID)
                 return value
         })
+        //cant ban if not admin
         if (isBaninAdmin.length == 0)
             return 'You don\'t have the right to kick'
         const isBannedAdmin = getGrp.admins.filter((value)=> {
             if (value.id == data.bannedID)
                 return value
         })
-        if (isBannedAdmin && isBaninAdmin && getGrp.ownerId !== data.baningID)
+        //cant ban admins if not grp owner
+        console.log(isBaninAdmin.length, '==', isBannedAdmin.length, '===')
+        if (isBannedAdmin.length != 0 && isBaninAdmin.length != 0 && getGrp.ownerId !== data.baningID)
             return "can\'t ban an admin"
-        
-        console.log(isBaninAdmin.length)
+        const kick = await this.prisma.user.update({
+            where:{
+                id: data.bannedID
+            },data: {
+                channel: {
+                    disconnect: [{id: data.grpName}]
+                },adminAt:{
+                    disconnect: [{id: data.grpName}]
+                }
+            }
+        })
 
+    }
+    async banUserFromGrp(data: BanDto){
+        // console.log(data)
+        const group = await this.prisma.channel.findFirst({
+            where:{
+                id: data.grpName,
+                banned: {
+                    has: data.bannedID
+                }                    
+            }
+        })
+        if (group)
+            return 'user already banned'
+        const grp = await this.prisma.channel.findFirst({
+            where: {
+                id: data.grpName
+            },include:{
+                members : {
+                    select: {
+                        id: true
+                    }
+                },
+                admins: {
+                    select : {
+                        id: true
+                    }
+                }
+            }
+        })
+        //cant ban grp owner
+        if (data.bannedID === grp.ownerId)
+            return 'Grp owner can\'t be banned'
+        const isBaninAdmin = grp.admins.filter((value)=> {
+            if (value.id == data.baningID)
+                return value
+        })
+        //cant ban if not admin
+        if (isBaninAdmin.length == 0)
+            return 'You don\'t have the right to kick'
+        const isBannedAdmin = grp.admins.filter((value)=> {
+            if (value.id == data.bannedID)
+                return value
+        })
+        //cant ban admins if not grp owner
+        console.log(isBaninAdmin.length, '==', isBannedAdmin.length, '===')
+        if (isBannedAdmin.length != 0 && isBaninAdmin.length != 0 && grp.ownerId !== data.baningID)
+            return "can\'t ban an admin"
+        await this.prisma.user.update({
+            where:{
+                id: data.bannedID
+            },data: {
+                channel: {
+                    disconnect: [{id: data.grpName}]
+                },adminAt:{
+                    disconnect: [{id: data.grpName}]
+                }
+            }
+        })        
+        await this.prisma.channel.update({
+            where: {
+                id: data.grpName,       
+            },data:{
+                banned: {
+                    push: data.bannedID
+                }
+            }
+        })
+        return data
     }
 }

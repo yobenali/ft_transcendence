@@ -24,9 +24,15 @@ export class BlockController {
     @UseGuards(AtGuard)
     async blockUser(@GetUser() me, @Param() user: string){
         // let id: number = user.id
-        console.log(user)
-        const blocked = await this.profile.getThisUserByLogin(user['user'])
-        this.blockService.blockUser(blocked.id, me.id)
+        try{
+
+            console.log(user)
+            const blocked = await this.profile.getThisUserByLogin(user['user'])
+            this.blockService.blockUser(blocked.id, me.id)
+        }catch(e)
+        {
+            return'user not found'
+        }
 
     }
 
@@ -35,8 +41,12 @@ export class BlockController {
     async unblockUser(@GetUser() me, @Param() user: string){
         // let id: number = user.id
         console.log(user)
-        const blocked = await this.profile.getThisUserByLogin(user['user'])
-        this.blockService.unblockUser(me.id, blocked.id)
+        try{
+            const blocked = await this.profile.getThisUserByLogin(user['user'])
+            this.blockService.unblockUser(me.id, blocked.id)
+        }catch(e){
+            return 'user not found'
+        }
 
     }
 

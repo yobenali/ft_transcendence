@@ -17,6 +17,10 @@ export class UserController {
  @UseGuards(AtGuard)
  @Get('me')
   getUserData(@GetUser() req:any){
+    const d = new Date()
+    d.getTime()
+    // Date.parse()
+    console.log(Date.parse("17:04:54"))
     return req;
   }
 

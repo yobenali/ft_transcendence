@@ -8,8 +8,16 @@ import { ProfileService } from './profile.service';
 export class ProfileController {
     constructor(private readonly profileService: ProfileService){}
 
+  @Get("/user/:login")
+  async getUserByLogin(@Param("login") login){
+    try{
+      return await this.profileService.getThisUserByLogin(login)
+    }catch(e){
+      return 'user not found'
+    }
+  }
 
-  @Get(":id")
+  @Get("/id/:id")
   @UseGuards(AtGuard)
   async getProfile(@GetUser() user,@Param() param, @Res() res){
       await this.profileService.getUserById(parseInt(param.id), parseInt(user.id), true).then((data)=>{
@@ -22,4 +30,5 @@ export class ProfileController {
           res.status(404).json({code :'User not found'})
       })
   }
+
 }

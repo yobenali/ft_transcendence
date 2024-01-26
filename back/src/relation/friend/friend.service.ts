@@ -15,10 +15,18 @@ export class FriendService {
     async sendRequest(user, me){
         const checkUser = await this.prisma.friendReq.findFirst({
             where: {
-                sendID: me.id,
-                receiveID: user.id
+                OR:[
+                    {
+                        sendID: me.id,
+                        receiveID: user.id
+                    },{
+                        sendID: user.id,
+                        receiveID: me.id
+                    }
+                ]
             }
         })
+        console.log("==>***", checkUser)
         if (!checkUser){
             await this.prisma.friendReq.create({
                 data: {
@@ -30,7 +38,8 @@ export class FriendService {
             }).catch((err)=>{
                 console.log("==>", err)
             })
-        }
+        }else
+            return 'request is pending'
     }
     async getAllFriendRequests(id: number){
         const rsp = await this.prisma.friendReq.findMany({
@@ -152,7 +161,7 @@ export class FriendService {
 
     async removeFriend(friend, me){
 
-        const friends = await this.getUserFriend(me)
+        const friends = await this.getUserFriend(me.id)
         console.log('===>', friends)
         let removed 
         friends.forEach((value)=>{

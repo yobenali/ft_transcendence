@@ -44,7 +44,6 @@ model User {
 model Channel{
   id        String @id @default(uuid())
 
-  name      String?
   ownerId   Int?
   type      MsgType @default(DUO)
   message   Message[] @relation("chat")
@@ -53,6 +52,7 @@ model Channel{
 
   members   User[]
   admins    User[] @relation("admins")
+  banned    Int[]
 }
 
 model Message{
