@@ -33,6 +33,9 @@ const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListCon
   };
 
   return (
+    <div className="list_Container">
+      
+    {/* <div className="Group_Container"> </div> */}
     <div className='friend-container'>
       {users && users.map((user, index) => (
         <button
@@ -47,6 +50,7 @@ const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListCon
         <button className='JoinGroup'> <img src={Join} alt="Join Group"  onClick={()=>{setJoinBool(true)}}/></button>
         <button className='CreateGroup'> <img src={Create} alt="Create Group" /></button>
       </div>
+    </div>
     </div>
   );
 }
