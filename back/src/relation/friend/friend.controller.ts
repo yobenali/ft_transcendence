@@ -63,7 +63,6 @@ import { ChatService } from 'src/chat/chat.service';
   }
 
 
-  //TODO change to post
   @Post('accept')
   @UseGuards(AtGuard)
   async acceptFriendRequest(@GetUser() me, @Body() body, @Res() res){

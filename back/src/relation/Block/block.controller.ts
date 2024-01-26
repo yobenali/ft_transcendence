@@ -1,4 +1,4 @@
-import { Get,Controller, UseGuards, Param } from '@nestjs/common';
+import { Get,Controller, UseGuards, Param, Body, Post } from '@nestjs/common';
 import { AtGuard } from 'src/auth/guards/at.guard';
 import { BlockService } from './block.service';
 import { GetUser } from "../../user/user.decorator";
@@ -19,16 +19,15 @@ export class BlockController {
         return blocked
     }
                 
-    //TODO shoudld be a post request
-    @Get('block/:user')
+    @Post('block')
     @UseGuards(AtGuard)
-    async blockUser(@GetUser() me, @Param() user: string){
+    async blockUser(@GetUser() me, @Body() body){
         // let id: number = user.id
         try{
 
-            console.log(user)
-            const blocked = await this.profile.getThisUserByLogin(user['user'])
-            this.blockService.blockUser(blocked.id, me.id)
+            console.log(body.blocked)
+            const blocked = await this.profile.getThisUserByLogin(body.blocked)
+            return this.blockService.blockUser(blocked.id, me.id)
         }catch(e)
         {
             return'user not found'
@@ -36,19 +35,17 @@ export class BlockController {
 
     }
 
-    @Get('unblock/:user')
+    @Post('unblock')
     @UseGuards(AtGuard)
-    async unblockUser(@GetUser() me, @Param() user: string){
+    async unblockUser(@GetUser() me, @Body() body){
         // let id: number = user.id
-        console.log(user)
+        console.log(body.unblocked)
         try{
-            const blocked = await this.profile.getThisUserByLogin(user['user'])
+            const blocked = await this.profile.getThisUserByLogin(body.unblocked)
             this.blockService.unblockUser(me.id, blocked.id)
         }catch(e){
             return 'user not found'
         }
 
     }
-
-    //TODO: check behaviors
 }

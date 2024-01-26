@@ -39,7 +39,6 @@ export class UserController {
    res.end();
  }
 
- //TODO modify it to post (body constains new name)
  @UseGuards(AtGuard)
  @Post('modify_name')
  modifyPlayerName(@GetUser() user ,@Body() body){
@@ -48,7 +47,6 @@ export class UserController {
   return this.userService.changeUsername(username, user)
 }
 
-//TODO: test this one
  @UseGuards(AtGuard)
  @UseInterceptors(FileInterceptor('photo', {dest:"./uploads"}))
  @Post('modify_avatar')

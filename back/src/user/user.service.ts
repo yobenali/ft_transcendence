@@ -33,7 +33,7 @@ async getBio(userId: number){
             id: userId
         }
     })
-    // console.log(user)
+    // console.log(usefc(r)
     return user.bio
 }
 async setFirstLogOff(userID: number){
