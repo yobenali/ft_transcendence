@@ -16,7 +16,26 @@ async logout(user: number){
     }
 })
 }
+async setBio(userId: number, Bio: string)
+{
+    const user = await this.prisma.user.update({
+        where:{
+            id: userId
+        },data:{
+            bio: Bio
+        }
+    })
+}
 
+async getBio(userId: number){
+    const user = await this.prisma.user.findFirst({
+        where:{
+            id: userId
+        }
+    })
+    // console.log(usefc(r)
+    return user.bio
+}
 async setFirstLogOff(userID: number){
     const user = await this.prisma.user.update({
         where:{

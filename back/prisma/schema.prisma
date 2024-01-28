@@ -19,6 +19,7 @@ model User {
   name        String    @unique
   login       String?
   image       String?
+  bio         String?
   at          String?
   rt          String?
   is2fa       Boolean   @default(false)
@@ -35,19 +36,24 @@ model User {
   blockedBy      Block[] @relation("userBlocked")
   blocked     Block[] @relation("blockedBy")
 
-  channel     Channel[]
   msg         Message[]
 
+  channel     Channel[] 
+  adminAt     Channel[] @relation("admins")
 }
 
 model Channel{
   id        String @id @default(uuid())
 
-  name      String?
   ownerId   Int?
   type      MsgType @default(DUO)
-  members   User[]
   message   Message[] @relation("chat")
+  code      String?
+  image     String?
+
+  members   User[]
+  admins    User[] @relation("admins")
+  banned    Int[]
 }
 
 model Message{

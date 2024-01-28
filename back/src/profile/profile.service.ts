@@ -15,8 +15,9 @@ export class ProfileService {
     async getThisUserByLogin(log:string)  {
         const user = await this.prisma.user.findFirstOrThrow({where : {
             login : log,
-        }})
-
+            },
+        })
+        
         return user
     }
 

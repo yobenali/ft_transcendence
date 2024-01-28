@@ -1,4 +1,4 @@
-import { Controller, Get, UseGuards, Param, Res, ParseIntPipe, Req, ParseArrayPipe, HttpCode } from '@nestjs/common';
+import { Controller, Get, Post, UseGuards, Param, Res, ParseIntPipe, Req, ParseArrayPipe, HttpCode, Body } from '@nestjs/common';
 import { AtGuard } from "src/auth/guards/at.guard";
 import { ProfileService } from 'src/profile/profile.service';
 import { GetUser} from "../../user/user.decorator";
@@ -27,15 +27,14 @@ import { ChatService } from 'src/chat/chat.service';
       let channel = await this.chat.getChannelID(me.id, frs.id.toString())
     return {...frs, channelID: channel.id}
     }))
-    console.log(friends)
     return friends
   }
- // TODO change it to post
-  @Get('invite/:user')
-  async sendFriendRequest(@GetUser() me, @Param() param,@Res() res: Response){
-     // console.log(param)
+
+  @Post('invite')
+  async sendFriendRequest(@GetUser() me, @Body() body,@Res() res: Response){
+    console.log(body.invited)
      try{
-       const recv = await this.profileService.getThisUserByLogin(param.user)
+       const recv = await this.profileService.getThisUserByLogin(body.invited)
          if (me.id == recv.id){
            res.status(403).json({error: "cant send request"})
           }else{
@@ -56,7 +55,6 @@ import { ChatService } from 'src/chat/chat.service';
       }
   }
 
-
   @Get('list')
   @UseGuards(AtGuard)
   async getFriendrequests(@GetUser() user){
@@ -65,11 +63,11 @@ import { ChatService } from 'src/chat/chat.service';
   }
 
 
-  //TODO change to post
-  @Get('accept/:user')
+  @Post('accept')
   @UseGuards(AtGuard)
-  async acceptFriendRequest(@GetUser() me, @Param() param, @Res() res){
-    this.profileService.getThisUserByLogin(param.user).then(async(user)=>{
+  async acceptFriendRequest(@GetUser() me, @Body() body, @Res() res){
+    console.log(body.accepted)
+    this.profileService.getThisUserByLogin(body.accepted).then(async(user)=>{
       console.log(user)
       const friendReq = await this.friendService.acceptFriendReq(user, me).then().catch((e)=>{
             // console.log(e)
@@ -81,20 +79,23 @@ import { ChatService } from 'src/chat/chat.service';
     })
   }
 
-  @Get('refuse/:friend')
-  async refuseFriendReq(@GetUser() me, @Param() param){
-    const friend = await this.profileService.getThisUserByLogin(param.friend)
-    // console.log('>', friend)
-    await this.friendService.refuseReq(me, friend)
+  @Post('refuse')
+  async refuseFriendReq(@GetUser() me, @Body() body){
+    try{
+      const friend = await this.profileService.getThisUserByLogin(body.refused)
+      // console.log('>', friend)
+      await this.friendService.refuseReq(me, friend)
+    }catch(e){
+      return 'user not found'
+    }
    }
 
-  //TODO : POST METHOD or Delete
   @HttpCode(HttpStatusCode.Accepted)
-  @Get('remove/:friend')
+  @Post('remove')
   @UseGuards(AtGuard)
-  async removeFriend(@Param() param, @GetUser() me, @Res() res){
+  async removeFriend(@Body() body, @GetUser() me, @Res() res){
     try{
-      const user = await this.profileService.getThisUserByLogin(param.friend)
+      const user = await this.profileService.getThisUserByLogin(body.removed)
       // console.log(user)
       await this.friendService.removeFriend(user, me)
       res.json('removed')

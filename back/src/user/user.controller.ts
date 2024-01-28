@@ -17,8 +17,12 @@ export class UserController {
  @UseGuards(AtGuard)
  @Get('me')
   getUserData(@GetUser() req:any){
+    const d = new Date()
+    d.getTime()
+    // Date.parse()
+    console.log(Date.parse("17:04:54"))
     return req;
-   }
+  }
 
  @Get('uploads/:img')
  getImage(@Param('img') image, @Res() res){
@@ -35,7 +39,6 @@ export class UserController {
    res.end();
  }
 
- //TODO modify it to post (body constains new name)
  @UseGuards(AtGuard)
  @Post('modify_name')
  modifyPlayerName(@GetUser() user ,@Body() body){
@@ -44,7 +47,6 @@ export class UserController {
   return this.userService.changeUsername(username, user)
 }
 
-//TODO: test this one
  @UseGuards(AtGuard)
  @UseInterceptors(FileInterceptor('photo', {dest:"./uploads"}))
  @Post('modify_avatar')
@@ -52,6 +54,18 @@ export class UserController {
   console.log('=>',file.path)
   return this.userService.changeAvatar(file.path, user)
  }
+
+  @UseGuards(AtGuard)
+  @Get('bio')
+  async getUsersBio(@GetUser() me){
+    return await this.userService.getBio(me.id)
+  }
+
+  @UseGuards(AtGuard)
+  @Post('bio')
+  async setUsersBio(@GetUser() me, @Body() body){
+    await this.userService.setBio(me.id, body.bio)
+  }
 
   @UseGuards(AtGuard)
   @Get('isFirstLog')

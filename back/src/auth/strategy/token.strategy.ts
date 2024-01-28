@@ -1,12 +1,9 @@
 import { PassportStrategy } from "@nestjs/passport";
 import {Strategy, ExtractJwt} from 'passport-jwt'
-import { Request } from 'express'
+import { request, Request, Response } from 'express'
 import { Injectable, Req, UnauthorizedException } from "@nestjs/common";
 import { PrismaService } from "prisma/prisma.service";
 
-type load = {
-    sub: number
-}
 @Injectable()
 export class tokenStrat extends PassportStrategy(Strategy, 'jwt'){
     constructor(private prisma: PrismaService){
@@ -14,19 +11,26 @@ export class tokenStrat extends PassportStrategy(Strategy, 'jwt'){
             // passReqToCallback: true,
             jwtFromRequest: ExtractJwt
             .fromExtractors([
-                (req: Request)=>{
-                    return (req.cookies['Access-Token'])}]),
-            secretOrKey: 'lmodpas'
-        });
-    }
-    async validate(payload: any) {
-        const user = await this.prisma.user.findUnique({
+                (req: Request, res: Response)=>{
+                    const cookie = req.cookies['Access-Token']
+                    console.log('=>', cookie)
+                    // if (cookie)
+                        return (cookie)
+                    // return null
+                    // throw new UnauthorizedException("token not found")
+                        }]),
+                        secretOrKey: 'lmodpas'
+                    });
+                }
+        async validate(payload: any) {
+            console.log('this is the payload : ', payload)
+            const user = await this.prisma.user.findFirst({
             where: {
                 id: +payload
             }
         })
-        // throw new UnauthorizedException("azeaze");
-        if (user)
-            return user;
+        if (!user) 
+            throw new UnauthorizedException('Invalid token or user not found')
+        return user;
     }
 }

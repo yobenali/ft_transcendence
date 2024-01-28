@@ -11,6 +11,8 @@ export class BlockService {
     ){}
 
     async blockUser(blckId: number, myId: number){
+        if (blckId == myId)
+            return 'can\'t block urself ya zbi'
         const blockedUsers = await this.prisma.block.findFirst({
             where:{
                 blockedId: blckId ,
@@ -27,6 +29,7 @@ export class BlockService {
                 }
             })
             console.log("####",user)
+            return 'blocked'
         }
     }
 

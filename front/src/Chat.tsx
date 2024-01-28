@@ -7,6 +7,7 @@ import ChatContainer from './ChatContainer';
 import ListContainer from './ListContainer';
 import { join } from 'path';
 import JoinPOP from './Popup/JoinPop';
+import ChatView from './ChatView';
 
 
 const socket = io('http://localhost:3003', {transports: ['websocket']})
@@ -30,7 +31,7 @@ export interface User {
 const Chat = () => {
 
     const [conv, setConv] = useState<string>('');
-    const [messages, setMsg] = useState<Msg[]>([ ]);
+    const [messages, setMsg] = useState<Msg[]>([]);
     const [newMsg, setNewMsg] = useState<string>('');
     const sendMessage = () => {
       if(newMsg.trim() === ''){
