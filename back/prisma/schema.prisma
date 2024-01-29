@@ -40,6 +40,15 @@ model User {
 
   channel     Channel[] 
   adminAt     Channel[] @relation("admins")
+  mutedIn     MutedGrp[] @relation("MutedFromGrp")
+}
+
+model MutedGrp{
+  grpName   String 
+  muteEnd   DateTime?
+  muted     User @relation("MutedFromGrp", fields:[mutedID], references: [id])
+  mutedID   Int
+  @@id([grpName, mutedID])
 }
 
 model Channel{

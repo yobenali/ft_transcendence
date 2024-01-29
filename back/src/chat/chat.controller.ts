@@ -9,7 +9,33 @@ export class ChatController {
     constructor(
         private chat: ChatService
     ){}
-    
+    //should get muted muteTime(minutes) in body 
+    @Post('mute')
+    @UseGuards(AtGuard)
+    async muteUser(@GetUser() me, @Body() body){
+      const data = new BanDto()
+      data.baningID = me.id
+      data.bannedID = +body.bannedID
+      data.grpName = body.grpName
+      const w9 = new Date()
+      const w8 = new Date()
+      w8.setTime(w9.getTime()+ body.banTime * 60 * 1000)
+      console.log(w8)
+      data.banTime = w8
+
+      // if (w9.getTime() > w8.getTime())
+      // else
+      //   console.log(w9 ,'<', w8 )
+
+      // const w7 = new Date()
+      // w7.setTime(w9.getTime()+ 2 *60 * 1000)
+      // if (w8.getTime() > w7.getTime())
+      //   console.log(w8 ,'>', w7 )
+      // else
+      //   console.log(w8 ,'<', w7 )
+
+      return await this.chat.muteUserFromGrp(data)
+    }
     //JUST TESTING 
     @Post('leave')
     async leave(@Body() body, @GetUser() me){
@@ -19,7 +45,7 @@ export class ChatController {
       
       console.log(data)
       await this.chat.quitChannel(data)
-    }
+    }  
 
     @Post("kick")
     @UseGuards(AtGuard)
@@ -43,6 +69,16 @@ export class ChatController {
       data.bannedID = +body.bannedID
       data.grpName = body.grpName
       return await this.chat.banUserFromGrp(data)
+    }
+
+    @Post('unban')
+    @UseGuards(AtGuard)
+    async unbanFromGrp(@GetUser() me, @Body() body){
+      const data =  new BanDto()
+      data.bannedID = +body.unbanned
+      data.grpName = body.grpName
+      data.baningID = me.id
+      return await this.chat.unbanUserFromGrp(data)
     }
 
     @Post("admins/add")
