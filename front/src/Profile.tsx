@@ -29,10 +29,9 @@ const Profile = () => {
 
   return (
     <div className="Profile">
-      <div className="Container" style={{ backgroundSize: 'cover', backgroundImage: `url(${user?.image || userImage})` }}>
-        <div className="overview">
+      <div className="overview" style={{ backgroundSize: 'cover', backgroundImage: `url(${user?.image || userImage})` }}>
           <img src={user?.image} alt="UserImg" className="UserImg" style={{ width: "100px" }} />
-          <p>{user?.name}</p>
+          <p className="Name">{user?.name}</p>
           <button
             className={`invite ${friendRequestSent ? "disabled" : ""}`}
             onClick={handleFriendRequest}
@@ -40,9 +39,9 @@ const Profile = () => {
           >
             {friendRequestSent ? "Friend Request Sent" : "Send a friend request"}
           </button>
-        </div>
       </div>
       <div className="History">
+        <header className="_History">HISTORY</header>
         <div className="playerVsPlayer">
           <img className="PLeft" src={user.image} alt="msg" style={{ width: "50px" }}/> 
           <span className="Score">VS</span>
@@ -53,8 +52,11 @@ const Profile = () => {
           <span className="Score">VS</span>
           <img className="PRight" src={PlaceHolder} alt="msg" style={{ width: "50px" }}/> 
         </div>
+        </div>
+      <div className="LeaderBoard">
+        <header className="_LeaderBoard">LeaderBoard</header>
         
-        </div>
+      </div>
 
     </div>
   );

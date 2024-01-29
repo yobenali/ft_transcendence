@@ -35,7 +35,12 @@ const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListCon
   return (
     <div className="list_Container">
       
+      //bool to check if the toggle value is set to groups or friends
+
     {/* <div className="Group_Container"> </div> */}
+    <div className="Group_container">
+      {groups && groups.map((group, index) => ( btn.group))}
+    </div>
     <div className='friend-container'>
       {users && users.map((user, index) => (
         <button
