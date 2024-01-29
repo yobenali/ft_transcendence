@@ -10,28 +10,47 @@ const Profile = () => {
   const userImage = "./assets/mcharouh.jpg";
 
   const [friendRequestSent, setFriendRequestSent] = useState(false);
+  const [friendBlocked, setFriendBlocked] = useState(false)
 
   const handleFriendRequest = () => {
     const baseURL = "http://localhost:3003/friend";
 
     axios
-      .get(`${baseURL}/invite/${user.login}` , {withCredentials:true})
+      .post(`${baseURL}/invite` , {invited:user.login} , {withCredentials:true})
       .then((response) => {
-        console.log(response.data);
-        // Handle success, update UI, show a success message, etc.
-        setFriendRequestSent(true); // Set state to indicate that the request has been sent
+        // console.log(response.data);
+        setFriendRequestSent(true);
       })
       .catch((error) => {
-        console.error("Error sending friend request:", error.message);
-        // Handle errors, show an error message to the user, etc.
+        console.error("7ala chaba khoya 7bibi:", error.message);
       });
   };
 
+  const handleBlock = () => {
+    const baseURL = "http::/localhost:3003/friend";
+    axios
+      .post(`${baseURL}/block/${user.login}` , {withCredentials:true})
+      .then((response) => {
+        console.log(response.data);
+        setFriendBlocked(true);
+      })
+      .catch((error) => {
+        console.error("7ala chaba khoya 7bibi:", error.message);
+      }); 
+  }
+
   return (
     <div className="Profile">
-      <div className="overview" style={{ backgroundSize: 'cover', backgroundImage: `url(${user?.image || userImage})` }}>
+<div className="overview" style={{ backgroundSize: 'cover', filter: 'blur(50%)', backgroundImage: `url(${user?.image || userImage})` }}>
           <img src={user?.image} alt="UserImg" className="UserImg" style={{ width: "100px" }} />
           <p className="Name">{user?.name}</p>
+          {/* <p className="Bio">{user?.bio}</p> */}
+          <button 
+          className={`invite ${friendBlocked ? "disabled" : ""}`}
+          onClick={handleBlock}
+          disabled={friendBlocked}
+        
+          ></button>
           <button
             className={`invite ${friendRequestSent ? "disabled" : ""}`}
             onClick={handleFriendRequest}
@@ -55,6 +74,11 @@ const Profile = () => {
         </div>
       <div className="LeaderBoard">
         <header className="_LeaderBoard">LeaderBoard</header>
+        <ul className="leader">
+          <li className="userlist"> <img src={user.image} alt="msg" style={{ width: "50px", borderRadius: "50px" }} /> {user.name} </li>
+          <li className="userlist">ONE</li>
+          <li className="userlist">ONE</li>
+        </ul>
         
       </div>
 

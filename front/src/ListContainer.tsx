@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import './ListContainer.css';
 // import Msg from './Chat';
 import User from './Chat';
@@ -6,6 +6,8 @@ import Create from './Buttons/CreateGroup.png'
 import Join from './Buttons/JoinGroup.png'
 import JoinPOP from './Popup/JoinPop';
 import { Context } from './Chat';
+import axios from 'axios';
+import { setgroups } from 'process';
 
 interface User {
   id: number;
@@ -22,26 +24,32 @@ interface ListContainerProps {
   joinGroup: () => void;
 }
 
+
+
 const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListContainerProps) => {
   const [JoinBool, setJoinBool] = useContext(Context);
   const [activeFriend, setActiveFriend] = useState<string | null>(null);
-
+  const [groups, setgroups] = useState([]);
+  
+  const  ListGroups = () => {
+    
+    axios.get("http://localhost:3003/chat/groups", {withCredentials:true}).then((response) =>{(setgroups(response.data)); console.log(response)})
+  }
   const setConvAndHandleClick = (channelID: string, user: User) => {
     setConv(channelID);
     handleFriendClick(user);
-    setActiveFriend(user.channelID); // Set the active friend
+    setActiveFriend(user.channelID);
   };
+  useEffect(() => {
+    ListGroups();
+  },[users])
 
   return (
     <div className="list_Container">
-      
-      //bool to check if the toggle value is set to groups or friends
-
-    {/* <div className="Group_Container"> </div> */}
-    <div className="Group_container">
-      {groups && groups.map((group, index) => ( btn.group))}
-    </div>
     <div className='friend-container'>
+      {groups && groups.map((data, index) => (
+        <p> {data.id} </p>
+      ))}
       {users && users.map((user, index) => (
         <button
           onClick={() => setConvAndHandleClick(user.channelID, user)}
