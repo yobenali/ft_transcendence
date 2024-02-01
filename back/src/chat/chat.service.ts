@@ -515,4 +515,25 @@ export class ChatService {
         })
         return 'unbanned'
     }
+//jrb meak hdchi a mehdi
+    async changeGrpImage(data: GrpModifDto){
+        try{
+            await this.prisma.channel.findFirstOrThrow({
+                where: {
+                    id: data.grpName
+                }
+            })
+            await this.prisma.channel.update({
+                where:{
+                    id: data.grpName
+                },data:{
+                    image: data.grpImg
+                }
+            })
+            return 'update'
+        }catch(e)
+        {
+            return 'grp not found'
+        }
+    }
 }

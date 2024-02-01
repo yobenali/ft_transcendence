@@ -136,6 +136,16 @@ export class ChatController {
       return await this.chat.removePassword(data)
     }
 
+    @Post("updateGrpImg")
+    @UseGuards(AtGuard)
+    async updategrpImage(@Body() body, @GetUser() me){
+      const data = new GrpModifDto()
+      data.grpName = body.grpName
+      data.grpImg = body.grpImg
+      data.ownerID = me.id
+       return await this.chat.changeGrpImage(data)
+    }
+
     @Get(":room")
     async getChatMsg(@Param('room') room){
       // console.log(room)
