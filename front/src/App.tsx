@@ -32,21 +32,6 @@ function App (){
     check()
     console.log('==', isLogged);
   },[isLogged]);
-
-  // interface User {
-  //   id: 94490;
-  //   name: "Mehdi Charouh";
-  //   image: typeof IMG;
-  //   login: "mcharouh";
-  // }
-
-  // const userInstance: User = {
-  //   id: 94490,
-  //   name: "Mehdi Charouh",
-  //   image: IMG,
-  //   login: "mcharouh",
-  // };
-
   return (
     
     <Router>

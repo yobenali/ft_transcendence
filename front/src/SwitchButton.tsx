@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import './Settings.css';
 
-function SwitchButton() {
+function SwitchButton({ onToggle }) {
   const [isToggled, setIsToggled] = useState(false);
 
   const handleToggle = () => {
-    setIsToggled(!isToggled);
+    const newToggledState = !isToggled; // Calculate the new toggled state
+    setIsToggled(newToggledState); // Update the state
+    onToggle(newToggledState); // Call the onToggle callback with the new state
   };
 
   return (
@@ -17,4 +19,3 @@ function SwitchButton() {
 }
 
 export default SwitchButton;
-

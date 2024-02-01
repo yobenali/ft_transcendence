@@ -67,7 +67,7 @@
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   border-radius: 20px;
-  height: 40vh;
+  height: 35vh;
   margin: 2% 1% 0% 7%;
   grid-area: 1 / 1 / 2 / 3;
   display: flex;
@@ -131,7 +131,7 @@
   align-items: center; 
   justify-content: center;
   overflow: hidden;
-
+  top: 3%;
 }
 
 

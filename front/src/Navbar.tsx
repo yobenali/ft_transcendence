@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import './Navbar.css';
 import axios from "axios";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHouseUser, faMagnifyingGlass, faUser, faUserGroup, faGear, faPowerOff} from '@fortawesome/free-solid-svg-icons'
+import { faHouseUser, faBars, faMagnifyingGlass, faUser, faUserGroup, faGear, faPowerOff} from '@fortawesome/free-solid-svg-icons'
 import JoinPOP from "./Popup/JoinPop";
 
 interface User {
@@ -15,6 +15,8 @@ const Navbar = () => {
     const [User, SetUSer] = useState<User | null>();
     const [searchVisible, setSearchVisible] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
+    const [isMobile, setIsMobile] = useState(false);
+    
     const fetchUser = () => {
         const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
@@ -57,6 +59,10 @@ const Navbar = () => {
       setSearchTerm(e.target.value);
       // Your search logic
   };
+  const handleToggleMobileMenu = () => {
+    setIsMobile(!isMobile);
+  };
+
     useEffect(()=>{
     fetchUser();
 }, []);
@@ -65,7 +71,11 @@ const[JoinBool, setJoinBool] = useState(false);
   
   return (
     <nav>
-      <ul className="navIcons">
+         <div className="menu-icon" onClick={handleToggleMobileMenu}>
+        <FontAwesomeIcon icon={faBars} />
+      </div>
+
+      <ul className={`navIcons ${isMobile ? 'mobile-menu' : ''}`}>
         <li>
           <Link to="/home" className="homeIcon"><FontAwesomeIcon icon={faHouseUser} /></Link>
         </li>

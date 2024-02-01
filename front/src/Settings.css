@@ -4,7 +4,7 @@
     justify-content: flex-start;
     border: 1px solid rgb(83, 149, 207);
     border-radius: 40px;
-    margin: 1% 0 0 1%;
+    margin: 0.8% 0 1% 1%;
     background: linear-gradient(
       50deg,
       rgba(2, 8, 39, 0.4) 12%,
@@ -16,7 +16,7 @@
     /* margin-top: 5%; */
     /* margin-left: 10%; */
     width: 90vw;
-    height: 97vh;
+    height: 94vh;
   }
 
 .tfa {
@@ -47,7 +47,7 @@
 }
 
 h2 {
-    margin-left: 2%;
+margin: 0 0 0 2%; 
 }
 
 .switch {
@@ -115,9 +115,70 @@ input:checked + .slider:before {
     border: 1px solid #ccc; /* Add a border for visibility */
     color: #fff; /* Set text color to white */
     padding: 8px; /* Add padding for better appearance */
-    width: 50%; /* Set a default width */
+    width: 50%;
     border-radius: 20px;
     margin-left: 2%;
-
 }
-  
+
+.qr_code {
+  border-radius: 10px;
+  border: 2px solid rgba(133, 0, 222, 0.3);
+  position: relative;
+  margin: 0 auto;
+  width: 17vw;
+}
+
+.SFA {
+  position: relative;
+  font-family: inherit;
+  width: 60%;
+  border: 0;
+  border-bottom: 2px solid rgba(158, 152, 161, 0.3);
+  font-size: 1rem;
+  color: rgba(52, 161, 152, 0.596);
+  background: transparent;
+}
+
+.SFA::placeholder{
+  color: rgba(155, 166, 199, 0.589);
+}
+.nickname {
+  position: relative;
+  width: 70px;
+  border-radius: 10px;
+  left: 85%;
+  top: -3%;
+  background-color: rgba(255, 255, 255, 0.288);
+  cursor: pointer;
+}
+.qr_btn {
+  cursor: pointer;
+  font-size: 1rem;
+  color: rgba(52, 161, 152, 0.596);
+}
+.SFA:required,
+.SFAL:invalid {
+  box-shadow: none;
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background-color: #44414175;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  max-width: 80%;
+  max-height: 80%;
+  overflow: auto;
+}

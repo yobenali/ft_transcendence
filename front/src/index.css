@@ -27,8 +27,9 @@ body {
 .div1 {
     z-index: 1;
     grid-area: 1 / 1 / 3 / 4;
-    background-size: 75%;
-    top: 8%;
+    background-size: 80%;
+    top: 3%;
+    left: -13%;
     background-image: url('./assets/Gundam.png');
     animation: fadeIn 1.5s;
     animation-delay: 1s;
@@ -50,8 +51,7 @@ body {
   z-index: 0;
 }
 .div4 { 
-  background-size: 92%;
-  left: -10%;
+  background-size: 94%;
   grid-area: 1 / 8 / 3 / 11; 
   background-image: url('./assets/Foot.png');
   animation: rotateInUpLeft 1.5s;
@@ -61,6 +61,7 @@ body {
   grid-area: 1 / 9 / 2 / 13; 
   z-index: 2;
   background-size: 85%;
+  left: 15%;
   background-image: url('./assets/Mougli.png');
   animation: slideInRight 1.5s;
   animation-delay: 2.9s;
@@ -70,6 +71,7 @@ body {
   z-index: 2;
   grid-area: 2 / 1 / 4 / 3;
   top: -10%;
+  left: -20%;
   background-size: 75%;
   background-image: url('./assets/SlamD.png');
   animation: fadeIn 1.5s;
@@ -77,9 +79,9 @@ body {
 }
 .div7 { 
   grid-area: 2 / 3 / 4 / 6;
-  background-size: 70%;
-  top: 22%;
-  left: -18%;
+  background-size: 75%;
+  top: 25%;
+  left: -25%;
   z-index: 1; 
   opacity: 0;
   background-image: url('./assets/Bayblade.png');
@@ -104,7 +106,7 @@ body {
   z-index: 1;
   background-size: 90%;
   top: 33%;
-  left: 10%;
+  left: 20%;
   grid-area: 1 / 9 / 3 / 13;
   background-image: url('./assets/Sis.png');
   animation: slideInRight 1.5s;
@@ -113,8 +115,9 @@ body {
 .div10 {   
   grid-area: 2 / 2 / 4 / 4; 
   z-index: 2;
-  left: -32%;
-  top: 26%;
+  height: 60vh;
+  left: -50%;
+  top: 23%;
   background-image: url('./assets/Tsubasa.png');
   animation: fadeIn 1.5s;
   animation-delay: 1s;
@@ -122,8 +125,8 @@ body {
 .div11 { 
   grid-area: 3 / 1 / 6 / 3;
   background-image: url('./assets/DICE.png');
-  background-size: 94%;
-  right: 5%;
+  background-size: 92%;
+  left: -20%;
   z-index: 3;
   animation: fadeIn 1.5s;
   animation-delay: 1s;
@@ -131,9 +134,10 @@ body {
 .div12 { 
   grid-area: 3 / 2 / 5 / 5; 
   background-image: url('./assets/Bro.png');
-  background-size: 100%;
-  left: 10%;
+  background-size: 85%;
   z-index: 2;
+  top: 3%;
+  left: 10%;
   animation: fadeInUp 1.5s;
   animation-delay: 2.2s;
 }
@@ -141,8 +145,7 @@ body {
   grid-area: 2 / 4 / 4 / 7; 
   background-image: url('./assets/Friends.png');
   background-size: 100%;
-  top: 50%;
-  left: 5%;
+  top: 55%;
   z-index: 1;
   animation: fadeInUp 1.5s;
   animation-delay: 2.2s;
@@ -150,7 +153,8 @@ body {
 .div14 { 
   grid-area: 3 / 7 / 5 / 9;
   background-image: url('./assets/Hamtaro.png');
-  background-size:90%;
+  background-size:100%;
+  margin: -7% 0 0 -7%;
   z-index: 1;
   animation: fadeInUp 1.5s;
   animation-delay: 2.2s;
@@ -161,9 +165,9 @@ body {
   grid-area: 2 / 8 / 5 / 11;
   background-image: url('./assets/Remi.png');
   z-index: 1;
-  top: 12%;
-  left: -20%;
-  background-size: 120%;
+  top: 11%;
+  left: -15%;
+  background-size: 130%;
   animation: fadeInUp 1.5s;
   animation-delay: 1.5s;
 }
@@ -172,7 +176,7 @@ body {
   background-image: url('./assets/Hxh.png');
   background-size: 75%;
   top: 25%;
-  left: 25%;
+  left: 35%;
   z-index: 2;
   animation: fadeInUp 1.5s;
   animation-delay: 1.5s;
@@ -181,8 +185,8 @@ body {
   grid-area: 2 / 8 / 5 / 13; 
   background-image: url('./assets/Degimon.png');
   background-size: 90%;
-  left: 10%;
-  bottom: -40%;
+  left: 18%;
+  bottom: -41%;
   z-index: 3;
   animation: slideInRight 1.5s;
   animation-delay: 1.5s;
@@ -237,14 +241,154 @@ h1 {
   opacity: 0;
   transition: opacity 1s;
 }
+@media (max-width: 2000px) or (max-height: 1000px) {
+  
+  .div6 {
+    left: -20%;
+  }
+  .div11{
+    top: 5%;
+  }
+  .div12{
+    top: 7%;
+  }
+  .div13{
+    top: 60%;
+  }
+  .div14{
+    top: 42%;
+  }
+  .div15{
+    top: 15%;
+  }
+  .div17 {
+    bottom: -44%;
+    left: 15%;
+  }
+}
 
-@media (max-width: 1500px) or (max-height: 700px) {
+@media  (max-width: 1900px) or (max-height: 900px) {
+
+  .div1 {
+    left: -10%;
+  }
+  .div6 {
+    left: -15%;
+  }
+  .div11{
+    top: 5%;
+  }
+  .div12{
+    top: 7%;
+  }
+  .div13{
+    top: 60%;
+  }
+  .div14{
+    top: 42%;
+  }
+  .div15{
+    top: 15%;
+  }
+  .div17 {
+    bottom: -44%;
+    left: 17%;
+  }
+}
+@media  (max-width: 1800px) or (max-height: 900px) {
+  
+    .div6 {
+      left: 0%;
+    }
+    .div11{
+      top: 10%;
+    }
+    .div12{
+      top: 13%;
+    }
+    .div13{
+      top: 62%;
+    }
+    .div14{
+      top: 42%;
+    }
+    .div15{
+      top: 20%;
+    }
+    .div17 {
+      bottom: -48%;
+      left: 10%;
+    }
+}
+
+@media  (max-width: 1700px) or (max-height: 800px) {
+  
+  .div6 {
+    left: 0%;
+  }
+  .div11{
+    top: 16%;
+  }
+  .div12{
+    top: 20%;
+  }
+  .div10{
+    background-size: 110%;
+    left: -40%;
+    top: 26%;
+  }
+  .div7{
+    display: none;
+  }
+  .div15{
+    top: 22%;
+  }
+  .div17 {
+    bottom: -50%;
+    left: 10%;
+  }
+}
+
+@media  (max-width: 1600px) or (max-height: 700px) {
+  
+  .div6 {
+    background-size: 110%;
+    left: 0%;
+    top: 5%;
+  }
+  .div9 {
+    background-size: 110%;
+    left: -0.5%;
+  }
+  .div11{
+    top: 25%;
+  }
+  .div12{
+    top: 25%;
+  }
+  .div10{
+    background-size: 110%;
+    left: -20%;
+    top: 30%;
+  }
+  .div7{
+    display: none;
+  }
+  .div15{
+    top: 27%;
+  }
+  .div17 {
+    bottom: -54%;
+    left: 10%;
+  }
+}
+
+@media (max-width: 1500px) or (max-height: 600px) {
 
   .div1, .div2, .div3, .div4, .div5, .div6, .div7, .div9, .div10, .div11, .div12, .div13, .div14, .div15, .div16, .div17{
     display: none;
   }
 }
-
 @keyframes fadeInUp {
   0% {
     opacity: 0;
