@@ -41,7 +41,7 @@ function CreatePop({ ClosePop }) {
         <button className="exitBtn" onClick={() => { ClosePop(false) }}>
           <img src={exitBtn} alt="exitBtn" className="exitBtn" />
         </button>
-        <div className="CreateGroup">
+        <div className="_CreateGroup">
           <div className="GroupImgContainer">
             <input
               type="file"
@@ -61,7 +61,7 @@ function CreatePop({ ClosePop }) {
             <i className={`fa ${isPrv ? 'fa-lock' : 'fa-lock-open'} fa-lg`} id="toggleIcon"></i>
           </label>
           {isPrv && (
-            <input type="password" placeholder="Set your Group password" className="GroupPass" onChange={(e) => setGroupPass(e.target.value)} />
+            <input required type="password" placeholder="Set your Group password" className="GroupPass" onChange={(e) => setGroupPass(e.target.value)} />
           )}
           <button className="Create-Confirm" onClick={HandleGroupCreation}>Create Group</button>
         </div>

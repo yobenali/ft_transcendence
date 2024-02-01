@@ -68,11 +68,11 @@ const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListCon
           </button>
         ))}
         <div className='Join_Create'>
-          <button className='JoinGroup'>
-            <img src={Join} alt="Join Group" onClick={() => { setJoinBool(true); }} />
+          <button className='JoinGroup' onClick={() => { setJoinBool(true); }}>
+            <i className="fas fa-users"></i>
           </button>
-          <button className='CreateGroup'>
-            <img src={Create} alt="Create Group" onClick={() => { setCreateBool(!CreateBool); }} />
+          <button className='CreateGroup' onClick={() => { setCreateBool(true); }}>
+            <i className="fas fa-plus"></i>
           </button>
         </div>
       </div>

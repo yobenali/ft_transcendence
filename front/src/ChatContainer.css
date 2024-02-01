@@ -6,7 +6,15 @@ body {
 .Chat_Container {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  right: 25px;
+  height: 80vh;
+  width: 70vw;
+  margin-right: 1%;
+  margin-top: 1%;
+  padding: 10px;
   border: 1px solid rgb(83, 149, 207);
   border-radius: 10px;
   background: linear-gradient(
@@ -15,11 +23,7 @@ body {
     rgba(255, 255, 255, 0.1) 77%
   );
   box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(5px);
-  padding: 10px;
-  /* margin-top: 5%; */
-  margin-left: -10%;
-  width: 70vw;
+  backdrop-filter: blur(100px);
 }
 
 .User_Header,
@@ -36,33 +40,39 @@ body {
     );
   box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(5px);
-  margin: 10px;
+  /* margin: 10px; */
 }
 
 .Com{
   display: flex;
   flex-direction: row;
+  width: 100%;
 }
 
-.TBox {
-  width: 99%;
-  margin-right: 1px;
-}
 
 .Send {
   width: 25px;
   height: 25px;
+  margin-right: auto;
+}
+.TBox{
+  text-indent: 10px;
+  width: 100%;
+  margin-right: 2px;
 }
 
 .Msgs {
-  height: 75vh;
+  height: 70vh;
+  margin: 5px;
   overflow-y: scroll;
-
+  width: 100%;
+  padding: 3px;
 }
 
 .User_Header{
   display: flex;
-  align-items: center; 
+  align-items: center;
+  width: 100%;
   }
 
 ::-webkit-scrollbar{
@@ -70,12 +80,12 @@ body {
   background: transparent;
 }
 
-.TBox{
-text-indent: 10px;}
+
 
 .SelectedUserImage {
-  width: 25px;
-  border-radius: 10px;
+  width: 36px;
+  height: auto;
+  border-radius: 8px;
   border-color: blue;
   border: 10%;
   margin-right: 10px;
@@ -85,6 +95,8 @@ text-indent: 10px;}
   text-indent: 2px;
   word-wrap: break-word;
   word-break: keep-all;
+  padding: 3px;
+  margin-top: 1%;
 }
 
 .UserOptContainer{
