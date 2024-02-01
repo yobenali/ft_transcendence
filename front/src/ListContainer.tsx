@@ -27,43 +27,55 @@ interface ListContainerProps {
 
 
 const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListContainerProps) => {
-  const [JoinBool, setJoinBool] = useContext(Context);
+  const [JoinBool, setJoinBool, CreateBool, setCreateBool] = useContext(Context);
   const [activeFriend, setActiveFriend] = useState<string | null>(null);
-  const [groups, setgroups] = useState([]);
-  
-  const  ListGroups = () => {
-    
-    axios.get("http://localhost:3003/chat/groups", {withCredentials:true}).then((response) =>{(setgroups(response.data)); console.log(response)})
-  }
+  const [groups, setGroups] = useState([]);
+
+  const ListGroups = () => {
+    axios.get("http://localhost:3003/chat/groups", { withCredentials: true })
+      .then((response) => {
+        setGroups(response.data);
+        console.log(response);
+      })
+      .catch((error) => {
+        console.error("Error fetching groups:", error);
+      });
+  };
+
   const setConvAndHandleClick = (channelID: string, user: User) => {
     setConv(channelID);
     handleFriendClick(user);
     setActiveFriend(user.channelID);
   };
+
   useEffect(() => {
     ListGroups();
-  },[users])
+  }, [users]);
 
   return (
     <div className="list_Container">
-    <div className='friend-container'>
-      {groups && groups.map((data, index) => (
-        <p> {data.id} </p>
-      ))}
-      {users && users.map((user, index) => (
-        <button
-          onClick={() => setConvAndHandleClick(user.channelID, user)}
-          className={`friend ${activeFriend === user.channelID ? 'active' : ''}`}
-          key={index}
-        >
-          <img className='img' src={user.image} style={{ width: 35, height: 35 }} alt={user.login} />
-        </button>
-      ))}
-      <div className='Join_Create'>
-        <button className='JoinGroup'> <img src={Join} alt="Join Group"  onClick={()=>{setJoinBool(true)}}/></button>
-        <button className='CreateGroup'> <img src={Create} alt="Create Group" /></button>
+      <div className='friend-container'>
+        {groups && groups.map((data, index) => (
+          <p key={index}>{data.id}</p>
+        ))}
+        {users && users.map((user, index) => (
+          <button
+            onClick={() => setConvAndHandleClick(user.channelID, user)}
+            className={`friend ${activeFriend === user.channelID ? 'active' : ''}`}
+            key={index}
+          >
+            <img className='img' src={user.image} style={{ width: 35, height: 35 }} alt={user.login} />
+          </button>
+        ))}
+        <div className='Join_Create'>
+          <button className='JoinGroup'>
+            <img src={Join} alt="Join Group" onClick={() => { setJoinBool(true); }} />
+          </button>
+          <button className='CreateGroup'>
+            <img src={Create} alt="Create Group" onClick={() => { setCreateBool(!CreateBool); }} />
+          </button>
+        </div>
       </div>
-    </div>
     </div>
   );
 }

@@ -13,7 +13,7 @@ function JoinPOP({ClosePop}){
     return (
         <div className="JoinBg">
             <div className="JoinContainer">
-                <button className="exit" onClick={() => {ClosePop(false)}}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></button>
+                <button className="exitBtn_" onClick={() => {ClosePop(false)}}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></button>
                 <input onClick={handleClick} placeholder="Search For Group" type="text" className="Search" />
                 {SearchBool? (
                     <div className="Box"></div>

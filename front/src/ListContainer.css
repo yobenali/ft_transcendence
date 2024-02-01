@@ -69,14 +69,7 @@
 
 }
 
-.JoinGroup{
-  
-}
 
-.CreateGroup{
-}
-
-.CreateGroup,
 .JoinGroup {
   align-items: end;
   width: 45px;
@@ -96,7 +89,6 @@
   transition: transform 1s; /* Add transition for a smooth effect */
 }
 
-.CreateGroup:hover,
 .JoinGroup:hover {
   transform: translateY(10%);
 }

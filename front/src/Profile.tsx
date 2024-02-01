@@ -27,9 +27,9 @@ const Profile = () => {
   };
 
   const handleBlock = () => {
-    const baseURL = "http::/localhost:3003/friend";
+    const baseURL = "http://localhost:3003/user";
     axios
-      .post(`${baseURL}/block/${user.login}` , {withCredentials:true})
+      .post(`${baseURL}/block`, {blocked:user.login} , {withCredentials:true})
       .then((response) => {
         console.log(response.data);
         setFriendBlocked(true);
@@ -45,12 +45,15 @@ const Profile = () => {
           <img src={user?.image} alt="UserImg" className="UserImg" style={{ width: "100px" }} />
           <p className="Name">{user?.name}</p>
           {/* <p className="Bio">{user?.bio}</p> */}
+
+          <div className="status">
           <button 
-          className={`invite ${friendBlocked ? "disabled" : ""}`}
+          className={`block ${friendBlocked ? "disabled" : ""}`}
           onClick={handleBlock}
           disabled={friendBlocked}
-        
-          ></button>
+          >
+            {friendBlocked ? "Friend blocked" : "Block this nigga"}
+          </button>
           <button
             className={`invite ${friendRequestSent ? "disabled" : ""}`}
             onClick={handleFriendRequest}
@@ -58,6 +61,7 @@ const Profile = () => {
           >
             {friendRequestSent ? "Friend Request Sent" : "Send a friend request"}
           </button>
+          </div>
       </div>
       <div className="History">
         <header className="_History">HISTORY</header>

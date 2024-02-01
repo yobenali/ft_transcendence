@@ -94,7 +94,6 @@ const FirstPop = ({close}:PopupProps)=>{
             if (newUserName) {
               axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true }).then((rsp) => {
                 console.log(rsp);
-                // If you want to update the User state with the new username, you can call fetchUser again.
                 fetchUser();
               })
               .catch((err) => {

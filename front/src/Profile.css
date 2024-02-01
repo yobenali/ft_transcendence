@@ -85,12 +85,18 @@
   
 }
 
+.status{
+  display: flex;
+  flex-direction: row;
+  margin-left: auto;
+  justify-content: space-between;
+  padding: 1px;
+  width: 35%;
+  font-size: 0.7rem;
+}
 
 .invite {
-  width: auto;
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
+  margin-left: auto;
   background-color: rgba(12, 180, 10, 0.811);
   transition: opacity 0.5s ease-in-out;
   border: 1px solid rgba(12, 180, 10, 0.911);
@@ -99,10 +105,29 @@
   padding: 10px;
   opacity: 0;
 }
+.block{
+  margin-right: 10px;
+  background-color: rgba(255, 0, 0, 0.811);
+  transition: opacity 0.5s ease-in-out;
+  border: 1px solid rgba(255, 0, 0, 0.911);
+  border-radius: 10px;
+  box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+  padding: 10px;
+  opacity: 0;
+}
 
-.overview:hover .invite{
+.block:hover{
   opacity: 1;
-  background-color: #c370ff;
+  background-color: grey;
+}
+
+.block.disabled{
+  background-color: grey;
+}
+
+.invite:hover {
+  opacity: 1;
+  background-color: #757575;
 }
 
 .invite.disabled {
@@ -113,19 +138,6 @@
   pointer-events: none;
 }
 
-.block{
-  width: auto;
-  position: absolute;
-  right: 50px;
-  bottom: 10px;
-  background-color: rgba(12, 180, 10, 0.811);
-  transition: opacity 0.5s ease-in-out;
-  border: 1px solid rgba(12, 180, 10, 0.911);
-  border-radius: 10px;
-  box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
-  padding: 10px;
-  opacity: 0;
-}
 
 .History, .LeaderBoard {
   display: flex;

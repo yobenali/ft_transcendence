@@ -8,6 +8,8 @@ import ListContainer from './ListContainer';
 import { join } from 'path';
 import JoinPOP from './Popup/JoinPop';
 import ChatView from './ChatView';
+import CreatePop from './Popup/CreatePop';
+import ChatPlaceHolder from './ChatPlaceHolder';
 
 
 const socket = io('http://localhost:3003', {transports: ['websocket']})
@@ -73,20 +75,27 @@ const Chat = () => {
 }, [messages]);
 
 const[JoinBool, setJoinBool] = useState(false);
+const[CreateBool, setCreateBool] = useState(false);
 
+console.log("Join: " + JoinBool);
+console.log("Create: " + CreateBool);
   
   //TODO:Instead of using Name, let's use login for optimal resizability.
   return (
-    <Context.Provider value={[JoinBool, setJoinBool]}>
+   <Context.Provider value={[JoinBool, setJoinBool, CreateBool, setCreateBool]}>
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center' }}>
+        {SelectedUser ?(
         <ChatContainer
           SelectedUser={SelectedUser}
           messages={messages}
           newMsg={newMsg}
           setNewMsg={setNewMsg}
           sendMessage={sendMessage}
-        />
+        />) : (
+          <ChatPlaceHolder/>
+        )
+        }
         <ListContainer
           users={users}
           setConv={setConv}
@@ -95,6 +104,7 @@ const[JoinBool, setJoinBool] = useState(false);
         />
       </div>
       {JoinBool && <JoinPOP ClosePop={setJoinBool} />}
+      {CreateBool && <CreatePop ClosePop={setCreateBool}/>}
     </div>
   </Context.Provider> 
   )
