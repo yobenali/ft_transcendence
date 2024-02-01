@@ -57,7 +57,7 @@
 
 .Box{
     width: 80%;
-    height: 90%;
+    height: 80%;
     margin-left: 10%;
     margin-top: 0%;
     animation: Fadein ease-in-out 1s, opacity ease-in-out 2s;
