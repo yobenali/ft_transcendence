@@ -7,19 +7,28 @@ interface User {
   login: string;
   name: string;
 }
+interface Group {
+  id: string;
+  image: string;
+  users: User[];
+}
 
 interface ChatContainerProps {
   SelectedUser: User | null;
+  selectedGroup: string | null;
   messages: { login: string; msg: string; }[];
   newMsg: string;
   setNewMsg: (msg: string) => void;
   sendMessage: () => void;
 }
 
-const ChatContainer = ({ SelectedUser, messages, newMsg, setNewMsg, sendMessage }: ChatContainerProps) => {
+const ChatContainer = ({ SelectedUser, selectedGroup ,messages, newMsg, setNewMsg, sendMessage }: ChatContainerProps) => {
 
   const navigate = useNavigate();
   const [selects, setSelects] = useState('');
+  console.log("Group ID in Chat Container ", selectedGroup);
+  console.log(SelectedUser);
+
 
   const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedValue = event.target.value;

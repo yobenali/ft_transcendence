@@ -17,58 +17,70 @@ interface User {
   channelID: string;
 }
 
+interface Group {
+  id: string;
+  channelID: string;
+  image: string;
+  Users: User[];
+}
+
 interface ListContainerProps {
   users: User[] | null;
+  groups: Group[] | null;
   setConv: (channelID: string) => void;
   handleFriendClick: (user: User) => void;
   joinGroup: () => void;
+  handleGroupClick: (data: Group) => void;
 }
 
 
 
-const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListContainerProps) => {
+const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupClick }: ListContainerProps) => {
   const [JoinBool, setJoinBool, CreateBool, setCreateBool] = useContext(Context);
   const [activeFriend, setActiveFriend] = useState<string | null>(null);
-  const [groups, setGroups] = useState([]);
   const [activeGroup, setActiveGroup] = useState<string | null>(null);
+  // const [groups, setGroups] = useState([]);
+  
+  // const ListGroups = () => {
+  //   axios.get("http://localhost:3003/chat/groups", { withCredentials: true })
+  //     .then((response) => {
+  //       setGroups(response.data);
+  //       console.log(response);
+  //     })
+  //     .catch((error) => {
+  //       console.error("Error fetching groups:", error);
+  //     });
+  // };
 
-  const ListGroups = () => {
-    axios.get("http://localhost:3003/chat/groups", { withCredentials: true })
-      .then((response) => {
-        setGroups(response.data);
-        console.log(response);
-      })
-      .catch((error) => {
-        console.error("Error fetching groups:", error);
-      });
-  };
-
-  const setGroupAndHandleClick = (channelID: string, data: data) => {
-    setActiveGroup(channelID);
-    setConv(channelID);
-    handleFriendClick(data);
-    console.log(data);
-
+  const setGroupAndHandleClick = (channelID: string, data: Group) => {
+    setConv(data.id);
+    handleGroupClick(data);
+    setActiveGroup(data.id);
+    console.log("=>", data.id);
+    // console.log(data);
   }
 
   const setConvAndHandleClick = (channelID: string, user: User) => {
     setConv(channelID);
+    console.log("=>" ,channelID);
     handleFriendClick(user);
     setActiveFriend(user.channelID);
+
   };
 
-  useEffect(() => {
-    ListGroups();
-  }, [users]);
+  // useEffect(() => {
+  //   ListGroups();
+  // }, [users]);
 
   return (
     <div className="list_Container">
       <div className='friend-container'>
         {groups && groups.map((data, index) => (
           <button
-          className={`friend ${activeFriend === data.channelID ? 'active' : ''}`}
-          onClick={() => setGroupAndHandleClick(data.channelID, data)}
-          key={index}>{data.id}
+          onClick={() => setGroupAndHandleClick(data.id, data)}
+          className={`friend ${activeGroup === data.id ? 'active' : ''}`}
+          key={index}>
+            {data.id}
           </button>
         ))}
         {users && users.map((user, index) => (

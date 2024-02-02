@@ -31,11 +31,28 @@ export interface User {
   login:string,
   channelID: string
 }
+
+interface Group {
+  id: string;
+  channelID: string;
+  image: string;
+  Users: User[];
+}
 const Chat = () => {
 
     const [conv, setConv] = useState<string>('');
     const [messages, setMsg] = useState<Msg[]>([]);
     const [newMsg, setNewMsg] = useState<string>('');
+    const [groups, setGroups] = useState([]);
+    // const [activeGroup, setActiveGroup] = useState<string | null>(null);
+    const [SelectedUser, setSelectedUser] = useState<User | null>(null);
+    const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+    const [users, setUser] = useState<User[] | null >([]);
+    
+    const[JoinBool, setJoinBool] = useState(false);
+    const[CreateBool, setCreateBool] = useState(false);
+    
+    
     const sendMessage = () => {
       if(newMsg.trim() === ''){
         return;
@@ -47,24 +64,37 @@ const Chat = () => {
       })
       setNewMsg('')
     }
-    const [SelectedUser, setSelectedUser] = useState<User | null>(null);
     const handleFriendClick = (user: User) => {
       setSelectedUser(user);
     };
+    const handleGroupClick = (group: Group) => {
+      setSelectedGroup(group.id);
+      console.log("this is the group id in ChatTsx", selectedGroup);
+    };
 
-    const [users, setUser] = useState<User[] | null >([]);
-    const fetch = () => {
+    const ListFriends = () => {
       const fetFriends = axios.get("http://localhost:3003/friend", {withCredentials:true})
       fetFriends.then((resp)=>{
         if (resp.status === 200){
           setUser(resp.data)
         }})
       }
+    const ListGroups = () => {
+      axios.get("http://localhost:3003/chat/groups", { withCredentials: true })
+        .then((response) => {
+          setGroups(response.data);
+          // console.log(response);
+        })
+        .catch((error) => {
+          console.error("Error fetching groups:", error);
+        });
+    };
   const joinGroup = () =>{
       socket.emit('join_group')
-  }
-  useEffect(() =>{
-    fetch();
+    }
+    useEffect(() =>{
+      ListFriends();
+    ListGroups();
   }, []);
 
   useEffect(() => {
@@ -75,8 +105,6 @@ const Chat = () => {
     });
 }, [messages]);
 
-const[JoinBool, setJoinBool] = useState(false);
-const[CreateBool, setCreateBool] = useState(false);
   
   //TODO:Instead of using Name, let's use login for optimal resizability.
   return (
@@ -86,6 +114,7 @@ const[CreateBool, setCreateBool] = useState(false);
         {SelectedUser ?(
         <ChatContainer
           SelectedUser={SelectedUser}
+          selectedGroup={selectedGroup}
           messages={messages}
           newMsg={newMsg}
           setNewMsg={setNewMsg}
@@ -95,10 +124,12 @@ const[CreateBool, setCreateBool] = useState(false);
         )
         }
         <ListContainer
+          groups={groups}
           users={users}
           setConv={setConv}
           joinGroup={joinGroup}
           handleFriendClick={handleFriendClick}
+          handleGroupClick={handleGroupClick}
         />
       </div>
       {JoinBool && <JoinPOP ClosePop={setJoinBool} />}
