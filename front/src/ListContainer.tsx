@@ -30,6 +30,7 @@ const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListCon
   const [JoinBool, setJoinBool, CreateBool, setCreateBool] = useContext(Context);
   const [activeFriend, setActiveFriend] = useState<string | null>(null);
   const [groups, setGroups] = useState([]);
+  const [activeGroup, setActiveGroup] = useState<string | null>(null);
 
   const ListGroups = () => {
     axios.get("http://localhost:3003/chat/groups", { withCredentials: true })
@@ -41,6 +42,14 @@ const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListCon
         console.error("Error fetching groups:", error);
       });
   };
+
+  const setGroupAndHandleClick = (channelID: string, data: data) => {
+    setActiveGroup(channelID);
+    setConv(channelID);
+    handleFriendClick(data);
+    console.log(data);
+
+  }
 
   const setConvAndHandleClick = (channelID: string, user: User) => {
     setConv(channelID);
@@ -56,7 +65,11 @@ const ListContainer = ({ users, setConv, handleFriendClick, joinGroup }: ListCon
     <div className="list_Container">
       <div className='friend-container'>
         {groups && groups.map((data, index) => (
-          <p key={index}>{data.id}</p>
+          <button
+          className={`friend ${activeFriend === data.channelID ? 'active' : ''}`}
+          onClick={() => setGroupAndHandleClick(data.channelID, data)}
+          key={index}>{data.id}
+          </button>
         ))}
         {users && users.map((user, index) => (
           <button

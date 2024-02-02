@@ -10,6 +10,7 @@ import JoinPOP from './Popup/JoinPop';
 import ChatView from './ChatView';
 import CreatePop from './Popup/CreatePop';
 import ChatPlaceHolder from './ChatPlaceHolder';
+import './Chat.css'
 
 
 const socket = io('http://localhost:3003', {transports: ['websocket']})
@@ -76,15 +77,12 @@ const Chat = () => {
 
 const[JoinBool, setJoinBool] = useState(false);
 const[CreateBool, setCreateBool] = useState(false);
-
-console.log("Join: " + JoinBool);
-console.log("Create: " + CreateBool);
   
   //TODO:Instead of using Name, let's use login for optimal resizability.
   return (
    <Context.Provider value={[JoinBool, setJoinBool, CreateBool, setCreateBool]}>
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <div style={{ display: 'flex', flexDirection: 'row', justifyContent: 'center' }}>
+      <div className='ChatCont'>
         {SelectedUser ?(
         <ChatContainer
           SelectedUser={SelectedUser}

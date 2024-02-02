@@ -53,8 +53,8 @@ const ChatContainer = ({ SelectedUser, messages, newMsg, setNewMsg, sendMessage 
         <span className='SelectedUserName'> {SelectedUser?.name} ({SelectedUser?.login}) </span>
         <div className="UserOptContainer">
           <div className="CustomSelect">
-            <select name="" id="" className="UserOpt" onChange={handleSelectChange}>
-              <option value="" disabled selected>Select an option</option>
+            <select defaultValue={"Default"} className="UserOpt" onChange={handleSelectChange}>
+              <option value="Default" disabled>Select an option</option>
               <option value="block" className="block">Block</option>
               <option value="invite" className="invite">Invite for a game</option>
               <option value="mute" className="mute">Mute</option>
@@ -74,11 +74,18 @@ const ChatContainer = ({ SelectedUser, messages, newMsg, setNewMsg, sendMessage 
         <input
           className="TBox"
           value={newMsg}
+          placeholder='Type a message'
           onChange={(e) => {
             setNewMsg(e.target.value)
           }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              sendMessage();}}}
         />
-        <button className="Send" onClick={sendMessage}></button>
+
+        <button className="Send" onClick={sendMessage}>
+          <i className="fa-solid fa-paper-plane"></i>
+        </button>
         </div>
       </div>
   );

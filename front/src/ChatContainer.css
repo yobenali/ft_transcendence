@@ -8,12 +8,12 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: relative;
-  right: 25px;
-  height: 80vh;
+  /* position: relative; */
+  /* right: 25px; */
+  height: 90vh;
   width: 70vw;
   margin-right: 1%;
-  margin-top: 1%;
+  /* margin-top: 1%; */
   padding: 10px;
   border: 1px solid rgb(83, 149, 207);
   border-radius: 10px;
@@ -51,19 +51,23 @@ body {
 
 
 .Send {
-  width: 25px;
-  height: 25px;
-  margin-right: auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  /* padding: 10px; */
+  margin-left: auto;
 }
 .TBox{
+  padding: 10px;
   text-indent: 10px;
-  width: 100%;
+  width: 98%;
   margin-right: 2px;
 }
 
 .Msgs {
-  height: 70vh;
-  margin: 5px;
+  height: 75vh;
+  margin-bottom: auto;
+  /* margin: 5px; */
   overflow-y: scroll;
   width: 100%;
   padding: 3px;
@@ -71,6 +75,10 @@ body {
 
 .User_Header{
   display: flex;
+  font-weight: semi-bold;
+  font-size: 1.3rem;
+  /* padding: 10px; */
+  margin-bottom: auto;
   align-items: center;
   width: 100%;
   }
@@ -88,7 +96,8 @@ body {
   border-radius: 8px;
   border-color: blue;
   border: 10%;
-  margin-right: 10px;
+  margin-left: 5px;
+  margin-right: 5px;
 }
 
 .bubble {

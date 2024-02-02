@@ -7,9 +7,17 @@ import axios from "axios";
 function JoinPOP({ClosePop}){
     const [SearchBool, setSearchBool] = useState(false);
     const [Search, setSearch] = useState('');
+    const [Code, setCode] = useState("");
+    const [grpName, setGrpName] = useState("");
 
     const handleSearch = (e) => {
-       const reso = axios.post('http://localhost:3003/chat/join_channel', {groupName: e.target.value}, {withCredentials: true})
+        const formData = new FormData();
+        console.log(grpName);
+        console.log(Code);
+        // const formData = new FormData();
+        formData.append('grpName',grpName);
+        formData.append('code', Code);
+       const reso = axios.post('http://localhost:3003/chat/join_channel', {grpName:grpName , code:Code}, {withCredentials: true})
        reso.then((resp) => {
         if (resp.status === 201){
             console.log(resp.data);
@@ -28,7 +36,9 @@ function JoinPOP({ClosePop}){
         <div className="JoinBg">
             <div className="JoinContainer">
                 <button className="exitBtn" onClick={() => {ClosePop(false)}}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></button>
-                <input onClick={handleClick} placeholder="Search For Group" type="text" className="Search" onKeyDown={handleKeydown}/>
+                <input  placeholder="Search For Group" type="text" className="Search" onChange={(e) => {setGrpName(e.target.value)}} />
+                <input  placeholder="Enter Group passcode (empty if public)" type="text" className="Search" onChange={(e) => {setCode(e.target.value)}}/>
+                <button className="SearchBtn" onClick={handleSearch}>Search</button>
                 {SearchBool? (
                     <div className="Box"> </div>
                 ): null}

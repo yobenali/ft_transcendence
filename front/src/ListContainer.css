@@ -11,12 +11,12 @@
   flex-direction: column;
   /* justify-content: center; */
   /* align-items: center; */
-  position: relative;
-  right: 25px;
-  height: 80vh;
-  width: 10vw;
-  margin-right: 1%;
-  margin-top: 8%;
+  /* position: relative; */
+  /* right: 25px; */
+  height: 90vh;
+  width: auto;
+  /* margin-right: 1%; */
+  /* margin-top: 8%; */
   /* padding: 10px; */
   border: 1px solid rgb(83, 149, 207);
   border-radius: 10px;
