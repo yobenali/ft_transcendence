@@ -19,8 +19,8 @@ nav .navIcons.mobile-menu {
 
 @media only screen and (max-width: 768px) {
   nav {
-    top: 4%;
-    right: 0;
+    top: 5%;
+    right: 0.5%;
   }
   nav .menu-icon {
     display: block;
@@ -40,7 +40,6 @@ nav .navIcons.mobile-menu {
  nav {
   top: 50%;
   left: 0;
-
 }
 }
 

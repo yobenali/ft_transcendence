@@ -15,6 +15,7 @@ const Settings: React.FC = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [dfaCode, setDfaCode] = useState<string>("");
   const [tfaEnabled, setTfaEnabled] = useState(false);
+  const [isUsernameValid, setIsUsernameValid] = useState<boolean>(true);
   const [dfa, Set2Fa] = useState<boolean | null>();
 
 
@@ -61,26 +62,28 @@ const Settings: React.FC = () => {
     }
   };
   const handleDeleteAccount = async () => {
-      try {
-          const response = await axios.delete('http://localhost:3003/account/delete');
-          console.log('Account deleted successfully');
+    try {
+      const response = await axios.delete('http://localhost:3003/account/delete');
+      console.log('Account deleted successfully');
+    } catch (error) {
+        console.error('Failed to delete account:', error);
+      }
+    };
+    const handleNameUpdate = async () => {
+      if (newUserName) {
+        try {
+          const response = await axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
+          console.log(response);
+          alert('Name updated successfully');
+          SetNewUserName('');
+          setIsUsernameValid(true);
+          fetchUser();
         } catch (error) {
-            console.error('Failed to delete account:', error);
-          }
-        };
-        const handleNameUpdate = async () => {
-          if (newUserName) {
-            try {
-              const response = await axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
-              console.log(response);
-              alert('Name updated successfully');
-              SetNewUserName(''); 
-              fetchUser(); 
-            } catch (error) {
-              console.error(error);
-            }
-          }
-        };
+          console.error(error);
+          setIsUsernameValid(false);
+        }
+      }
+    };
       useEffect(()=>{            
         const checkis2FA = () =>{
             axios.get('http://localhost:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
@@ -110,7 +113,7 @@ const Settings: React.FC = () => {
               className="SFA"
               type="input"
               name="code"
-              placeholder="Enter your code"
+              placeholder={isUsernameValid ? "Change Username" : "Invalid Username"}
               required
               value={dfaCode}
               onChange={(e) => {
@@ -123,13 +126,17 @@ const Settings: React.FC = () => {
       )}
       <div className="change-name" />
       <h2>Choose your own unique name handle and challenge your Friends with a new look!</h2>
-      <input 
-        type="text" 
-        id="usernameInput" 
-        placeholder="Change Username"
-        required 
-        onChange={(e) => SetNewUserName(e.target.value)}  
-        />
+      <input
+        type="text"
+        id="usernameInput"
+        placeholder={isUsernameValid ? "Change Username" : ""}
+        value={newUserName} 
+        required
+        onChange={(e) => {
+          SetNewUserName(e.target.value);
+          setIsUsernameValid(true);
+        }}
+      />
       <button className='nickname' onClick={handleNameUpdate}>Validate</button>
       <div className="change-background" onClick={() => handleNameUpdate()}/>
       <h2>Choose your own unique background and make your Profile with a new look!</h2>
