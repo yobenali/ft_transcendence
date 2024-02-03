@@ -6,7 +6,8 @@
   background-color: #f8f8f8;
 } */
 
-.friend-container {
+
+.GF-container {
   display: flex;
   flex-direction: column;
   height: 90vh;
@@ -24,6 +25,13 @@
   box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(100px);
 }
+
+.group-container, .friend-container {
+  display: flex;
+  width: auto;
+  flex-direction: column;
+}
+
 
 .friend {
   display: flex;

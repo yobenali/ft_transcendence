@@ -56,13 +56,13 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
     setConv(data.id);
     handleGroupClick(data);
     setActiveGroup(data.id);
-    console.log("=>", data.id);
+    // console.log("=>", data.id);
     // console.log(data);
   }
 
   const setConvAndHandleClick = (channelID: string, user: User) => {
     setConv(channelID);
-    console.log("=>" ,channelID);
+    // console.log("=>" ,channelID);
     handleFriendClick(user);
     setActiveFriend(user.channelID);
 
@@ -74,7 +74,8 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
 
   return (
     <div className="list_Container">
-      <div className='friend-container'>
+      <div className='GF-container'>
+      <div className="group-container">
         {groups && groups.map((data, index) => (
           <button
           onClick={() => setGroupAndHandleClick(data.id, data)}
@@ -83,6 +84,8 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
             {data.id}
           </button>
         ))}
+        </div>
+        <div className="friend-container">
         {users && users.map((user, index) => (
           <button
             onClick={() => setConvAndHandleClick(user.channelID, user)}
@@ -92,6 +95,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
             <img className='img' src={user.image} style={{ width: 35, height: 35 }} alt={user.login} />
           </button>
         ))}
+        </div>
         <div className='Join_Create'>
           <button className='JoinGroup' onClick={() => { setJoinBool(true); }}>
             <i className="fas fa-users"></i>

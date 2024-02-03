@@ -15,18 +15,7 @@ function CreatePop({ ClosePop }) {
   };
 
   const HandleGroupCreation = () => {
-    const formData = new FormData();
-    formData.append('grpName', groupName);
-    formData.append('grpImg', image);
-    formData.append('code', GroupPass);
-
-    console.log(groupName);
-    console.log(image);
-    console.log(GroupPass);
-
-    // console.log(formData);
-
-    axios.post('http://localhost:3003/chat/create_group', formData, { withCredentials: true })
+    axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, grpImg:image, code:GroupPass}, { withCredentials: true })
       .then((response) => {
         console.log(response);
       })

@@ -19,33 +19,17 @@ function App (){
     return status? JSON.parse(status): false;
   })
    const check = ()=>{
-     console.log("===")
     const m = axios.get("http://localhost:3003/auth/check", {withCredentials: true})
     m.then((rsp)=>{
       const d = rsp.data
       // if (rsp.status === 200)
-      console.log(d)
+      // console.log(d)
     })
    }
   useEffect(()=> {
     localStorage.setItem('Logged', isLogged)
     check()
-    console.log('==', isLogged);
   },[isLogged]);
-
-  // interface User {
-  //   id: 94490;
-  //   name: "Mehdi Charouh";
-  //   image: typeof IMG;
-  //   login: "mcharouh";
-  // }
-
-  // const userInstance: User = {
-  //   id: 94490,
-  //   name: "Mehdi Charouh",
-  //   image: IMG,
-  //   login: "mcharouh",
-  // };
 
   return (
     

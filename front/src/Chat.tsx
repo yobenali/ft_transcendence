@@ -66,10 +66,14 @@ const Chat = () => {
     }
     const handleFriendClick = (user: User) => {
       setSelectedUser(user);
+      setSelectedGroup(null)
+      // console.log("this is the user id in ChatTsx", SelectedUser);
+
     };
     const handleGroupClick = (group: Group) => {
-      setSelectedGroup(group.id);
-      console.log("this is the group id in ChatTsx", selectedGroup);
+      setSelectedGroup(group);
+      setSelectedUser(null);
+      // console.log("this is the group id in ChatTsx", selectedGroup);
     };
 
     const ListFriends = () => {
@@ -111,18 +115,18 @@ const Chat = () => {
    <Context.Provider value={[JoinBool, setJoinBool, CreateBool, setCreateBool]}>
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div className='ChatCont'>
-        {SelectedUser ?(
-        <ChatContainer
-          SelectedUser={SelectedUser}
-          selectedGroup={selectedGroup}
-          messages={messages}
-          newMsg={newMsg}
-          setNewMsg={setNewMsg}
-          sendMessage={sendMessage}
-        />) : (
-          <ChatPlaceHolder/>
-        )
-        }
+      {(SelectedUser || selectedGroup) ? (
+          <ChatContainer
+            SelectedUser={SelectedUser}
+            selectedGroup={selectedGroup}
+            messages={messages}
+            newMsg={newMsg}
+            setNewMsg={setNewMsg}
+            sendMessage={sendMessage}
+          />
+        ) : (
+          <ChatPlaceHolder />
+        )}
         <ListContainer
           groups={groups}
           users={users}

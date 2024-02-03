@@ -119,7 +119,7 @@ const FirstPop = ({close}:PopupProps)=>{
     },[])
 
     useEffect(() => {
-        console.log("=>" + tempFA);
+        // console.log("=>" + tempFA);
         // if()
     },[dfa])
     return (

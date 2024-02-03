@@ -34,6 +34,7 @@ function JoinPOP({ClosePop}){
     }
     return (
         <div className="JoinBg">
+            <p>THINKKNKNFASNFKLSDN</p>
             <div className="JoinContainer">
                 <button className="exitBtn" onClick={() => {ClosePop(false)}}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></button>
                 <input  placeholder="Search For Group" type="text" className="Search" onChange={(e) => {setGrpName(e.target.value)}} />
