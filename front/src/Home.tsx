@@ -70,7 +70,7 @@ return (
     <div className="profile"> </div>
     <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
     
-    <FirstPop close={closePopup}/>
+    {/* <FirstPop close={closePopup}/> */}
 
     </div>
     );

@@ -9,12 +9,17 @@ interface User {
   image:string
 }
 
-const Settings: React.FC = () => {
+type PopupProps = {
+  close:()=>void;
+}
+
+const Settings = ({close}:PopupProps) => {
   const [newUserName, SetNewUserName] = useState<string>("");
   const [User, SetUSer] = useState<User | null>();
   const [showPopup, setShowPopup] = useState(false);
   const [dfaCode, setDfaCode] = useState<string>("");
   const [tfaEnabled, setTfaEnabled] = useState(false);
+  const [tempFA, setTemp] = useState<boolean>(true);
   const [isUsernameValid, setIsUsernameValid] = useState<boolean>(true);
   const [dfa, Set2Fa] = useState<boolean | null>();
 
@@ -53,20 +58,26 @@ const Settings: React.FC = () => {
       console.error('Failed to retrieve TFA status:', error);
     }
   };
-  
-  const handleTfaValidation = async () => {
-    try {
-      const response = await axios.post('http://localhost:3003/2fa/validate', { code: dfaCode });
-    } catch (error) {
-      console.error('TFA validation failed:', error);
-    }
-  };
   const handleDeleteAccount = async () => {
     try {
       const response = await axios.delete('http://localhost:3003/account/delete');
       console.log('Account deleted successfully');
     } catch (error) {
         console.error('Failed to delete account:', error);
+      }
+    };
+    const post2faData = async () => {
+      try {
+        const response = await axios.post('http://localhost:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
+        console.log('2fa rsp :> ', response.data);
+        if (response.data) {
+          close();
+        } else {
+          console.log('Invalid 2FA code');
+        }
+        setTemp(!tempFA);
+      } catch (error) {
+        console.error('Error during 2FA validation:', error);
       }
     };
     const handleNameUpdate = async () => {
@@ -106,7 +117,7 @@ const Settings: React.FC = () => {
         <div className="popup-overlay">
           <div className="popup-content">
             <button onClick={handleClosePopup}>Close</button>
-            <h2>Scan with Google authenticator</h2>
+            <h2>Scan with Google Authenticator</h2>
             <img className="qr_code" src="http://localhost:3003/2fa/generate" alt="QR Code" />
             <label htmlFor="code" className="SFAL"></label>
             <input
@@ -120,7 +131,7 @@ const Settings: React.FC = () => {
                 setDfaCode(e.target.value);
               }}
             />
-            <button className='qr_btn' onClick={handleTfaValidation}>Submit</button>
+            <button className='qr_btn' onClick={post2faData}>Submit</button>
           </div>
         </div>
       )}
