@@ -518,11 +518,14 @@ export class ChatService {
 //jrb meak hdchi a mehdi
     async changeGrpImage(data: GrpModifDto){
         try{
-            await this.prisma.channel.findFirstOrThrow({
+            const grp = await this.prisma.channel.findFirstOrThrow({
                 where: {
                     id: data.grpName
                 }
             })
+            let path = 'http://localhost:3003/user/'+data.grpImg
+            if (grp.image === path)
+                return 
             await this.prisma.channel.update({
                 where:{
                     id: data.grpName

@@ -13,6 +13,13 @@ type msgLoad = {
   msg: string
 }
 
+type Game={
+  matchId: number
+  P1ID: string
+  P2ID: string
+  P1score: number 
+  P2score: number
+}
 @WebSocketGateway()
 export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
   constructor(
@@ -30,54 +37,52 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
     private moveXball = 1
     private moveYball = 1
     private Players: string[] = []
-    private ballSpeed: number = 3;
+    private ballSpeed: number = 2;
+    private games: Set<Game> = new Set()
   @WebSocketServer() server: Server
   
-  // async handleConnection(client: Socket, ...args: any[]) {
-  //   console.log(client.id)
-  //   if (client.handshake.headers.cookie){
-  //     let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
-  //     this.connected.set(userId, client)
-
-  //     const channels = await this.chat.getChannels(userId)
-  //     channels.forEach((channel)=>{
-  //       // console.log(channel.id,'===')
-  //       // console.log(this.connected.get(userId).rooms.has(channel.id))
-  //       if(!this.connected.get(userId).rooms.has(channel.id))
-  //         this.connected.get(userId).join(channel.id)
-  //       // console.log(this.connected.get(userId).rooms.has(channel.id))
-  //     })
-  //   }
-  //   // console.log('>>>> <<<<<')
-  //   this.connected.forEach((value , key)=>{
-  //     console.log(value+' 'y)
-  //   })
-  // }
-
   async handleConnection(client: Socket, ...args: any[]) {
-    
-    this.game.add(client.id)
-    this.game.forEach((value, value2)=>console.log(value+" = "))
-    client.emit('game', 'in game')
+    console.log('====='+client.id)
+    if (client.handshake.headers.cookie){
+      let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
+      this.connected.set(userId, client)
+
+      const channels = await this.chat.getChannels(userId)
+      channels.forEach((channel)=>{
+        // console.log(channel.id,'===')
+        // console.log(this.connected.get(userId).rooms.has(channel.id))
+        if(!this.connected.get(userId).rooms.has(channel.id))
+          this.connected.get(userId).join(channel.id)
+        // console.log(this.connected.get(userId).rooms.has(channel.id))
+      })
+    }
 
   }
-  async handleDisconnect(client: any) {
-      let newGame: String[]
-      this.game.forEach((value)=>{
-        if (value === client.id)
-          this.game.delete(value)
-      })
-      // this.Players.forEach((value)=>{
-      //   if (value === client.id){
-      //     this.play1Y = 720/2
-      //     this.play2Y = 720/2
-      //     this.ballX = 1080/2
-      //     this.ballY = 720/2
-      //     this.moveXball = 1
-      //     this.moveYball = 1
-      //   }
 
-      // })
+  // async handleConnection(client: Socket, ...args: any[]) {
+    
+  //   this.game.add(client.id)
+  //   this.game.forEach((value, value2)=>console.log(value+" = "))
+  //   client.emit('game', 'in game')
+
+  // }
+  async handleDisconnect(client: any) {
+//       let newGame: String[]
+//       this.game.forEach((value)=>{
+//         if (value === client.id)
+//           this.game.delete(value)
+//       })
+//       // this.Players.forEach((value)=>{
+//       //   if (value === client.id){
+//       //     this.play1Y = 720/2
+//       //     this.play2Y = 720/2
+//       //     this.ballX = 1080/2
+//       //     this.ballY = 720/2
+//       //     this.moveXball = 1
+//       //     this.moveYball = 1
+//       //   }
+
+//       // })
 
 }
 
@@ -91,6 +96,13 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
       this.Players = Array.from(this.game.values())
       console.log('** '+this.Players+'  =  ',socket.id)
 
+      let gameinst: Game = {
+        matchId: this.games.size,
+        P1ID: this.Players[0],
+        P2ID: this.Players[1],
+        P1score: 0,
+        P2score: 0
+      }
       this.server.to(this.Players[0].toString()).emit('Players',
       {
         'id': this.Players[0],
@@ -109,6 +121,9 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
         'ballY': this.ballY
       }
       )
+      this.games.add(gameinst)
+      this.game.delete(this.Players[0])
+      this.game.delete(this.Players[1])
     }
 
   }

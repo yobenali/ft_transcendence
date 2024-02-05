@@ -1,8 +1,9 @@
-import { Controller, Get, UseGuards, Param, Body,Post } from '@nestjs/common';
+import { Controller, Get, UseGuards, Param, Body,Post, UseInterceptors, UploadedFile } from '@nestjs/common';
 import { ChatService } from './chat.service';
 import { AtGuard } from 'src/auth/guards/at.guard';
 import { GetUser } from 'src/user/user.decorator';
 import { BanDto, GrpDto, GrpModifDto, JoinDto } from './chat.dto';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 @Controller('chat')
 export class ChatController {
@@ -22,20 +23,9 @@ export class ChatController {
       w8.setTime(w9.getTime()+ body.banTime * 60 * 1000)
       console.log(w8)
       data.banTime = w8
-
-      // if (w9.getTime() > w8.getTime())
-      // else
-      //   console.log(w9 ,'<', w8 )
-
-      // const w7 = new Date()
-      // w7.setTime(w9.getTime()+ 2 *60 * 1000)
-      // if (w8.getTime() > w7.getTime())
-      //   console.log(w8 ,'>', w7 )
-      // else
-      //   console.log(w8 ,'<', w7 )
-
       return await this.chat.muteUserFromGrp(data)
     }
+    
     //JUST TESTING 
     @Post('leave')
     async leave(@Body() body, @GetUser() me){
@@ -137,11 +127,12 @@ export class ChatController {
     }
 
     @Post("updateGrpImg")
+    @UseInterceptors(FileInterceptor('photo', {dest:"./uploads"}))
     @UseGuards(AtGuard)
-    async updategrpImage(@Body() body, @GetUser() me){
+    async updategrpImage(@Body() body, @GetUser() me,@UploadedFile() file){
       const data = new GrpModifDto()
       data.grpName = body.grpName
-      data.grpImg = body.grpImg
+      data.grpImg = file
       data.ownerID = me.id
        return await this.chat.changeGrpImage(data)
     }
