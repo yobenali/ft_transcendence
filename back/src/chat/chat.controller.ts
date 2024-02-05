@@ -151,6 +151,12 @@ export class ChatController {
       // console.log(room)
       return await this.chat.fetchRoomMsg(room)
     }
+    //
+    @Get('getGrpUsers')
+    async getGrpUsers(@Body() body){
+      const data = body.room
+      return await this.chat.getRoomUsers(data)
+    }
   }
 
 

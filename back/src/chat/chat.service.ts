@@ -536,4 +536,17 @@ export class ChatService {
             return 'grp not found'
         }
     }
+    async getRoomUsers(roomName: string){
+        const room = await this.prisma.channel.findUnique({
+            where:{
+                id: roomName
+            },include:{
+                members: true
+            }
+        })
+        if (!room)
+            return ('room not found')
+        else
+            return room        
+    }
 }
