@@ -43,7 +43,7 @@ const Chat = () => {
     const [conv, setConv] = useState<string>('');
     const [messages, setMsg] = useState<Msg[]>([]);
     const [newMsg, setNewMsg] = useState<string>('');
-    const [groups, setGroups] = useState([]);
+    const [groups, setGroups] = useState<Group | null>(null);
     // const [activeGroup, setActiveGroup] = useState<string | null>(null);
     const [SelectedUser, setSelectedUser] = useState<User | null>(null);
     const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
@@ -98,7 +98,7 @@ const Chat = () => {
     }
     useEffect(() =>{
       ListFriends();
-    ListGroups();
+      ListGroups();
   }, []);
 
   useEffect(() => {

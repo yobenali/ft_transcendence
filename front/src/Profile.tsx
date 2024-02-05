@@ -37,7 +37,9 @@ const Profile = () => {
     } else {
       setUser(location.state.user);
     }
-  }, [location.state?.user]);
+    console.log(location.state?.user);
+    
+  }, []);
 
   const [friendRequestSent, setFriendRequestSent] = useState(false);
   const [friendBlocked, setFriendBlocked] = useState(false);
@@ -85,26 +87,28 @@ const Profile = () => {
             style={{ width: "100px" }}
           />
           <p className="Name">{user.name}</p>
-          <div className="status">
-            <button
-              className={`block ${friendBlocked ? "disabled" : ""}`}
-              onClick={handleBlock}
-              disabled={friendBlocked}
-            >
-              {friendBlocked ? "Friend blocked" : "Block this person"}
-            </button>
-            <button
-              className={`invite ${friendRequestSent ? "disabled" : ""}`}
-              onClick={handleFriendRequest}
-              disabled={friendRequestSent}
-            >
-              {friendRequestSent
-                ? "Friend Request Sent"
-                : "Send a friend request"}
-            </button>
-          </div>
+          {location.state?.user !== undefined && (
+            <div className="status">
+              <button
+                className={`block ${friendBlocked ? "disabled" : ""}`}
+                onClick={handleBlock}
+                disabled={friendBlocked}
+              >
+                {friendBlocked ? "Friend blocked" : "Block this person"}
+              </button>
+              <button
+                className={`invite ${friendRequestSent ? "disabled" : ""}`}
+                onClick={handleFriendRequest}
+                disabled={friendRequestSent}
+              >
+                {friendRequestSent
+                  ? "Friend Request Sent"
+                  : "Send a friend request"}
+              </button>
+            </div>
+          )}
         </div>
-      )}
+      )}  
       <div className="History">
         <header className="_History">HISTORY</header>
         <div className="playerVsPlayer">
@@ -134,7 +138,7 @@ const Profile = () => {
             className="PRight"
             src={PlaceHolder}
             alt="msg"
-            style={{ width: "50px" }}
+            style={{width: "50px"}}
           />
         </div>
       </div>
@@ -145,7 +149,7 @@ const Profile = () => {
             <img
               src={user ? user.image : ""}
               alt="msg"
-              style={{ width: "50px", borderRadius: "50px" }}
+              style={{width: "50px", borderRadius: "50px"}}
             />
             {user ? user.name : ""}
           </li>

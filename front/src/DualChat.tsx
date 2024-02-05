@@ -1,6 +1,7 @@
 import React, {useState} from "react";
 import { useNavigate } from "react-router-dom";
 import './DualChat.css';
+import axios from "axios";
 
 interface User{ 
     image: string;
@@ -33,13 +34,17 @@ const DualChat = ({SelectedUser, messages, newMsg, setNewMsg, sendMessage}) => {
             console.log("Blocking triggered");
             //implimentation of blocking a guy
             }
-            else if (selectedValue === 'invite for a game'){
+            else if (selectedValue === 'invite'){
             console.log("invite triggered");
             //impliment of inviting a guy (already exists z3ma ana 3arfha kayna)
             }
-            else if (selectedValue === 'mute'){
-            console.log("mute triggered");
-            //impliment of muting a guy (already exists z3ma ana 3arfha kayna)
+            else if (selectedValue === '5min' || selectedValue === '10min' || selectedValue === '30min' ){
+                console.log('mute triggered');
+                
+                // axios.post('http://localhost:3003/', {
+                //     login: SelectedUser?.login,
+                //     time: selectedValue
+                // })
             }
             else if (selectedValue === 'viewProfile'){
             console.log("profile triggered");
@@ -49,50 +54,55 @@ const DualChat = ({SelectedUser, messages, newMsg, setNewMsg, sendMessage}) => {
         };
     
         return (
-            <div className="Chat_Container">
-                <div className="User_Header">
-                    <img className='SelectedUserImage' src={SelectedUser?.image} alt="img" />
-                    <span className='SelectedUserName'> {SelectedUser?.name} ({SelectedUser?.login}) </span>
-                {/* <img className='SelectedUserImage' src={SelectedUser?.image} alt="img" />
-                <span className='SelectedUserName'> {SelectedUser?.name} ({SelectedUser?.login}) </span> */}
-                <div className="UserOptContainer">
-                  <div className="CustomSelect">
-                    <select defaultValue={"Default"} className="UserOpt" onChange={handleSelectChange}>
-                      <option value="Default" disabled>Select an option</option>
-                      <option value="block" className="block">Block</option>
-                      <option value="invite" className="invite">Invite for a game</option>
-                      <option value="mute" className="mute">Mute</option>
-                      <option value="viewProfile" className="viewProfile">View Profile</option>
-                    </select>
-                  </div>
+          <div className="Chat_Container">
+            <div className="User_Header">
+              <img className='SelectedUserImage' src={SelectedUser?.image} alt="img" />
+              <span className='SelectedUserName'> {SelectedUser?.name} ({SelectedUser?.login}) </span>
+              <div className="UserOptContainer">
+                <div className="CustomSelect">
+                  <select defaultValue={"Default"} className="UserOpt" onChange={handleSelectChange}>
+                    <option value="Default" disabled>Select an option</option>
+                    <option value="block" className="block">Block</option>
+                    <option value="invite" className="invite">Invite for a game</option>
+                    <optgroup label="Mute" style={{color: "black"}}>
+                      <option value="5min" className="5min">5 Minutes</option>
+                      <option value="10min" className="10min">10 Minutes</option>
+                      <option value="30min" className="30min">30 Minutes</option>
+                    </optgroup>
+                    <option value="viewProfile" className="viewProfile">View Profile</option>
+                  </select>
                 </div>
               </div>
-                <div className="Msgs">
-                  {messages && messages.map((value, index) => (
-                    <div className='bubble' key={index}>
-                      {value.login} {value.msg}
-                    </div>
-                  ))}
+            </div>
+            <div className="Msgs">
+              {messages && messages.map((value, index) => (
+                <div className='bubble' key={index}>
+                  {value.login} {value.msg}
                 </div>
-                <div className='Com'>
-                <input
-                  className="TBox"
-                  value={newMsg}
-                  placeholder='Type a message'
-                  onChange={(e) => {
-                    setNewMsg(e.target.value)
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      sendMessage();}}}
-                />
+              ))}
+            </div>
+            <div className='Com'>
+              <input
+                className="TBox"
+                value={newMsg}
+                placeholder='Type a message'
+                onChange={(e) => {
+                  setNewMsg(e.target.value)
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    sendMessage();
+                  }
+                }}
+              />
         
-                <button className="Send" onClick={sendMessage}>
-                  <i className="fa-solid fa-paper-plane"></i>
-                </button>
-                </div>
-              </div>
-          );
+              <button className="Send" onClick={sendMessage}>
+                <i className="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        );
+        
 }
 
 export default DualChat;

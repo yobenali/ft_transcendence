@@ -52,7 +52,7 @@ function CreatePop({ ClosePop }) {
           {isPrv && (
             <input required type="password" placeholder="Set your Group password" className="GroupPass" onChange={(e) => setGroupPass(e.target.value)} />
           )}
-          <button className="Create-Confirm" onClick={HandleGroupCreation}>Create Group</button>
+          <button className="Create-Confirm" onClick={() => { HandleGroupCreation(); ClosePop(false); }}>Create Group</button>
         </div>
       </div>
     </div>

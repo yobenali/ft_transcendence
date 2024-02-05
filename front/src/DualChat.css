@@ -30,7 +30,7 @@ body {
   .Msgs,
   .bubble,
   .TBox,
-  .Send, .UserOptContainer {
+  .Send, .UserOptContainer, .UserOpt {
     border: 1px solid rgb(83, 149, 207);
     border-radius: 10px;
     background: linear-gradient(
@@ -43,6 +43,14 @@ body {
     /* margin: 10px; */
   }
   
+option {
+  background: linear-gradient(
+    50deg,
+    rgba(2, 8, 39, 0.4) 12%,
+    rgba(255, 255, 255, 0.1) 77%
+  );
+}
+
   .Com{
     display: flex;
     flex-direction: row;

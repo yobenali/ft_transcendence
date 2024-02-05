@@ -1,5 +1,5 @@
 import axios from "axios";
-import 'animate.css';
+// import 'animate.css';
 import { type } from "os";
 import React, { ChangeEvent, useEffect, useState, useTransition } from "react";
 import './firstLoginPop.css';
@@ -185,38 +185,7 @@ const FirstPop = ({close}:PopupProps)=>{
           </div>
         </div>
       );
-//     return (        
-//             <div className="popup-overlay">
-//         <div className="popup-content">
-//     <img className="img" src={User?.image} alt="User Image" />
-//     {/* console.log(User.image); */}
 
-//     {/* <h2>Welcome!</h2> */}
-//       {/* <QRCode value="https/://your-website-url.com" />    */}
-//       <button className="button-64" onClick={change2faState}>2FA</button>
-
-//     {/* <p>Additional information or labels can go here.</p> */}
-//     <label>Update ur avatar:</label>
-//     <input className="button-64" type="file" onChange={handleImage}/>
-//     <br></br>
-//     <button onClick={handleImageUpdate}>Upload</button>
-//     <br></br>
-//     <br></br>
-    // <label>New Username: <br></br></label>
-    // <input
-    // value={newUserName}
-    // onChange={(e)=>{
-    //     SetNewUserName(e.target.value)
-    // }}
-//     />
-//     <br></br>
-//       <button className="button-64" onClick={()=>{
-//           submit()
-//           handleImageUpdate()}}>Submit</button>
-
-//     </div>
-//     </div>
-// )
 }
 
 

@@ -21,12 +21,11 @@ interface Group {
   id: string;
   channelID: string;
   image: string;
-  Users: User[];
 }
 
 interface ListContainerProps {
   users: User[] | null;
-  groups: Group[] | null;
+  groups: Group | null;
   setConv: (channelID: string) => void;
   handleFriendClick: (user: User) => void;
   joinGroup: () => void;
@@ -69,8 +68,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
   };
 
   // useEffect(() => {
-  //   ListGroups();
-  // }, [users]);
+  // }, [users, groups]);
 
   return (
     <div className="list_Container">
