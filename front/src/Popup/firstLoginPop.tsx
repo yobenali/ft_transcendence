@@ -3,6 +3,7 @@ import axios from "axios";
 import { type } from "os";
 import React, { ChangeEvent, useEffect, useState, useTransition } from "react";
 import './firstLoginPop.css';
+import exitBtn from '../Buttons/exitBtn.png';
 import User from '../Game'
 
 interface User {
@@ -20,6 +21,7 @@ type PopupProps = {
 //      OR
 const FirstPop = ({close}:PopupProps)=>{
     const [newUserName, SetNewUserName] = useState<string>("");
+    const [newUserbio, SetNewUserBio] = useState<string>("");
     const [isFirstLogin, SetisFirstLogin] = useState<boolean>();
     const [dfa, Set2Fa] = useState<boolean | null>();
     const [User, SetUSer] = useState<User | null>();
@@ -46,30 +48,43 @@ const FirstPop = ({close}:PopupProps)=>{
         })
     }
 
-        const submit = async () => {
-            // console.log('**',isFirstLogin)
-            const rsp = await axios.post('http://localhost:3003/user/isFirstLog', {},
-            {withCredentials: true})
-            SetisFirstLogin(false)
-            if (newUserName !== ""){
-                axios.post('http://localhost:3003/user/modify_name', {data:newUserName}, {withCredentials: true}).then((rsp)=>{
-                    console.log(rsp)
-                })
-            }
+        // const submit = async () => {
+        //     // console.log('**',isFirstLogin)
+        //     const rsp = await axios.post('http://localhost:3003/user/isFirstLog', {},
+        //     {withCredentials: true})
+        //     SetisFirstLogin(false)
+        //     if (newUserName !== ""){
+        //         axios.post('http://localhost:3003/user/modify_name', {data:newUserName}, {withCredentials: true}).then((rsp)=>{
+        //             console.log(rsp)
+        //         })
+        //     }
+        // }
+        // const change2faState = () => {
+        //     axios.post('http://localhost:3003/2fa/status', { is2FA: !dfa}, {withCredentials: true})
+        //     Set2Fa(!dfa);
+        //     setTemp(!tempFA);
+        // }
+        // const post2faData = async () => {
+        //     await axios.post('http://localhost:3003/2fa/validate', {code :dfaCode}, {withCredentials: true})
+        //     .then((rsp)=>{
+        //         console.log('2fa rsp :> ', rsp.data)
+        //         if (rsp.data === true)
+        //             close();
+        //         setTemp(!tempFA);
+        //     });
+        // }
+
+        const handlesubmit = () => {
+            handleNameUpdate();
+            handleImageUpdate();
+            handleBioUpdate();
         }
-        const change2faState = () => {
-            axios.post('http://localhost:3003/2fa/status', { is2FA: !dfa}, {withCredentials: true})
-            Set2Fa(!dfa);
-            setTemp(!tempFA);
-        }
-        const post2faData = async () => {
-            await axios.post('http://localhost:3003/2fa/validate', {code :dfaCode}, {withCredentials: true})
-            .then((rsp)=>{
-                console.log('2fa rsp :> ', rsp.data)
-                if (rsp.data === true)
-                    close();
-                setTemp(!tempFA);
-            });
+
+        const handleBioUpdate = () => {
+            axios.post('http://localhost:3003/user/bio', { bio : newUserbio }, { withCredentials: true })
+            .then((rsp) => {
+                console.log(rsp);
+            })
         }
         const handleImage = (e: ChangeEvent<HTMLInputElement>) => {
             if (e.target.files){
@@ -79,8 +94,7 @@ const FirstPop = ({close}:PopupProps)=>{
                 setAvatar(data)
                 console.log(avatar)
                 console.log(User?.image);
-            }
-        }
+            }        }
         const handleImageUpdate = () => {
             if (avatar){
                 console.log('-*-*-0',avatar)
@@ -123,68 +137,128 @@ const FirstPop = ({close}:PopupProps)=>{
         // if()
     },[dfa])
     return (
-        <div className="Popup-parent">
-            <div className="Popup-content">
-          <button> 
-            <img className="OGimg" alt="Avatar" src={User?.image} style={{width: 100, height:100}}/> 
-          </button> 
-          <br/> <br/>
-          <label htmlFor="SUI" className="SetUserImg">Choose File</label>
-          <input type="file" id="SUI" onChange={handleImage} />
-          <button> 
-            <img className="ConfirmBtn" alt="Upload" onClick={handleImageUpdate}/> 
-          </button>
-          <button> 
-            <img className="Set2FA" onClick={change2faState}/>
-            {isFirstLogin ? (
-                (tempFA === false) ? (
-                    <div className="FA_pop">
-                    <div className="">
-                        <img className="greetfa"/>
-                        {/* <p>Scan the QR code below:</p> */}
-                        <img className="qr_code" src="http://localhost:3003/2fa/generate" alt="QR Code" />
-                        <label htmlFor="code" className="SFAL"></label>
-                        <input className="SFA"
-                        type="input"
-                        name="code"
-                        placeholder="Enter your code"
-                        required
-                        value={dfaCode}
-                        onChange={(e) => {
-                            setdfaCode(e.target.value);
-                        }}
-                        />
-                        <button>
-                            <img className="ActivateBtn" alt="Activate" onClick={post2faData}/>
-                        </button>
-                    </div>
-                    </div>
-                ) : null
-                ) : null}
-
-          </button>
-          <div className="Name_Parent">
-            <label htmlFor="name" className="SUNL"></label>
+        <div className="FirstLogBg">
+          <div className="FL-Container">
+            <pre> WELCOME {User?.username} !!
+            3MR ya wld ladina
+            </pre>
+            <button className="Log_exit" onClick={() => ClosePop(false)}>
+              <img src={exitBtn} alt="" className="Log_exit" />
+            </button>
+            <div className="User_Img_Container">
+              <input
+                type="file"
+                id="User_ImgInput"
+                className="User_ImgInput"
+                style={{ display: "none" }}
+                accept="image/*"
+                onChange={handleImage}
+              />
+              <label htmlFor="User_ImgInput">
+                <img
+                  className="User_Img"
+                  alt="Avatar"
+                  src={User?.image}
+                  style={{ width: 75, height: 75, cursor: "pointer" }}
+                />
+              </label>
+            </div>
+            <div className="User_Name_Container">
             <input 
-              value={newUserName} 
-              type="input" 
-              className="SUN" 
-              placeholder="Set New UserName" 
-              name="name" 
-              required 
-              onChange={(e) => SetNewUserName(e.target.value)} 
+                value={newUserName} 
+                type="input" 
+                className="u_name" 
+                placeholder="Set New UserName" 
+                name="name" 
+                required 
+                onChange={(e) => SetNewUserName(e.target.value)} 
             />
-            <br/><br/>
-            <input type="input" className="SUN" placeholder="Set Your Bio" name="name" />
-            <label htmlFor="name" className="SUNL"></label>
-          </div>
-        
-          <button onClick={() => handleNameUpdate()}> 
-            <img className="Proceed"/> 
-          </button>
+            </div>
+            <div className="User_Bio_Container">
+            <input 
+                value={newUserbio} 
+                type="input" 
+                className="u_bio" 
+                placeholder="Set New User bio" 
+                name="bio" 
+                required 
+                onChange={(e) => SetNewUserBio(e.target.value)} 
+            />
+            </div>
+            <button aria-label="OM" className="Set_Data" onClick={handlesubmit}>
+            Proceed 
+            </button>
           </div>
         </div>
       );
+      
+      
+      
+      
+      
+    // return (
+    //     <div className="Popup-parent">
+    //         <div className="Popup-content">
+    //       <button> 
+    //         <img className="OGimg" alt="Avatar" src={User?.image} style={{width: 100, height:100}}/> 
+    //       </button> 
+    //       <br/> <br/>
+    //       <label htmlFor="SUI" className="SetUserImg">Choose File</label>
+    //       <input type="file" id="SUI" onChange={handleImage} />
+    //       <button> 
+    //         <img className="ConfirmBtn" alt="Upload" onClick={handleImageUpdate}/> 
+    //       </button>
+    //       <button> 
+    //         <img className="Set2FA" onClick={change2faState}/>
+    //         {isFirstLogin ? (
+    //             (tempFA === false) ? (
+    //                 <div className="FA_pop">
+    //                 <div className="">
+    //                     <img className="greetfa"/>
+    //                     {/* <p>Scan the QR code below:</p> */}
+    //                     <img className="qr_code" src="http://localhost:3003/2fa/generate" alt="QR Code" />
+    //                     <label htmlFor="code" className="SFAL"></label>
+    //                     <input className="SFA"
+    //                     type="input"
+    //                     name="code"
+    //                     placeholder="Enter your code"
+    //                     required
+    //                     value={dfaCode}
+    //                     onChange={(e) => {
+    //                         setdfaCode(e.target.value);
+    //                     }}
+    //                     />
+    //                     <button>
+    //                         <img className="ActivateBtn" alt="Activate" onClick={post2faData}/>
+    //                     </button>
+    //                 </div>
+    //                 </div>
+    //             ) : null
+    //             ) : null}
+
+    //       </button>
+    //       <div className="Name_Parent">
+    //         <label htmlFor="name" className="SUNL"></label>
+    //         <input 
+    //           value={newUserName} 
+    //           type="input" 
+    //           className="SUN" 
+    //           placeholder="Set New UserName" 
+    //           name="name" 
+    //           required 
+    //           onChange={(e) => SetNewUserName(e.target.value)} 
+    //         />
+    //         <br/><br/>
+    //         <input type="input" className="SUN" placeholder="Set Your Bio" name="name" />
+    //         <label htmlFor="name" className="SUNL"></label>
+    //       </div>
+        
+    //       <button onClick={() => handleNameUpdate()}> 
+    //         <img className="Proceed"/> 
+    //       </button>
+    //       </div>
+    //     </div>
+    //   );
 
 }
 
