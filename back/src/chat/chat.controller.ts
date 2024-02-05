@@ -12,12 +12,12 @@ export class ChatController {
     
     //JUST TESTING 
     @Post('leave')
+    @UseGuards(AtGuard)
     async leave(@Body() body, @GetUser() me){
-      const data = new GrpModifDto
+      const data = new GrpModifDto()
       data.joininID = me.id
       data.grpName = body.grpName
-      
-      console.log(data)
+      console.log("====================================>", data)
       await this.chat.quitChannel(data)
     }
 
