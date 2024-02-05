@@ -11,91 +11,119 @@ datasource db {
 }
 
 model User {
-  id          Int       @id @default(autoincrement())
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  
-  email       String    @unique
-  name        String    @unique
-  login       String?
-  image       String?
-  bio         String?
-  at          String?
-  rt          String?
-  is2fa       Boolean   @default(false)
-  code2fa     String?
-  isFirstLog  Boolean @default(true)
-  isOnline    Boolean @default(false)
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  friends     User[]    @relation("Friend")
-  friendOf     User[]    @relation("Friend")
+  email      String  @unique
+  name       String  @unique
+  login      String?
+  image      String?
+  bio        String?
+  at         String?
+  rt         String?
+  is2fa      Boolean @default(false)
+  code2fa    String?
+  isFirstLog Boolean @default(true)
+  isOnline   Boolean @default(false)
+
+  friends  User[] @relation("Friend")
+  friendOf User[] @relation("Friend")
 
   sentFriendReq FriendReq[] @relation("Sent")
   receivedReq   FriendReq[] @relation("Received")
 
-  blockedBy      Block[] @relation("userBlocked")
-  blocked     Block[] @relation("blockedBy")
+  blockedBy Block[] @relation("userBlocked")
+  blocked   Block[] @relation("blockedBy")
 
-  msg         Message[]
+  msg Message[]
 
-  channel     Channel[] 
-  adminAt     Channel[] @relation("admins")
+  channel      Channel[]
+  adminAt      Channel[]  @relation("admins")
+  mutedIn      MutedGrp[] @relation("MutedFromGrp")
+  xp           Int        @default(0)
+  match        Int        @default(0)
+  wins         Int        @default(0)
+  draw         Int        @default(0)
+  loses        Int        @default(0)
+  matchHistory Match[]
+  Match        Match[]    @relation("opponent")
 }
 
-model Channel{
-  id        String @id @default(uuid())
-
-  ownerId   Int?
-  type      MsgType @default(DUO)
-  message   Message[] @relation("chat")
-  code      String?
-  image     String?
-
-  members   User[]
-  admins    User[] @relation("admins")
-  banned    Int[]
+model Match {
+  gameID   Int    @id
+  P1       User   @relation(fields: [P1ID], references: [id])
+  P2       User   @relation("opponent", fields: [P2ID], references: [id])
+  P1ID     Int
+  P2ID     Int
+  duration Int
+  Score    String
+  WinnerID Int
 }
 
-model Message{
-  id        Int @id @default(autoincrement())
-  content   String?
-  time      DateTime  @default(now())
-  author    User @relation(fields:[authorID], references: [id])
-  authorID  Int
-  channel   Channel @relation("chat", fields:[room], references: [id])
-  room      String
+model MutedGrp {
+  grpName String
+  muteEnd DateTime?
+  muted   User      @relation("MutedFromGrp", fields: [mutedID], references: [id])
+  mutedID Int
+
+  @@id([grpName, mutedID])
 }
 
-model FriendReq{
-  id          Int      @id @default(autoincrement())
+model Channel {
+  id String @id @default(uuid())
 
-  status      ReqStatus @default(PENDING)
-  sending     User @relation("Sent", fields:[sendID], references:[id])
-  receiving   User @relation("Received", fields:[receiveID], references:[id])
-  sendID      Int
-  receiveID   Int
+  ownerId Int?
+  type    MsgType   @default(DUO)
+  message Message[] @relation("chat")
+  code    String?
+  image   String?
+
+  members User[]
+  admins  User[] @relation("admins")
+  banned  Int[]
+}
+
+model Message {
+  id       Int      @id @default(autoincrement())
+  content  String?
+  time     DateTime @default(now())
+  author   User     @relation(fields: [authorID], references: [id])
+  authorID Int
+  channel  Channel  @relation("chat", fields: [room], references: [id])
+  room     String
+}
+
+model FriendReq {
+  id Int @id @default(autoincrement())
+
+  status    ReqStatus @default(PENDING)
+  sending   User      @relation("Sent", fields: [sendID], references: [id])
+  receiving User      @relation("Received", fields: [receiveID], references: [id])
+  sendID    Int
+  receiveID Int
 
   @@unique([sendID, receiveID])
 }
 
-model Block{
-  id            Int @id @default(autoincrement())
+model Block {
+  id Int @id @default(autoincrement())
 
-  blocked       User  @relation("userBlocked", fields:[blockedId], references:[id])
-  blockedBy     User  @relation("blockedBy", fields:[blockedById], references:[id])
-  blockedId     Int
-  blockedById   Int
+  blocked     User @relation("userBlocked", fields: [blockedId], references: [id])
+  blockedBy   User @relation("blockedBy", fields: [blockedById], references: [id])
+  blockedId   Int
+  blockedById Int
 
   @@unique([blockedId, blockedById])
 }
 
-enum MsgType{
+enum MsgType {
   PRIVATE
   PUBLIC
   DUO
 }
 
-enum ReqStatus{
+enum ReqStatus {
   ACCEPTED
   PENDING
   REFUSED

@@ -1,14 +1,30 @@
-import { Controller, Get, UseGuards, Param, Body,Post } from '@nestjs/common';
+import { Controller, Get, UseGuards, Param, Body,Post, UseInterceptors, UploadedFile } from '@nestjs/common';
 import { ChatService } from './chat.service';
 import { AtGuard } from 'src/auth/guards/at.guard';
 import { GetUser } from 'src/user/user.decorator';
 import { BanDto, GrpDto, GrpModifDto, JoinDto } from './chat.dto';
+import { FileInterceptor } from '@nestjs/platform-express';
 
 @Controller('chat')
 export class ChatController {
     constructor(
         private chat: ChatService
     ){}
+    //should get muted muteTime(minutes) in body 
+    @Post('mute')
+    @UseGuards(AtGuard)
+    async muteUser(@GetUser() me, @Body() body){
+      const data = new BanDto()
+      data.baningID = me.id
+      data.bannedID = +body.bannedID
+      data.grpName = body.grpName
+      const w9 = new Date()
+      const w8 = new Date()
+      w8.setTime(w9.getTime()+ body.banTime * 60 * 1000)
+      console.log(w8)
+      data.banTime = w8
+      return await this.chat.muteUserFromGrp(data)
+    }
     
     //JUST TESTING 
     @Post('leave')
@@ -19,7 +35,7 @@ export class ChatController {
       data.grpName = body.grpName
       console.log("====================================>", data)
       await this.chat.quitChannel(data)
-    }
+    }  
 
     @Post("kick")
     @UseGuards(AtGuard)
@@ -43,6 +59,16 @@ export class ChatController {
       data.bannedID = +body.bannedID
       data.grpName = body.grpName
       return await this.chat.banUserFromGrp(data)
+    }
+
+    @Post('unban')
+    @UseGuards(AtGuard)
+    async unbanFromGrp(@GetUser() me, @Body() body){
+      const data =  new BanDto()
+      data.bannedID = +body.unbanned
+      data.grpName = body.grpName
+      data.baningID = me.id
+      return await this.chat.unbanUserFromGrp(data)
     }
 
     @Post("admins/add")
@@ -100,10 +126,27 @@ export class ChatController {
       return await this.chat.removePassword(data)
     }
 
+    @Post("updateGrpImg")
+    @UseInterceptors(FileInterceptor('photo', {dest:"./uploads"}))
+    @UseGuards(AtGuard)
+    async updategrpImage(@Body() body, @GetUser() me,@UploadedFile() file){
+      const data = new GrpModifDto()
+      data.grpName = body.grpName
+      data.grpImg = file
+      data.ownerID = me.id
+       return await this.chat.changeGrpImage(data)
+    }
+
     @Get(":room")
     async getChatMsg(@Param('room') room){
       // console.log(room)
       return await this.chat.fetchRoomMsg(room)
+    }
+    //
+    @Get('getGrpUsers')
+    async getGrpUsers(@Body() body){
+      const data = body.room
+      return await this.chat.getRoomUsers(data)
     }
   }
 
