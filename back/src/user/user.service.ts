@@ -99,14 +99,4 @@ async getIs1stLog(userID: number){
     }
     return
  }
- async  deleteUserFromDb(userId:number){
-    const find = await this.prisma.user.findFirst({
-        where:{
-            id:userId
-        }
-    })
-    if (!find)
-        return 'cant find corresponding user'
-    const delted = await this 
- }
 }

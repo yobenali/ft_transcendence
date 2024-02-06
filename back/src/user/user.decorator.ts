@@ -5,7 +5,7 @@ export const GetUser = createParamDecorator(
     try{
       const request = ctx.switchToHttp().getRequest();
       const userId = request.user;
-      // console.log('====>', {userId})
+      console.log('====>', {userId})
       return userId;
 
     }catch(e){

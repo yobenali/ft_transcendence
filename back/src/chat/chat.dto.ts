@@ -24,5 +24,4 @@ export class BanDto{
     bannedID: number
     baningID: number
     grpName: string
-    banTime?: Date | string
 }

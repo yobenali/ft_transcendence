@@ -58,7 +58,7 @@ export class AuthController {
       return {status: 404, msg: 'Not Logged'}
     }
     else{
-      // console.log('==>', req.cookies['Access-Token']);
+      console.log('==>', req.cookies['Access-Token']);
       return {status: 200, msg: 'User Logged'}
     }
   }

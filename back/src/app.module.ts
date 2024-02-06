@@ -12,8 +12,6 @@ import { ProfileModule } from './profile/profile.module';
 import { FriendModule } from './relation/friend/friend.module';
 import { BlockModule } from './relation/Block/block.module';
 import { ChatModule } from './chat/chat.module';
-import { GameGateway } from './game/game.gateway';
-import { GameModule } from './game/game.module';
 
 @Module({
   imports: [AuthModule,
@@ -22,9 +20,10 @@ import { GameModule } from './game/game.module';
             ProfileModule,
             FriendModule,
             BlockModule,
-            ChatModule,
-            GameModule],
+            ChatModule],
   controllers: [],
-  providers: [],
+  providers: [
+
+],
 })
 export class AppModule {}

@@ -13,13 +13,17 @@ export class tokenStrat extends PassportStrategy(Strategy, 'jwt'){
             .fromExtractors([
                 (req: Request, res: Response)=>{
                     const cookie = req.cookies['Access-Token']
+                    console.log('=>', cookie)
+                    // if (cookie)
                         return (cookie)
+                    // return null
+                    // throw new UnauthorizedException("token not found")
                         }]),
                         secretOrKey: 'lmodpas'
                     });
                 }
         async validate(payload: any) {
-            // console.log('this is the payload : ', payload)
+            console.log('this is the payload : ', payload)
             const user = await this.prisma.user.findFirst({
             where: {
                 id: +payload
