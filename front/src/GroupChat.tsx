@@ -33,9 +33,11 @@ const GroupChat = ({selectedGroup, messages, newMsg, setNewMsg, sendMessage} : G
           //implimentation of blocking a guy
         }
         else if (selectedValue === 'list'){
-          
+          axios.get('http://localhost:3003/chat/getGrpUsers', {grpName:selectedGroup.id}).then((res)=>{
+            console.log(res.data);
+          })
           console.log("list triggered");
-          //impliment of inviting a guy (already exists z3ma ana 3arfha kayna)
+          // impliment of inviting a guy (already exists z3ma ana 3arfha kayna)
         }
         else if (selectedValue === 'mute'){
           console.log("mute triggered");

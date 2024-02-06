@@ -81,6 +81,11 @@ export class UserController {
 
   }
 
+  @UseGuards(AtGuard)
+  @Post('delete_user')
+  async deleteUser(@GetUser() me){
+    
+  }
  //TODO change avatar 
  //TODO change username
 }
