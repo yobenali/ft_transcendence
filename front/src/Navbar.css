@@ -19,7 +19,7 @@ nav .navIcons.mobile-menu {
 
 @media only screen and (max-width: 768px) {
   nav {
-    top: 5%;
+    top: 3%;
     right: 0.5%;
   }
   nav .menu-icon {
