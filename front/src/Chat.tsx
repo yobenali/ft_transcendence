@@ -99,20 +99,37 @@ const Chat = () => {
     useEffect(() =>{
       ListFriends();
       ListGroups();
-  }, []);
-
-  useEffect(() => {
-    socket.on('message', (message) => {
-        console.log('==', message);
-        setMsg([...messages, message]);
+    }, []);
+    
+    useEffect(() => {
+      // if (SelectedUser){
+      //   axios.get("http://localhost:3003/chat/" + SelectedUser?.channelID  , { withCredentials: true })
+      //   .then((response) => {
+      //     setMsg(response.data);
+      //   })
+      // }
+      // else if (selectedGroup){
+      //   axios.get("http://localhost:3003/chat/" + selectedGroup?.id, { withCredentials: true })
+      //   .then((response) => {
+      //     setMsg(response.data);
+      //   })
+      // }
+    socket.on('message', (message:Msg) => {
+        console.log('messages :', messages);
+        console.log('message : ', message );
+        if (messages === null) {
+          setMsg([message]); // If messages is null, initialize it as an array with one element
+        } else {
+          setMsg((prevMessages) => [...prevMessages, message]);
+        }
         // fetch();
     });
-}, [messages]);
+}, []);
 
   
   //TODO:Instead of using Name, let's use login for optimal resizability.
   return (
-   <Context.Provider value={[JoinBool, setJoinBool, CreateBool, setCreateBool]}>
+   <Context.Provider value={[JoinBool, setJoinBool, CreateBool, setCreateBool, messages]}>
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div className='ChatCont'>
       {(SelectedUser || selectedGroup) ? (
@@ -120,6 +137,7 @@ const Chat = () => {
             SelectedUser={SelectedUser}
             selectedGroup={selectedGroup}
             messages={messages}
+            setMsg={setMsg}
             newMsg={newMsg}
             setNewMsg={setNewMsg}
             sendMessage={sendMessage}
@@ -130,6 +148,7 @@ const Chat = () => {
         <ListContainer
           groups={groups}
           users={users}
+          setMsg={setMsg}
           setConv={setConv}
           joinGroup={joinGroup}
           handleFriendClick={handleFriendClick}

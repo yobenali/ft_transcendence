@@ -14,22 +14,32 @@ interface Group {
   image: string;
   users: User[];
 }
+interface Msg{
+  login: string,
+  sendID: number,
+  roomName: string
+  reveiveID: number,
+  msg: string
+}
 
 interface ChatContainerProps {
   SelectedUser: User | null;
   selectedGroup: string | null;
-  messages: { login: string; msg: string; }[];
+  messages: Msg[];
   newMsg: string;
+  setMsg: (msg: Msg[]) => void;
   setNewMsg: (msg: string) => void;
   sendMessage: () => void;
 }
 
-const ChatContainer = ({ SelectedUser, selectedGroup ,messages, newMsg, setNewMsg, sendMessage }: ChatContainerProps) => {
+const ChatContainer = ({ SelectedUser, selectedGroup ,messages, setMsg , newMsg, setNewMsg, sendMessage }: ChatContainerProps) => {
   
     // console.log("SELECTED GROUP",selectedGroup);
   
     // console.log("Group ID in Chat Container ", selectedGroup);
     // console.log("User ID in Chat Container ", SelectedUser);
+
+
   return (
     <>
       {SelectedUser && !selectedGroup && (
@@ -38,6 +48,7 @@ const ChatContainer = ({ SelectedUser, selectedGroup ,messages, newMsg, setNewMs
           messages={messages}
           newMsg={newMsg}
           setNewMsg={setNewMsg}
+          setMsg={setMsg}
           sendMessage={sendMessage}
         />
       )}

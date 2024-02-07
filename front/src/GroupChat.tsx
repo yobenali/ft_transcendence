@@ -26,7 +26,7 @@ const GroupChat = ({selectedGroup, messages, newMsg, setNewMsg, sendMessage} : G
           setSelects(selectedValue);
         }
         if (selectedValue === 'leave'){
-          console.log(selectedGroup.id);
+          // console.log(selectedGroup.id);
           axios.post('http://localhost:3003/chat/leave', {grpName:selectedGroup.id}, {withCredentials: true})
         
           console.log("leave triggered");
