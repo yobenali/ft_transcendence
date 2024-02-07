@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'prisma/prisma.service';
+import { disconnect } from 'process';
 import { ProfileService } from 'src/profile/profile.service';
 import { UserDto } from '../User_dto/user.dto'
 
@@ -28,6 +29,28 @@ export class BlockService {
                     blockedById: myId
                 }
             })
+            await this.prisma.user.update({
+                where:{
+                    id: myId
+                },data:{
+                    friendOf: {
+                        disconnect: [{id: blckId}]
+                    },friends: {
+                        disconnect: [{id:blckId}]
+                    }
+                }
+            })
+            await this.prisma.user.update({
+              where:{
+                id: blckId
+              },data:{
+                friends: {
+                    disconnect:[{id: myId}]
+                }, friendOf: {
+                    disconnect: [{id: myId}]
+                }
+              }
+        })
             console.log("####",user)
             return 'blocked'
         }
