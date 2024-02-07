@@ -117,11 +117,8 @@ const Chat = () => {
     socket.on('message', (message:Msg) => {
         console.log('messages :', messages);
         console.log('message : ', message );
-        if (messages === null) {
-          setMsg([message]); // If messages is null, initialize it as an array with one element
-        } else {
           setMsg((prevMessages) => [...prevMessages, message]);
-        }
+        
         // fetch();
     });
 }, []);

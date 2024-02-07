@@ -41,10 +41,10 @@ export class ChatController {
     @Post("kick")
     @UseGuards(AtGuard)
     async kickUser(@Body() body, @GetUser() me){
-// check if kickin user is owner or admin
-// admins can t ban admins
-// owner can kick admins
-// owner can t banned
+    // check if kickin user is owner or admin
+    // admins can t ban admins
+    // owner can kick admins
+    // owner can t banned
       const data = new BanDto()
       data.baningID = me.id
       data.bannedID =  parseInt(body.bannedID)
