@@ -11,7 +11,11 @@ const Game: React.FC = () => {
                     {/* <img src={IMG} alt="Player Avatar" className="player-avatar" /> */}
                     <p className="player-name">Player Name</p>
                 </div>
-                <div className="score">Score: 0</div>
+                <div className="score">
+                    <div className="player-score">0</div>
+                    <div className="score-separator">:</div>
+                    <div className="opponent-score">0</div>
+                </div>
                 <div className="opponent-info">
                     <p className="opponent-name">Opponent Name</p>
                     {/* Add opponent avatar/image if available */}
@@ -22,3 +26,4 @@ const Game: React.FC = () => {
 };
 
 export default Game;
+

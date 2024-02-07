@@ -10,19 +10,16 @@
   background-color: rgba(0, 0, 0, 0.2);
   border-radius: 15px;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .blurred-canvas {
-  filter: blur(5px); /* Apply blur effect */
-  background: transparent; /* Set canvas background to transparent */
+  filter: blur(5px);
+  background: transparent;
 }
 
-.player-info {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 10px;
-}
 
 .player-avatar {
   width: 50px;
@@ -31,24 +28,26 @@
   margin-right: 10px;
 }
 
-.player-name {
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  margin: 0;
+.player-info {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Align player info to the left */
+  margin-top: 30px;
+  width: 100%; /* Add */
 }
 
-.score {
+.player-name {
   color: white;
-  font-size: 20px;
-  text-align: center;
-  margin-bottom: 10px;
+  font-size: 16px;
+  font-style: italic;
+  margin: 0;
 }
 
 .opponent-info {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-end; /* Align opponent info to the right */
+  width: 100%; /* Add */
 }
 
 .opponent-name {
@@ -56,4 +55,21 @@
   font-size: 16px;
   font-style: italic;
   margin: 0;
+}
+
+
+.score {
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.score-separator {
+  color: white;
+  font-size: 20px;
+  margin: 0 10px;
 }
