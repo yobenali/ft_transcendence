@@ -13,13 +13,7 @@ type msgLoad = {
   msg: string
 }
 
-type Game={
-  matchId: number
-  P1ID: string
-  P2ID: string
-  P1score: number 
-  P2score: number
-}
+
 @WebSocketGateway()
 export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
   constructor(
@@ -38,7 +32,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
     private moveYball = 1
     private Players: string[] = []
     private ballSpeed: number = 2;
-    private games: Set<Game> = new Set()
   @WebSocketServer() server: Server
   
   async handleConnection(client: Socket, ...args: any[]) {
@@ -88,45 +81,45 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
 
   async resetGameData(){}
 
-  @SubscribeMessage('game')
-  async mmm(@ConnectedSocket() socket: Socket, @MessageBody() msg){
+  // @SubscribeMessage('game')
+  // async mmm(@ConnectedSocket() socket: Socket, @MessageBody() msg){
 
-    if (this.game.size >= 2){
+  //   if (this.game.size >= 2){
       
-      this.Players = Array.from(this.game.values())
-      console.log('** '+this.Players+'  =  ',socket.id)
+  //     this.Players = Array.from(this.game.values())
+  //     console.log('** '+this.Players+'  =  ',socket.id)
 
-      let gameinst: Game = {
-        matchId: this.games.size,
-        P1ID: this.Players[0],
-        P2ID: this.Players[1],
-        P1score: 0,
-        P2score: 0
-      }
-      this.server.to(this.Players[0].toString()).emit('Players',
-      {
-        'id': this.Players[0],
-        "Player1Y": this.play1Y,
-        "Player2Y": this.play2Y,
-        'ballX': this.ballX,
-        'ballY': this.ballY
-      }
-      )      
-      this.server.to(this.Players[1].toString()).emit('Players',
-      {
-        'id': this.Players[1],
-        "Player1Y": this.play1Y,
-        "Player2Y": this.play2Y,
-        'ballX': this.ballX,
-        'ballY': this.ballY
-      }
-      )
-      this.games.add(gameinst)
-      this.game.delete(this.Players[0])
-      this.game.delete(this.Players[1])
-    }
+  //     let gameinst: Game = {
+  //       matchId: this.games.size,
+  //       P1ID: this.Players[0],
+  //       P2ID: this.Players[1],
+  //       P1score: 0,
+  //       P2score: 0
+  //     }
+  //     this.server.to(this.Players[0].toString()).emit('Players',
+  //     {
+  //       'id': this.Players[0],
+  //       "Player1Y": this.play1Y,
+  //       "Player2Y": this.play2Y,
+  //       'ballX': this.ballX,
+  //       'ballY': this.ballY
+  //     }
+  //     )      
+  //     this.server.to(this.Players[1].toString()).emit('Players',
+  //     {
+  //       'id': this.Players[1],
+  //       "Player1Y": this.play1Y,
+  //       "Player2Y": this.play2Y,
+  //       'ballX': this.ballX,
+  //       'ballY': this.ballY
+  //     }
+  //     )
+  //     this.games.add(gameinst)
+  //     this.game.delete(this.Players[0])
+  //     this.game.delete(this.Players[1])
+  //   }
 
-  }
+  // }
 
   @SubscribeMessage('Update')
   async handleUpdate(@ConnectedSocket() socket:Socket, @MessageBody() msg){
