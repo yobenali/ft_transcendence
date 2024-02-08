@@ -127,6 +127,7 @@ export class ChatService {
     async getUserGrps(userId: number){
        const grps = await this.prisma.channel.findMany({
          where: {
+            
            members:{
               some: {
                 id: userId
@@ -135,6 +136,9 @@ export class ChatService {
            type: {
              not: 'DUO'
            }
+         },include: {
+            members: true,
+            admins: true
          }
        })
        return grps
