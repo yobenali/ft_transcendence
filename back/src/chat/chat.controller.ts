@@ -137,16 +137,19 @@ export class ChatController {
        return await this.chat.changeGrpImage(data)
     }
 
-    @Get(":room")
-    async getChatMsg(@Param('room') room){
-      // console.log(room)
-      return await this.chat.fetchRoomMsg(room)
-    }
     //
     @Get('getGrpUsers')
     async getGrpUsers(@Body() body){
       const data = body.room
+      console.log('==>', data)
+      
       return await this.chat.getRoomUsers(data)
+    }
+    
+    @Get(":room")
+    async getChatMsg(@Param('room') room){
+      // console.log(room)
+      return await this.chat.fetchRoomMsg(room)
     }
   }
 
