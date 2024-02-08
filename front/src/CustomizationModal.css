@@ -27,26 +27,10 @@
   .buttons-section button {
     margin-right: 10px;
   }
-  
-  /* Style for background options */
-  .background-option {
-    display: inline-block;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin-right: 10px;
-    cursor: pointer;
+  h3 {
+    margin: 0px;
   }
-  
-  /* Style for ball and paddle options */
-  .design-option {
-    display: inline-block;
-    width: 50px;
-    height: 50px;
-    margin-right: 10px;
-    cursor: pointer;
-  }
-  
+
   .color-option {
     display: inline-block;
     width: 30px;
@@ -69,3 +53,17 @@
     background-color: #0056b3;
   }
   
+  .ball {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #fff;
+  }
+
+  .paddle {
+    width: 20vw; /* Adjust size as needed */
+    height: 2vh; /* Adjust size as needed */
+    background-color: #cccccc; /* Default color */
+    border-radius: 10px; /* Adjust border radius to half of height for rounded ends */
+    margin-bottom: 10px; /* Adjust spacing as needed */
+  }  

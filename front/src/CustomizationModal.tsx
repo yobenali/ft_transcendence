@@ -6,13 +6,8 @@ interface CustomizationModalProps {
 }
 
 const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
-  const [selectedBackground, setSelectedBackground] = useState<string>(''); // State to track selected background
-  const [selectedBallColor, setSelectedBallColor] = useState<string>(''); // State to track selected ball color
-  const [selectedPaddleColor, setSelectedPaddleColor] = useState<string>(''); // State to track selected paddle color
-
-  const handleBackgroundChange = (background: string) => {
-    setSelectedBackground(background);
-  };
+  const [selectedBallColor, setSelectedBallColor] = useState<string>('');
+  const [selectedPaddleColor, setSelectedPaddleColor] = useState<string>('');
 
   const handleBallColorChange = (color: string) => {
     setSelectedBallColor(color);
@@ -29,21 +24,83 @@ const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
 
   return (
     <div className="customization-modal">
-      <div className="background-section">
-        <h3>Select Background:</h3>
-        {/* Render background options here */}
-      </div>
       <div className="ball-section">
-        <h3>Select Ball Design:</h3>
-        {/* Render ball design options here */}
         <h3>Select Ball Color:</h3>
-        {/* Render ball color options here */}
+        <div className="color-options">
+          <div
+            className="ball"
+            style={{ backgroundColor: selectedBallColor }}
+          ></div>
+          <label>
+            <input
+              type="radio"
+              name="ballColor"
+              value="yellow"
+              checked={selectedBallColor === 'yellow'}
+              onChange={() => handleBallColorChange('yellow')}
+            />
+            Yellow
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="ballColor"
+              value="green"
+              checked={selectedBallColor === 'green'}
+              onChange={() => handleBallColorChange('green')}
+            />
+            Green
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="ballColor"
+              value="purple"
+              checked={selectedBallColor === 'purple'}
+              onChange={() => handleBallColorChange('purple')}
+            />
+            Purple
+          </label>
+        </div>
       </div>
       <div className="paddle-section">
-        <h3>Select Paddle Design:</h3>
-        {/* Render paddle design options here */}
         <h3>Select Paddle Color:</h3>
-        {/* Render paddle color options here */}
+        <div className="color-options">
+          <div
+            className="paddle"
+            style={{ backgroundColor: selectedPaddleColor }}
+          ></div>
+          <label>
+            <input
+              type="radio"
+              name="paddleColor"
+              value="yellow"
+              checked={selectedPaddleColor === 'yellow'}
+              onChange={() => handlePaddleColorChange('yellow')}
+            />
+            Yellow
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="paddleColor"
+              value="green"
+              checked={selectedPaddleColor === 'green'}
+              onChange={() => handlePaddleColorChange('green')}
+            />
+            Green
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="paddleColor"
+              value="purple"
+              checked={selectedPaddleColor === 'purple'}
+              onChange={() => handlePaddleColorChange('purple')}
+            />
+            Purple
+          </label>
+        </div>
       </div>
       <div className="buttons-section">
         <button onClick={handleSave}>Save</button>
@@ -54,3 +111,4 @@ const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
 };
 
 export default CustomizationModal;
+

@@ -39,7 +39,7 @@ const ResponsiveCanvas: React.FC = () => {
           height={canvasSize.height}
           style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0 }}
         ></canvas>
-        <button onClick={openModal} style={{ position: 'absolute', top: 10, right: 10 }}>Customize</button>
+        <button onClick={openModal} style={{ position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)' }}>Customize</button>
       </div>
       {showModal && <CustomizationModal onClose={closeModal} />}
     </div>
