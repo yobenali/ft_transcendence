@@ -46,7 +46,7 @@
   z-index: 1;
 }
 
-.overview:hover .Name {
+.overview:hover .Name .Bio {
   opacity: 1;
   /* transform: translateX(-600%); */
 }

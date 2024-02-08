@@ -19,7 +19,7 @@ type PopupProps = {
 }
 // const FirstPop:React.FC<PopupProps> = ({close})=>{
 //      OR
-const FirstPop = ({close}:PopupProps)=>{
+function FirstPop({ close }: PopupProps){
     const [newUserName, SetNewUserName] = useState<string>("");
     const [newUserbio, SetNewUserBio] = useState<string>("");
     const [isFirstLogin, SetisFirstLogin] = useState<boolean>();
@@ -78,6 +78,7 @@ const FirstPop = ({close}:PopupProps)=>{
             handleNameUpdate();
             handleImageUpdate();
             handleBioUpdate();
+            close();
         }
 
         const handleBioUpdate = () => {
@@ -142,9 +143,9 @@ const FirstPop = ({close}:PopupProps)=>{
             <pre> WELCOME {User?.username} !!
             3MR ya wld ladina
             </pre>
-            <button className="Log_exit" onClick={() => ClosePop(false)}>
-              <img src={exitBtn} alt="" className="Log_exit" />
-            </button>
+            <button className="Log_exit" onClick={() => close()}>
+  <img src={exitBtn} alt="" className="Log_exit" />
+</button>
             <div className="User_Img_Container">
               <input
                 type="file"

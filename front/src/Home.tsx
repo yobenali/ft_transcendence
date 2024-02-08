@@ -31,9 +31,9 @@ function Home(): JSX.Element {
             console.log(err);
         })
     }
-    const closePopup = () => {
-        setPop(false)
-        localStorage.setItem('show', 'false');
+    const closePopup = (value: boolean) => {
+        setPop(value);
+        localStorage.setItem('show', value ? 'true' : 'false');
     }
     const handleLogout =() => {
         const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
@@ -70,7 +70,7 @@ return (
     <div className="profile"> </div>
     <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
     
-    <FirstPop close={closePopup}/>
+    {showPopup && <FirstPop close={closePopup}/>}
 
     </div>
     );

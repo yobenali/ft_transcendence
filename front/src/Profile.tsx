@@ -87,6 +87,7 @@ const Profile = () => {
             style={{ width: "100px" }}
           />
           <p className="Name">{user.name}</p>
+          {/* <p className="Bio">{user.bio}</p> */}
           {location.state?.user !== undefined && (
             <div className="status">
               <button
