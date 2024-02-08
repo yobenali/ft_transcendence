@@ -268,6 +268,28 @@ export class ChatService {
       }
     }
 
+    async grpInfo(room:string){
+        const grp = await this.prisma.channel.findFirst({
+            where:{
+                id: room
+            },include:{
+                admins: {
+                    select:{
+                        id: true
+                    }
+                },
+                members: {
+                    select: {
+                        id: true
+                    }
+                }
+            }
+        })
+        if (!grp)
+            return
+        return grp
+    }
+
     //user passed as joininID is no longer member/admin
     async quitChannel(data: GrpModifDto){
         const channel = await this.prisma.channel.findFirst({
