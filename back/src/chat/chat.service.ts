@@ -545,7 +545,6 @@ export class ChatService {
                 id: roomName
             },select:{
                 members: {
-    // login id img name
                     select: {
                         id: true,
                         image: true,

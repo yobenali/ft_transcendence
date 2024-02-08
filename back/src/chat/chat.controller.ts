@@ -139,12 +139,12 @@ export class ChatController {
     }
 
     //
-    @Get('getGrpUsers')
-    async getGrpUsers(@Body() body){
-      const data = body.room
-      console.log('==>', data)
+    @Get('getGrpUsers/:room')
+    async getGrpUsers(@Param("room") room){
+      // const data = body.room
+      console.log('==>', room)
       
-      return await this.chat.getRoomUsers(data)
+      return await this.chat.getRoomUsers(room)
     }
     
     @Get(":room")
