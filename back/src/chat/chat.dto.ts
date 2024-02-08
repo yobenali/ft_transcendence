@@ -15,7 +15,7 @@ export class GrpModifDto{
     ownerID?: number;
     grpName?: string;
     grpImg?: string;
-    code?: string;
+    code?:  string;
     joininID?: number
     
 }
@@ -23,6 +23,13 @@ export class GrpModifDto{
 export class BanDto{
     bannedID: number
     baningID: number
-    grpName: string
+    grpName:  string
     banTime?: Date | string
+}
+
+export class MembersDto{
+    id:    number
+    login: string
+    image: string
+    name:  string
 }

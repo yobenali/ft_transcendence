@@ -4,7 +4,7 @@ import { ConnectedSocket } from '@nestjs/websockets';
 import { copyFileSync } from 'fs';
 import { connect } from 'http2';
 import { PrismaService } from 'prisma/prisma.service';
-import { BanDto, GrpDto, GrpModifDto, JoinDto } from './chat.dto';
+import { BanDto, GrpDto, GrpModifDto, JoinDto, MembersDto } from './chat.dto';
 
 @Injectable()
 export class ChatService {
@@ -543,13 +543,21 @@ export class ChatService {
         const room = await this.prisma.channel.findUnique({
             where:{
                 id: roomName
-            },include:{
-                members: true
+            },select:{
+                members: {
+    // login id img name
+                    select: {
+                        id: true,
+                        image: true,
+                        login: true,
+                        name: true
+                    }
+                }
             }
         })
         if (!room)
             return ('room not found')
         else
-            return room        
+            return room.members
     }
 }
