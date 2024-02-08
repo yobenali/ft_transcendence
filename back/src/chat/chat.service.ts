@@ -127,6 +127,7 @@ export class ChatService {
     async getUserGrps(userId: number){
        const grps = await this.prisma.channel.findMany({
          where: {
+            
            members:{
               some: {
                 id: userId
@@ -135,6 +136,9 @@ export class ChatService {
            type: {
              not: 'DUO'
            }
+         },include: {
+            members: true,
+            admins: true
          }
        })
        return grps
@@ -262,6 +266,28 @@ export class ChatService {
           console.log(e.message)
         return 'CAN\'T ADD USER TO ADMIN'
       }
+    }
+
+    async grpInfo(room:string){
+        const grp = await this.prisma.channel.findFirst({
+            where:{
+                id: room
+            },include:{
+                admins: {
+                    select:{
+                        id: true
+                    }
+                },
+                members: {
+                    select: {
+                        id: true
+                    }
+                }
+            }
+        })
+        if (!grp)
+            return
+        return grp
     }
 
     //user passed as joininID is no longer member/admin

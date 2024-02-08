@@ -147,6 +147,12 @@ export class ChatController {
       return await this.chat.getRoomUsers(room)
     }
     
+    @Get("getGrpInfo/:room")
+    async getGrpInfo(@Param("room") room){
+
+      return this.chat.grpInfo(room)      
+    }
+
     @Get(":room")
     async getChatMsg(@Param('room') room){
       // console.log(room)
