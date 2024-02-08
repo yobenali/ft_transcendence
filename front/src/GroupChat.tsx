@@ -2,6 +2,7 @@ import React, {useState} from "react";
 import { useNavigate } from "react-router-dom";
 import './GroupChat.css';
 import axios from "axios";
+import ListPop from './Popup/ListPop'
 
 interface GroupChatProps {
     selectedGroup: string | null;
@@ -17,6 +18,7 @@ const GroupChat = ({selectedGroup, messages, newMsg, setNewMsg, sendMessage} : G
 
     const navigate = useNavigate();
     const [selects, setSelects] = useState('');
+    const [list, setList] = useState<boolean>(false);
     // console.log("Selected Group in GroupChat", selectedGroup);
 
     const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -33,10 +35,13 @@ const GroupChat = ({selectedGroup, messages, newMsg, setNewMsg, sendMessage} : G
           //implimentation of blocking a guy
         }
         else if (selectedValue === 'list'){
-          axios.get('http://localhost:3003/chat/getGrpUsers', {grpName:selectedGroup.id}).then((res)=>{
-            console.log(res.data);
-          })
-          console.log("list triggered");
+          // axios.get('http://localhost:3003/chat/getGrpUsers/' + selectedGroup?.id, {withCredentials: true}).then((res)=>{
+          //   console.log(res.data);
+          //   const UserList = res.data;
+          // })
+          
+          setList(true);
+          // <list/>
           // impliment of inviting a guy (already exists z3ma ana 3arfha kayna)
         }
         else if (selectedValue === 'mute'){
@@ -48,6 +53,7 @@ const GroupChat = ({selectedGroup, messages, newMsg, setNewMsg, sendMessage} : G
         //   navigate('/profile', { state: { user: SelectedUser } });
           //la hadi ana sf dw
         }
+        event.target.value = "Default";
       };
 
       return (
@@ -90,6 +96,7 @@ const GroupChat = ({selectedGroup, messages, newMsg, setNewMsg, sendMessage} : G
               <i className="fa-solid fa-paper-plane"></i>
             </button>
             </div>
+            {list && <ListPop ClosePop={setList} SelectedGroup={selectedGroup} />}
           </div>
       );
 };
