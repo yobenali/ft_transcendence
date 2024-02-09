@@ -144,7 +144,7 @@ export class ChatService {
        return grps
     }
 
-    async joinGrp(joinData: JoinDto){
+    async joinGrp(joinData: JoinDto){0
         try{
             if (joinData.code == undefined)
                 joinData.code = ""
@@ -411,18 +411,7 @@ export class ChatService {
         //cant ban admins if not grp owner
         console.log(isBaninAdmin.length, '==', isBannedAdmin.length, '===')
         if (isBannedAdmin.length != 0 && isBaninAdmin.length != 0 && grp.ownerId !== data.baningID)
-            return "can\'t ban an admin"
-        await this.prisma.user.update({
-            where:{
-                id: data.bannedID
-            },data: {
-                channel: {
-                    disconnect: [{id: data.grpName}]
-                },adminAt:{
-                    disconnect: [{id: data.grpName}]
-                }
-            }
-        })        
+            return "can\'t ban an admin"       
         await this.prisma.channel.update({
             where: {
                 id: data.grpName,       
