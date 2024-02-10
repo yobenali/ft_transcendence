@@ -140,8 +140,8 @@ const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
         </div>
       </div>
       <div className="buttons-section">
-        <button onClick={handleSave}>Save</button>
-        <button onClick={onClose}>Cancel</button>
+        <button className='save' onClick={handleSave}>Save</button>
+        <button className='cancel' onClick={onClose}>Cancel</button>
       </div>
     </div>
   );
