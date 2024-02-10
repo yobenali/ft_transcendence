@@ -124,7 +124,7 @@ const Settings = ({close}:PopupProps) => {
               className="SFA"
               type="input"
               name="code"
-              placeholder={isUsernameValid ? "Change Username" : "Invalid Username"}
+              placeholder={isUsernameValid ? "Entre the code" : "Invalid Username"}
               required
               value={dfaCode}
               onChange={(e) => {

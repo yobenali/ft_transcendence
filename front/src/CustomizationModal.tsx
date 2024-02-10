@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './CustomizationModal.css'; // Import CSS file for styling
 
 interface CustomizationModalProps {
@@ -8,6 +8,18 @@ interface CustomizationModalProps {
 const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
   const [selectedBallColor, setSelectedBallColor] = useState<string>('');
   const [selectedPaddleColor, setSelectedPaddleColor] = useState<string>('');
+  const [selectedBackground, setSelectedBackground] = useState<'space' | 'black' | null>(null); 
+
+  useEffect(() => {
+    // Read saved customization options from localStorage
+    const savedOptionsJSON = localStorage.getItem('customizationOptions');
+    if (savedOptionsJSON) {
+      const savedOptions = JSON.parse(savedOptionsJSON);
+      setSelectedBallColor(savedOptions.ballColor);
+      setSelectedPaddleColor(savedOptions.paddleColor);
+      setSelectedBackground(savedOptions.backgrounds);
+    }
+  }, []); // Empty dependency array to run this effect only once, when the component mounts
 
   const handleBallColorChange = (color: string) => {
     setSelectedBallColor(color);
@@ -17,13 +29,38 @@ const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
     setSelectedPaddleColor(color);
   };
 
+  const handleBackgroundChange = (background: 'space' | 'black') => {
+    if (selectedBackground === background) {
+      setSelectedBackground(null); 
+    } else {
+      setSelectedBackground(background); 
+    }
+  };
+
   const handleSave = () => {
-    // Implement save logic here
-    onClose(); // Close the modal after saving
+    const customizationOptions = {
+      ballColor: selectedBallColor,
+      paddleColor: selectedPaddleColor,
+      backgrounds: selectedBackground,
+    };
+
+    localStorage.setItem('customizationOptions', JSON.stringify(customizationOptions));
+    onClose();
   };
 
   return (
     <div className="customization-modal">
+      <div className="background-section">
+        <h3>Select background canvas:</h3>
+        <div
+          className={`space-background ${selectedBackground === 'space' ? 'selected' : ''}`}
+          onClick={() => handleBackgroundChange('space')}
+        />
+        <div
+          className={`black-background ${selectedBackground === 'black' ? 'selected' : ''}`}
+          onClick={() => handleBackgroundChange('black')}
+        />
+      </div>
       <div className="ball-section">
         <h3>Select Ball Color:</h3>
         <div className="color-options">
@@ -111,4 +148,3 @@ const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
 };
 
 export default CustomizationModal;
-
