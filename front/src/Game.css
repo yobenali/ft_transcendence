@@ -1,35 +1,75 @@
-/* .popup-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  } */
-  
-  /* .popup-content {
-    background: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-    text-align: center;
-  }
-  
-  .close-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    font-size: 20px;
-    cursor: pointer;
-  }
-  
-   */
+.game-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
 
-  .DIV{
-    position: absolute;
-    /* left: 100%; */
-    transform: translateX(100%);
-  }
+.cadre {
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.blurred-canvas {
+  filter: blur(5px);
+  background: transparent;
+}
+
+
+.player-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Align player info to the left */
+  margin-top: 30px;
+  width: 100%; /* Add */
+}
+
+.player-name {
+  color: white;
+  font-size: 16px;
+  font-style: italic;
+  margin: 0;
+}
+
+.opponent-info {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Align opponent info to the right */
+  width: 100%; /* Add */
+}
+
+.opponent-name {
+  color: white;
+  font-size: 16px;
+  font-style: italic;
+  margin: 0;
+}
+
+
+.score {
+  color: white;
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.score-separator {
+  color: white;
+  font-size: 20px;
+  margin: 0 10px;
+}

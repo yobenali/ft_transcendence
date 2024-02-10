@@ -1,0 +1,223 @@
+@media (max-width: 768px) {
+  .Settings-Container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border: 1px solid rgb(83, 149, 207);
+    border-radius: 40px;
+    background: linear-gradient(
+      50deg,
+      rgba(2, 8, 39, 0.4) 12%,
+      rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    padding: 10px;
+    margin-top: 2%;
+    margin-left: -3%;
+    width: 90vw;
+    height: 95vh;
+    overflow-y: auto; 
+  }
+  .nickname {
+    position: relative;
+    width: 70px;
+    border-radius: 10px;
+    left: 85%;
+    top: -3%;
+    background-color: rgba(255, 255, 255, 0.288);
+    cursor: pointer;
+  }
+  .anno h1{
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+.Settings-Container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border: 1px solid rgb(83, 149, 207);
+    border-radius: 40px;
+    margin: 0.8% 0 1% 7%;
+    background: linear-gradient(
+      50deg,
+      rgba(2, 8, 39, 0.4) 12%,
+      rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    padding: 10px;
+    width: 90vw;
+    height: 94vh;
+  }
+  .nickname {
+    position: relative;
+    width: 8vw;
+    height: 40px;
+    border-radius: 18px;
+    left: 91%;
+    top: -5%;
+    background-color: rgba(255, 255, 255, 0.288);
+    cursor: pointer;
+  }
+}
+
+.tfa {
+  margin-left: 2%;
+  content: url("./assets/Settings/2FA.png");
+  width: 20%;
+  margin-top: 5%;
+}
+
+.change-name {
+  margin-left: 2%;  
+  content: url("./assets/Settings/Change\ User\ Name.png");
+  width: 60%;
+  margin-top: 5%;
+}
+
+.change-background {
+  margin-left: 2%;
+  width: 60%;
+  margin-top: 5%;
+}
+
+.delete-account {
+  content: url("./assets/Settings/Delete\ Account.png");
+  width: 60%;
+  margin-top: 5%;
+  margin-left: 2%;
+}
+
+h2 {
+margin: 0 0 0 2%; 
+}
+
+.switch {
+    align-self: flex-end; /* Align the SwitchButton to the right */
+    position: relative;
+    display: inline-block;
+    width: 10%; /* Increased width */
+    height: 7%; /* Increased height */
+}
+  
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: transparent;
+  border: 2px solid #ccc;
+  border-radius: 50px;
+  transition: background-color 0.4s;
+  width: 100%; /* Adjusted width for responsiveness */
+  height: 6vh; /* Adjusted height for responsiveness */
+}
+  
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 6vh; /* Increased height */
+    width: 4vw; /* Increased width */
+    background-color: rgba(172, 170, 170, 0.849); /* Thumb color */
+    border-radius: 50%;
+    transition: transform 0.4s;
+}
+
+input:checked + .slider {
+    background-color: #282f7777; /* Blue night color */
+    border-color: #282e7777; /* Blue night color for the border */
+}
+
+input:checked + .slider:before {
+    transform: translateX(100%); /* Adjusted transform for the checked state */
+}
+
+.slider.round {
+    border-radius: 50px;
+}
+.slider.round:before {
+    border-radius: 72%;
+}
+
+.userlabel {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1a237e;
+    margin-top: 5%;
+}
+  
+#usernameInput {
+    background-color: transparent;
+    border: 1px solid #ccc; /* Add a border for visibility */
+    color: #fff; /* Set text color to white */
+    padding: 8px; /* Add padding for better appearance */
+    width: 50%;
+    border-radius: 20px;
+    margin-left: 2%;
+}
+
+.qr_code {
+  border-radius: 10px;
+  border: 2px solid rgba(133, 0, 222, 0.3);
+  position: relative;
+  margin: 0 auto;
+  width: 17vw;
+}
+
+.SFA {
+  position: relative;
+  font-family: inherit;
+  width: 60%;
+  border: 0;
+  border-bottom: 2px solid rgba(158, 152, 161, 0.3);
+  font-size: 1rem;
+  color: rgba(52, 161, 152, 0.596);
+  background: transparent;
+}
+
+.SFA::placeholder{
+  color: rgba(155, 166, 199, 0.589);
+}
+
+.qr_btn {
+  cursor: pointer;
+  font-size: 1rem;
+  color: rgba(52, 161, 152, 0.596);
+}
+.SFA:required,
+.SFAL:invalid {
+  box-shadow: none;
+}
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background-color: #44414175;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  max-width: 80%;
+  max-height: 80%;
+  overflow: auto;
+}

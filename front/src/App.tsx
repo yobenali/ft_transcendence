@@ -30,7 +30,6 @@ function App (){
     localStorage.setItem('Logged', isLogged)
     check()
   },[isLogged]);
-
   return (
     
     <Router>

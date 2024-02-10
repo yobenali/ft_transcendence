@@ -26,15 +26,7 @@
   cursor: pointer;
 }
   
-.parent {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, 50%);
-  grid-template-rows: repeat(2, 42%) 14%;
-  grid-column-gap: 0px;
-  grid-row-gap: 2%;
-  height: 90vh;
-  }
+
 .home, .friends, .profile, .anno{
   background-color: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(5px);
@@ -50,43 +42,165 @@
     opacity: 1;
   }
 }
+@media (max-width: 768px) {
+  .parent {
+    display: grid;
+    grid-template-columns: 90%;
+    grid-template-rows: repeat(3, 30%) 14%;
+    grid-column-gap: 0px;
+    grid-row-gap: 2px;
+    overflow-y: auto;
+    }
+    
+    .home { 
+      grid-area: 1 / 1 / 2 / 2;
+      height: 30vh;
+      margin: 0;
+      padding: 0%;
+    }
 
-.home p {
-  color: #e7e7e7e7;
-  font-size: 2em;
+    .home p {
+      margin-top: -10%;
+      font-size: 3vw;
+    }
+    .friends { 
+      grid-area: 2 / 1 / 3 / 2;
+      height: 30vh;
+      margin-top: 1%;
+    }
+    .profile { 
+      grid-area: 3 / 1 / 4 / 2; 
+      height: 30vh;
+      margin-top: 2%;
+    }
+    .anno { 
+      grid-area: 4 / 1 / 5 / 2; 
+      height: 8vh;
+      margin-top: 3%;
+    }
+    .home::before {
+      top: 25%;
+      bottom: 0;
+      left: 0;
+      background-size: 100%;
+    }
+    
+    .home::after {
+      top: 6%;
+      bottom: 0;
+      right: 10%;
+      background-size: 150%;
+    }
+    
+}
+@media (min-width: 768px) {
+  .parent {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+    grid-template-rows: repeat(2, 42%) 14%;
+    grid-column-gap: 0px;
+    grid-row-gap: 1%;
+    height: 98vh;
+    overflow-y: auto;
+  }
+      
+  .home {
+    height: 40vh;
+    margin: 0.4% 1% 0% 7%;
+    grid-area: 1 / 1 / 2 / 3;
+
+  }
+  .friends {
+    height: 38vh;
+    margin: 3% 0 0% 14%;
+    grid-area: 2 / 1 / 3 / 2; 
+  }
+
+  .profile {
+    height: 38vh;
+    margin: 3% 2% 0% 3%;
+    grid-area: 2 / 2 / 3 / 3;
+  }
+
+  .anno { 
+    /* margin: 3% 0 0% 3%; */
+    height: 8vh;
+    grid-area: 3 / 1 / 4 / 3; 
+    margin-top: 2%;
+  }
+  .home::before {
+    top: 5%;
+    bottom: 0;
+    left: 0;
+    background-size: 70%;
+  }
+
+  .home::after {
+    top: 2%;
+    bottom: 0;
+    right: 0;
+    background-size: 60%;
+  }
+  .home p {
+    margin-top: -1%;
+    font-size: 2vw;
+  }
+}
+.gameBtn {
+  position: fixed;
+  bottom: 10px; 
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #0d1b4280;
+  border: none;
+  color: rgba(255, 255, 255, 0.411);
+  padding: 12px 62px;
   text-align: center;
-  animation: fadeIn 4s forwards;
-  z-index: 1;
-  /* Apply the animation to the text */
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 12px;
+  box-shadow: 0 3px #999;
+  transition: 0.3s;
+  font-size: x-large;
 }
 
-    
+/* Add hover effect */
+.gameBtn:hover {
+  background-color: #0d1b42;
+  color: #fff;
+}
+
 .home {
   position: relative;
   background-color: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   border-radius: 20px;
-  height: 40vh;
-  margin: 2% 1% 0% 7%;
-  grid-area: 1 / 1 / 2 / 3;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 0;
 }
-
+.anno { 
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 20px;
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  overflow: hidden;
+}
 .home::before {
   content: "";
   position: absolute;
-  top: 5%;
-  bottom: 0;
-  left: 0;
   z-index: -1;
   filter: grayscale(100%);
   opacity: 0.6;
   background-image: url('./assets/home/Todo playing pong.png');
-  background-size: 70%;
   background-repeat: no-repeat;
   width: 50%; /* Adjust the width as needed */
 }
@@ -94,46 +208,23 @@
 .home::after {
   content: "";
   position: absolute;
-  top: 2%;
-  bottom: 0;
-  right: 0;
   z-index: -1;
   filter: grayscale(100%);
   opacity: 0.6;
   background-image: url('./assets/home/Nerd 1.png');
-  background-size: 60%;
   background-repeat: no-repeat;
   width: 50%; /* Adjust the width as needed */
 }
 
-.friends {
-  display: flex;
-  height: 40vh;
-  margin: 6% 0 0% 14%;
-  grid-area: 2 / 1 / 3 / 2; 
+.home p {
+  color: #e7e7e7e7;
+  text-align: center;
+  animation: fadeIn 4s forwards;
+  z-index: 1;
+  max-width: 100%; /* Ensure the text doesn't exceed the div's width */
+  max-height: 90%; /* Ensure the text doesn't exceed the div's height */
+  overflow: hidden; /* Hide overflow content */
 }
-
-.profile {
-  height: 40vh;
-  margin: 6% 2% 0% 3%;
-  grid-area: 2 / 2 / 3 / 3;
-}
-
-.anno { 
-  background-color: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border-radius: 20px;
-  margin: 5% 0 0% 3%;
-  height: 8vh;
-  grid-area: 3 / 1 / 4 / 3; 
-  display: flex;
-  align-items: center; 
-  justify-content: center;
-  overflow: hidden;
-
-}
-
 
 .anno h1 {
   text-align: center;

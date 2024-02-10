@@ -1,79 +1,40 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
-import Chat from "./Chat";
-import './Game.css'
-import { io } from 'socket.io-client';
-import FirstPop from "./Popup/firstLoginPop";
+// Game.tsx
+import React, { useState } from 'react';
+import ResponsiveCanvas from './ResponsiveCanvas';
+import CustomizationModal from './CustomizationModal';
+import './Game.css';
 
- interface User {
-    id: number,
-    username: string,
-    image:string
-}
-// const socket = io('http://localhost:3003', {transports: ['websocket']})
+const Game: React.FC = () => {
+  const [showModal, setShowModal] = useState(false);
 
-function Game(): JSX.Element {
-    const [User, SetUSer] = useState<User | null>();
-    const [showPopup, setPop] = useState(
-        localStorage.getItem('show') !== 'false'
-    )
+  const openModal = () => {
+    setShowModal(true);
+  };
 
-    const fetchUser = () => {
-        const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
-        fetchUser.then((responce)=>{
-            if (responce.status === 200){
-                const fetchedUser = responce.data;
-                const user: User = {
-                    id: fetchedUser.id,
-                    username: fetchedUser.name,
-                    image: fetchedUser.image
-                } 
-                SetUSer(user);
-            }
-        })
-        .catch((err)=>{
-            console.log(err);
-        })
-    }
-    const closePopup = () => {
-        setPop(false)
-        localStorage.setItem('show', 'false');
-    }
-    const handleLogout =() => {
-        const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
-        req.then((responce)=>{
-            if (responce.status===200){
-                localStorage.setItem('Logged', 'false')
-                localStorage.setItem('show', 'true')
-                window.location.reload()
-            }
-        }).catch((err)=>{
-            if (err.code === "ERR_BAD_REQUEST"){
-                localStorage.setItem('Logged', 'false')
-                localStorage.setItem('show', 'true')
-                window.location.reload()
-            }
-            console.log(err)
-        })
-        
-    }
-    useEffect(()=>{
-        console.log(localStorage.getItem("Logged"))
-    fetchUser();
-}, []);
-return (
-    <div>
+  const closeModal = () => {
+    setShowModal(false);
+  };
 
-    <div className="DIV">
-        <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
-        <h1>L3eeeb lia mea krk a si {User?.username}</h1>
-        <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>
-        
+  return (
+    <div className="game-container">
+      <div className="cadre">
+        <ResponsiveCanvas />
+        <div className="player-info">
+          <p className="player-name">Player Name</p>
+        </div>
+        <div className="score">
+          <div className="player-score">0</div>
+          <div className="score-separator">:</div>
+          <div className="opponent-score">0</div>
+        </div>
+        <div className="opponent-info">
+          <p className="opponent-name">Opponent Name</p>
+        </div>
+      </div>
     </div>
-    <FirstPop close={closePopup}/>
-
-    </div>
-    );
+  );
 };
 
 export default Game;
+
+
