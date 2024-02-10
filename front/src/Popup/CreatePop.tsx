@@ -2,10 +2,13 @@ import React, { ChangeEvent, useState } from "react";
 import './CreatePop.css';
 import exitBtn from '../Buttons/exitBtn.png';
 import axios from "axios";
+import {FaceIcon} from '@radix-ui/react-icons';
 // import GroupImg from '../assets/profilePic.jpg';
 
 function CreatePop({ ClosePop }) {
   const [isPrv, setisPrv] = useState(false);
+  const [isPublic, setisPublic] = useState(false);
+  const [isProtected, setisProtected] = useState(false);
   const [groupName, setGroupName] = useState("");
   const [image, setImage] = useState<FormData>();
   const [GroupPass, setGroupPass] = useState("");
@@ -43,6 +46,23 @@ function CreatePop({ ClosePop }) {
         });
       }
   };
+  const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
+    const selectedValue = e.target.value;
+    if (selectedValue === "private") {
+      setisPrv(true);
+      setisPublic(false);
+      setisProtected(false);
+    } else if (selectedValue === "protected") {
+      setisProtected(true);
+      setisPublic(false);
+      setisPrv(false);
+    } else {
+      setisPublic(true);
+      setisProtected(false);
+      setisPrv(false);
+    }
+  };
+  
 
   return (
     <div className="CreateBg">
@@ -50,31 +70,36 @@ function CreatePop({ ClosePop }) {
         <button className="exitBtn" onClick={() => { ClosePop(false) }}>
           <img src={exitBtn} alt="exitBtn" className="exitBtn" />
         </button>
-        <div className="_CreateGroup">
-          <div className="GroupImgContainer">
-            <input
-              type="file"
-              id="GroupImgInput"
-              className="GroupImg"
-              style={{ display: "none" }}
-              accept="image/*"
-              onChange={handleGImage}
-            />
-            <label htmlFor="GroupImgInput" className="GroupImgContainer">
-              <i className="GroupImg"></i>
-            </label>
-          </div>
-          <input type="text" placeholder="Name your group" className="GroupName" onChange={(e) => setGroupName(e.target.value)} />
-          <label className="checkbox-label">
+        {/* <div className="_CreateGroup"> */}
+        <div className="GroupImgContainer" style={{width: "50px"}}>
+        <input
+          type="file"
+          id="GroupImgInput"
+          className="GroupImg"
+          style={{ display: "none" }}
+          accept="image/*"
+          onChange={handleGImage}
+        />
+        <label htmlFor="GroupImgInput" className="GroupImgContainer">
+          <i className="GroupImg"></i>
+        </label>
+      </div>
+          <input required type="text" placeholder="Name your group" className="GroupName" onChange={(e) => setGroupName(e.target.value)} />
+          <select className="G_State" onChange={handleGstate} name="Mode" id="">
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+            <option value="protected">Protected</option>
+          </select>
+          {/* <label className="checkbox-label">
             <input type="checkbox" style={{ display: "none" }} onChange={handleCheckBoxChange} />
             <i className={`fa ${isPrv ? 'fa-lock' : 'fa-lock-open'} fa-lg`} id="toggleIcon"></i>
-          </label>
-          {isPrv && (
+          </label> */}
+          {isProtected && (
             <input required type="password" placeholder="Set your Group password" className="GroupPass" onChange={(e) => setGroupPass(e.target.value)} />
           )}
           <button className="Create-Confirm" onClick={() => { HandleGroupCreation(); ClosePop(false); }}>Create Group</button>
         </div>
-      </div>
+      {/* </div> */}
     </div>
   );
 }

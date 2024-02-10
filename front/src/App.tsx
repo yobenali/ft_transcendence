@@ -7,7 +7,7 @@ import Game from './Game';
 import Profile from './Profile';
 import Settings from './Settings';
 import Navbar from './Navbar';
-
+import * as Icons from '@radix-ui/react-icons';
 import axios from 'axios';
 import IMG from './assets/mcharouh.jpg'
 
