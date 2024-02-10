@@ -1,25 +1,84 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import { useNavigate } from "react-router-dom";
 import './GroupChat.css';
 import axios from "axios";
 import ListPop from './Popup/ListPop'
 
+interface Group{
+  id: string;
+  image: string;
+  users: User[];
+}
+
+interface User{
+  id: number;
+  image: string;
+  login: string;
+  name: string;
+}
+
+interface Msg{
+  login: string,
+  sendID: number,
+  roomName: string
+  reveiveID: number,
+  msg: string
+}
+
 interface GroupChatProps {
-    selectedGroup: string | null;
-    messages: { login: string; msg: string; }[];
+    selectedGroup: Group | null;
+    messages: Msg[];
     newMsg: string;
+    setMsg: (msg: Msg[]) => void;
     setNewMsg: (msg: string) => void;
     sendMessage: () => void;
     
 }
 
 
-const GroupChat = ({selectedGroup, messages, newMsg, setNewMsg, sendMessage} : GroupChatProps) => {
+const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMessage} : GroupChatProps) => {
 
     const navigate = useNavigate();
     const [selects, setSelects] = useState('');
     const [list, setList] = useState<boolean>(false);
+    const [currUser, setCurrUser] = useState<User | null>(null);
+    // const [Msg, setMsg] = useState<{ login: string; msg: string; }[]>([]);
     // console.log("Selected Group in GroupChat", selectedGroup);
+    const getCurrentUser = () => {
+      axios.get('http://localhost:3003/user/me', { withCredentials: true })
+          .then((res) => {
+              // console.log(res.data);
+              setCurrUser(res.data);
+              console.log("id :", currUser);
+          })
+          .catch((error) => {
+              console.error("Error fetching user:", error);
+          });
+  }
+
+    useEffect(() => {
+      if (selectedGroup)
+        handleListMsg();
+      console.log("Selected Group in GroupChat", selectedGroup);
+      getCurrentUser();
+    },[selectedGroup]);
+
+    const handleListMsg = () => {
+      axios.get('http://localhost:3003/chat/' + selectedGroup?.id, { withCredentials: true })
+          .then((res) => {
+              console.log(res.data);
+              setNewMsg(''); // Reset the newMsg state when fetching messages
+              setMsg(Array.isArray(res.data) ? res.data : []); // Ensure messages is always an array
+          })
+          .catch((error) => {
+              console.error("Error fetching messages:", error);
+          });
+  };
+
+    useEffect(() => {
+      console.log("Selected Group in GroupChat", selectedGroup);
+    }
+    , []);
 
     const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         const selectedValue = event.target.value;
@@ -72,12 +131,14 @@ const GroupChat = ({selectedGroup, messages, newMsg, setNewMsg, sendMessage} : G
               </div>
             </div>
           </div>
-            <div className="G_Msgs">
-              {messages && messages.map((value, index) => (
-                <div className='G_bubble' key={index}>
-                  {value.login} {value.msg}
-                </div>
-              ))}
+          <div className="G_Msgs">
+                {messages && Array.isArray(messages) && messages.map((value, index) => (
+                    <div className={'G_bubbleContainer' + (currUser?.id == value.sendID ? ' right' : ' left')} key={index}>
+                        <div className={'G_bubble' + (currUser?.id == value.sendID ? ' rightBubble' : ' leftBubble')}>
+                            {value.msg}
+                        </div>
+                    </div>
+                ))}
             </div>
             <div className='G_Com'>
             <input

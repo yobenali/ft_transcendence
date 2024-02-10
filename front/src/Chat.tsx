@@ -11,6 +11,7 @@ import ChatView from './ChatView';
 import CreatePop from './Popup/CreatePop';
 import ChatPlaceHolder from './ChatPlaceHolder';
 import './Chat.css'
+import { SocketAddress } from 'net';
 
 
 const socket = io('http://localhost:3003', {transports: ['websocket']})
@@ -114,12 +115,16 @@ const Chat = () => {
       //     setMsg(response.data);
       //   })
       // }
-    socket.on('message', (message:Msg) => {
-        console.log('messages :', messages);
-        console.log('message : ', message );
+      socket.on('message', (message:Msg) => {
+        // console.log('messages :', messages);
+        // console.log('message : ', message );
           setMsg((prevMessages) => [...prevMessages, message]);
-        
+    // sendMessage();
         // fetch();
+        console.log('new message');
+        return () => {
+          socket.removeAllListeners('message');
+        }
     });
 }, []);
 

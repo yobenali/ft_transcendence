@@ -1,6 +1,7 @@
 body {
     font-family:Arial, Helvetica, sans-serif;
     color: white;
+    height: 100.001vh;
   }
   
   .Chat_Container {
@@ -107,14 +108,55 @@ option {
     margin-left: 5px;
     margin-right: 5px;
   }
-  
-  .bubble {
-    text-indent: 2px;
-    word-wrap: break-word;
-    word-break: keep-all;
-    padding: 3px;
-    margin-top: 1%;
+
+  .scroller{
+    width: 100%;
+    overflow-anchor: none;
+    /* height: 1px; */
   }
+  
+  .anchor {
+    overflow-anchor: auto;
+    height: 1px;
+ }
+
+
+  .Msgs {
+    display: flex;
+    flex-direction: column;
+    /* overflow-anchor: none; */
+    /* height: 1px; */
+
+    /* scroll-snap-type: y mandatory; */
+    /* flex-direction: column-reverse; */
+
+}
+
+.bubbleContainer {
+    display: flex;
+    justify-content: flex-start;
+    margin: 5px;
+}
+
+.bubble {
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 70%;
+    word-wrap: break-word;
+}
+
+.right {
+    justify-content: flex-end;
+}
+
+.rightBubble {
+    background-color: rgba(64, 166, 249, 0.342);
+}
+
+.leftBubble {
+    background-color: rgba(38, 250, 62, 0.342);
+}
+
   
   .UserOptContainer{
     margin-left: auto;

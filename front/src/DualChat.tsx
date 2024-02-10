@@ -8,6 +8,7 @@ interface User {
     image: string;
     login: string;
     name: string;
+    id: number;
 }
 
 interface DualChatProps {
@@ -27,9 +28,25 @@ interface Msg {
     msg: string;
 }
 
+
+
 const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessage }: DualChatProps) => {
     const navigate = useNavigate();
     const [selects, setSelects] = useState('');
+    const [currUser, setCurrUser] = useState('');
+
+
+    const getCurrentUser = () => {
+        axios.get('http://localhost:3003/user/me', { withCredentials: true })
+            .then((res) => {
+                // console.log(res.data);
+                setCurrUser(res.data);
+                // console.log("id :", currUser.id);
+            })
+            .catch((error) => {
+                console.error("Error fetching user:", error);
+            });
+    }
 
     const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         const selectedValue = event.target.value;
@@ -54,7 +71,9 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         if (SelectedUser) {
             handleListMsg();
         }
-    }, [SelectedUser]);
+        getCurrentUser();
+        console.log(currUser.id)
+    }, []);
 
     const handleListMsg = () => {
         axios.get('http://localhost:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
@@ -90,11 +109,13 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
                 </div>
             </div>
             <div className="Msgs">
-            {messages && Array.isArray(messages) && messages.map((value, index) => (
-                <div className='bubble' key={index}>
-                    {value.login} {value.msg}
-                </div>
-            ))}
+                {messages && Array.isArray(messages) && messages.map((value, index) => (
+                    <div className={'bubbleContainer' + (currUser.id == value.sendID ? ' right' : ' left')} key={index}>
+                        <div className={'bubble' + (currUser.id == value.sendID ? ' rightBubble' : ' leftBubble')}>
+                            {value.msg}
+                        </div>
+                    </div>
+                ))}
             </div>
             <div className='Com'>
                 <input

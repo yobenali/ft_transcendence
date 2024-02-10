@@ -57,19 +57,23 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
     setConv(data.id);
     handleGroupClick(data);
     setActiveGroup(data.id);
+    setActiveFriend(null); // Reset activeFriend state
     // console.log("=>", data.id);
     // console.log(data);
   }
 
   const setConvAndHandleClick = (channelID: string, user: User) => {
-    setConv(channelID);
-    // console.log("=>" ,channelID);
-    handleFriendClick(user);
-    setActiveFriend(user.channelID);
-    axios.get('http://localhost:3003/chat/' + channelID , { withCredentials: true }).then((response) => {
-      setMsg(response);
+    if (activeFriend != user.channelID) {
+        setConv(channelID);
+        // console.log("=>" ,channelID);
+        handleFriendClick(user);
+        setActiveGroup(null); // Reset activeGroup state
+        setActiveFriend(user.channelID);
+        axios.get('http://localhost:3003/chat/' + channelID , { withCredentials: true }).then((response) => {
+          setMsg(response);
+        }
+      );
     }
-  );
   }
 
   // useEffect(() => {
@@ -92,7 +96,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
         {users && users.map((user, index) => (
           <button
             onClick={() => setConvAndHandleClick(user.channelID, user)}
-            className={`friend ${activeFriend === user.channelID ? 'active' : ''}`}
+            className={`friend ${activeFriend === user.channelID ? 'active' : 'not'}`}
             key={index}
           >
             <img className='img' src={user.image} style={{ width: 35, height: 35 }} alt={user.login} />

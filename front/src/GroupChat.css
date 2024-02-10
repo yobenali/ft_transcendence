@@ -101,13 +101,32 @@ body {
     margin-right: 5px;
   }
   
-  .G_bubble {
-    text-indent: 2px;
+  .G_bubbleContainer {
+    display: flex;
+    justify-content: flex-start;
+    margin: 5px;
+}
+
+.G_bubble {
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 70%;
     word-wrap: break-word;
-    word-break: keep-all;
-    padding: 3px;
-    margin-top: 1%;
-  }
+}
+
+.right {
+    justify-content: flex-end;
+}
+
+.rightBubble {
+    background-color: rgba(64, 166, 249, 0.342);
+}
+
+.leftBubble {
+    background-color: rgba(38, 250, 62, 0.342);
+}
+
+  
   
   .GroupOptContainer{
     margin-left: auto;

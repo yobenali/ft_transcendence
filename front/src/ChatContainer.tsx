@@ -5,6 +5,7 @@ import DualChat from './DualChat';
 import GroupChat from './GroupChat';
 
 interface User {
+  id: number;
   image: string;
   login: string;
   name: string;
@@ -24,7 +25,7 @@ interface Msg{
 
 interface ChatContainerProps {
   SelectedUser: User | null;
-  selectedGroup: string | null;
+  selectedGroup: Group | null;
   messages: Msg[];
   newMsg: string;
   setMsg: (msg: Msg[]) => void;
@@ -59,6 +60,7 @@ const ChatContainer = ({ SelectedUser, selectedGroup ,messages, setMsg , newMsg,
           messages={messages}
           newMsg={newMsg}
           setNewMsg={setNewMsg}
+          setMsg={setMsg}
           sendMessage={sendMessage}
         />
       )}
