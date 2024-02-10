@@ -146,9 +146,19 @@ export class GameGateway implements OnGatewayConnection{
           console.log('ur customs: '+customs.P1BallColor+' '+customs.P2BallColor)
           let P1 = this.connected.get(match.P1ID).id
           let P2 = this.connected.get(match.P2ID)
-          this.server.to([this.connected.get(match.P1ID).id,
-            this.connected.get(match.P2ID).id
-          ]).emit('getCustoms', customs)
+          this.server.to(this.connected.get(match.P1ID).id)
+          .emit('getCustoms',
+                 {'ballColor': customs.P1BallColor,
+                  "P1paddleColor": customs.P1PaddleColor,
+                  "P2PaddleColor": customs.P2PaddleColor,
+                  "map": customs.P1map})
+          this.server.to(this.connected.get(match.P2ID).id)
+          .emit('getCustoms', {
+              'ballColor': customs.P2BallColor,
+              "P1paddleColor": customs.P1PaddleColor,
+              "P2paddleColor": customs.P2PaddleColor,
+              "map": customs.P2map
+          })
         }
     }
   }
