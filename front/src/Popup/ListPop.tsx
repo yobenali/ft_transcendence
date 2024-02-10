@@ -57,10 +57,11 @@ function ListPop({ ClosePop, SelectedGroup }) {
                 } else {
                     setUserRole('member');
                 }
+                console.log("groupInfo : ", groupInfo);
             }
             // console.log(.Role);
             console.log("user data : ", groupInfo);
-    }, [currUser, groupInfo, selectedUser]);
+    }, [currUser, groupInfo, selectedUser, selects]);
 
 
     const toggleDropdown = (userId) => {
@@ -77,13 +78,8 @@ function ListPop({ ClosePop, SelectedGroup }) {
             setSelects(selectedValue);
         }
         if (selectedValue === 'kick') {
-            // console.log(SelectedUser);
-            // console.log("curr : ", currUser.id)
-            // console.log("gruop : ", groupInfo.id)
-            // console.log("USER : ",user);
-            // console.log("Group admins : ", groupInfo.admins);
             axios.post('http://localhost:3003/chat/kick', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
-                console.log(resp);
+                console.log("kick resp : ",resp);
             });
         } 
         else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
@@ -93,12 +89,16 @@ function ListPop({ ClosePop, SelectedGroup }) {
         }
         else if (selectedValue === 'ban') {
             axios.post('http://localhost:3003/chat/ban', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
-                console.log(resp);
+                console.log("ban resp : ",resp);
             });
         }
-        //  else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
-        //     console.log('mute triggered');
-        //     axios.post('http://localhost:3003/chat/mute', { bannedID: SelectedUser?.id }, { withCredentials: true });
+        else if (selectedValue === 'unban') {
+            axios.post('http://localhost:3003/chat/unban', { grpName: groupInfo?.id, unbanned: user?.id }, { withCredentials: true }).then((resp)=>{
+                console.log("unban resp : ",resp);
+            }
+            );
+        }
+
         if (selectedValue === 'viewProfile') {
             console.log("profile triggered");
             navigate('/profile', { state: { user: user } });
@@ -114,7 +114,12 @@ function ListPop({ ClosePop, SelectedGroup }) {
                 <div className="users">
                 {userList.map((user, index) => (
                     <div key={index} className="user">
-                        <img className='img' src={user.image} style={{ width: 100, height: 100 }} alt={user.login} onClick={() => toggleDropdown(user.id)} />
+                        {groupInfo?.banned && groupInfo.banned.includes(user.id) 
+                            ? <img className='ig_g' src={user.image} style={{ width: 100, height: 100, filter: "grayscale(100%)" , borderRadius: "50%", margin:"10px"}} alt={user.login} onClick={() => toggleDropdown(user.id)} />
+                            : <img className='img' src={user.image} style={{ width: 100, height: 100 }} alt={user.login} onClick={() => toggleDropdown(user.id)} />
+                        }
+
+                        {/* <img className='img' src={user.image} style={{ width: 100, height: 100 }} alt={user.login} onClick={() => toggleDropdown(user.id)} /> */}
                         {dropdownOpen[user.id] && (
                             <select className="selection" defaultValue={"Default"} onChange={(event) => handleOptionChange(event, user)}>
                                 <option value={"Default"} disabled>Select an option</option>
@@ -129,7 +134,7 @@ function ListPop({ ClosePop, SelectedGroup }) {
                                         {user.ismute && <option value="unmute">Unmute</option>}
                                         <option value="kick">Kick</option>
                                         {/* Check if the user's ID exists in the list of banned users' IDs */}
-                                        {groupInfo.bannedUsers && groupInfo.bannedUsers.includes(user.id)
+                                        {groupInfo.banned && groupInfo.banned.includes(user.id)
                                             ? <option value="unban">unban</option>
                                             : <option value="ban">ban</option>}
                                     </>
