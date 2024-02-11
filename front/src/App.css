@@ -1,8 +1,8 @@
-@import "tailwindcss/base";
+/* @import "tailwindcss/base";
 
 @import "tailwindcss/components";
 
-@import "tailwindcss/utilities";
+@import "tailwindcss/utilities"; */
 
 .App {
   text-align: center;
@@ -20,7 +20,7 @@
 }
 
 .App-header {
-  background-color: #282c34;
+  background-color: #a2a8b5;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -42,3 +42,11 @@
     transform: rotate(360deg);
   }
 }
+
+body{
+  border:0;
+}
+button{
+  appearance: none;
+}
+

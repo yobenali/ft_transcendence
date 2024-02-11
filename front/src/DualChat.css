@@ -1,7 +1,6 @@
 body {
     font-family:Arial, Helvetica, sans-serif;
     color: white;
-    height: 100.001vh;
   }
   
   .Chat_Container {
@@ -9,10 +8,12 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    justify-content: space-between;
     /* position: relative; */
     /* right: 25px; */
-    height: 90vh;
+    height: 88vh;
     width: 70vw;
+    /* padding: 5px; */
     margin-right: 1%;
     /* margin-top: 1%; */
     padding: 10px;
@@ -41,7 +42,7 @@ body {
       );
     box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
     backdrop-filter: blur(5px);
-    /* margin: 10px; */
+
   }
   
 option {
@@ -56,10 +57,12 @@ option {
     display: flex;
     flex-direction: row;
     width: 100%;
+    /* margin-bottom: 10px; */
   }
   
   
   .Send {
+    color: white;
     width: 50px;
     height: 50px;
     border-radius: 25px;
@@ -75,19 +78,17 @@ option {
   
   .Msgs {
     height: 75vh;
-    margin-bottom: auto;
+    /* margin-bottom: 10px; */
     /* margin: 5px; */
     overflow-y: scroll;
-    width: 100%;
-    padding: 3px;
+    /* width: 98%; */
+    /* padding: 3px; */
   }
   
   .User_Header{
     display: flex;
     font-weight: semi-bold;
     font-size: 1.3rem;
-    /* padding: 10px; */
-    margin-bottom: auto;
     align-items: center;
     width: 100%;
     }
@@ -124,6 +125,7 @@ option {
   .Msgs {
     display: flex;
     flex-direction: column;
+    width: 100%;
     /* overflow-anchor: none; */
     /* height: 1px; */
 
@@ -157,25 +159,26 @@ option {
     background-color: rgba(38, 250, 62, 0.342);
 }
 
+
   
   .UserOptContainer{
     margin-left: auto;
+    margin-right: 5px;
+    /* display: none; */
+    /* padding: 12px; */
+    /* border: none; */
     /* border-radius: px; */
-  
   }
   .UserOpt {
+    color: white;
     appearance: none;
+    margin-right: auto;
+    border: none;
     background-color: transparent;
-    /* width: max-content; */
     padding: 5px;
-    padding-right: 25px; 
-    position: relative; 
+    padding-right: 20px; 
   }
-  
-  .UserOpt option {
-    padding: 10px;
-    color: #333;
-  }
+
   
   /* .UserOpt:after {
     content: '\25BC';

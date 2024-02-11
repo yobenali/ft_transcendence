@@ -67,9 +67,9 @@ function CreatePop({ ClosePop }) {
   return (
     <div className="CreateBg">
       <div className="CreateContainer">
-        <button className="exitBtn" onClick={() => { ClosePop(false) }}>
+        <div className="exitBtn" onClick={() => { ClosePop(false) }}>
           <img src={exitBtn} alt="exitBtn" className="exitBtn" />
-        </button>
+        </div>
         {/* <div className="_CreateGroup"> */}
         <div className="GroupImgContainer" style={{width: "50px"}}>
         <input

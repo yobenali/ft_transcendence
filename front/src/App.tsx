@@ -39,7 +39,7 @@ function App (){
         <Route path="/home" element={!isLogged? <Navigate to='/' replace/>: <Home/>} />
         <Route path="/chat" element={!isLogged? <Navigate to='/' replace/>: <Chat/>} />
         <Route path="/game" element={!isLogged? <Navigate to='/' replace/>: <Game/>} />
-        <Route path="/profile" element={!isLogged? <Navigate to='/' replace/>: <Profile/>} />
+        <Route path="/profile/:user" element={!isLogged? <Navigate to='/' replace/>: <Profile/>} />
         <Route path="/settings" element={!isLogged? <Navigate to='/' replace/>: <Settings/>} />
       </Routes>
     </Router>

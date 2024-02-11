@@ -4,7 +4,9 @@ import './Navbar.css';
 import axios from "axios";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faHouseUser, faBars, faMagnifyingGlass, faUser, faUserGroup, faGear, faPowerOff} from '@fortawesome/free-solid-svg-icons'
-import JoinPOP from "./Popup/JoinPop";
+import SearchPop from "./Popup/SearchPop";
+import { useNavigate } from "react-router-dom";
+
 
 interface User {
     id: number,
@@ -12,22 +14,25 @@ interface User {
     image:string
 }
 const Navbar = () => {
-    const [User, SetUSer] = useState<User | null>();
+    const [CurrUser, SetUSer] = useState<User | null>();
     const [searchVisible, setSearchVisible] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [isMobile, setIsMobile] = useState(false);
+    const navigate = useNavigate();
+
     
     const fetchUser = () => {
         const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
+
                 const fetchedUser = responce.data;
                 const user: User = {
                     id: fetchedUser.id,
                     username: fetchedUser.name,
                     image: fetchedUser.image
                 } 
-                SetUSer(user);
+                SetUSer(responce.data);
             }
         })
         .catch((err)=>{
@@ -55,6 +60,9 @@ const Navbar = () => {
       setSearchVisible(!searchVisible);
   };
 
+  const handleOwnProfile = () => {
+    navigate(`/profile/${CurrUser.name}`, { state: { user: CurrUser} });      // Your logic for handling your own profile
+  };
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
       setSearchTerm(e.target.value);
       // Your search logic
@@ -67,9 +75,11 @@ const Navbar = () => {
     fetchUser();
 }, []);
 
-const[JoinBool, setJoinBool] = useState(false);
+// const[JoinBool, setJoinBool] = useState(false);
+const[SearchBool, setSearchBool] = useState<boolean>(false);
   
   return (
+    <>
     <nav>
          <div className="menu-icon" onClick={handleToggleMobileMenu}>
         <FontAwesomeIcon icon={faBars} />
@@ -80,16 +90,12 @@ const[JoinBool, setJoinBool] = useState(false);
           <Link to="/home" className="homeIcon"><FontAwesomeIcon icon={faHouseUser} /></Link>
         </li>
         <li>
-        <div className="searchIcon" onClick={toggleSearch}>
+        <div className="searchIcon" style={{cursor:"pointer"}} onClick={() => {setSearchBool(true)}}>
             <FontAwesomeIcon icon={faMagnifyingGlass} />
           </div>
-          {searchVisible && (
-            <JoinPOP ClosePop={setJoinBool} />
-              // {/* Additional search functionality or results can be displayed here */}
-          )}
         </li>
         <li>
-            <Link to="/profile" className="ProfileIcon"><FontAwesomeIcon icon={faUser} /></Link>
+            <div className="ProfileIcon" onClick={handleOwnProfile}><FontAwesomeIcon icon={faUser} /></div>
         </li>
         <li>
           <Link to="/chat" className="friendsIcon"><FontAwesomeIcon icon={faUserGroup} /></Link>
@@ -102,6 +108,11 @@ const[JoinBool, setJoinBool] = useState(false);
         </li>
       </ul>
     </nav>
+       {SearchBool && (
+        <SearchPop ClosePop={setSearchBool} />
+          // {/* Additional search functionality or results can be displayed here */}
+      )}
+    </>
   );
 };
 

@@ -6,40 +6,36 @@ import { useLocation } from "react-router-dom";
 import PlaceHolder from "./assets/mcharouh.jpg";
 import "./Profile.css";
 
-const Profile = () => {
-  const [user, setUser] = useState<null | User>(null);
+const Profile = ({user}) => {
+  const [curruser, setcurrUser] = useState<null | User>(null);
+  const [incomingUser, setincomingUser] = useState<null | User>(null);
   const location = useLocation();
 
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const response = await axios.get("http://localhost:3003/user/me", {
-          withCredentials: true,
-        });
-
-        if (response.status === 200) {
-          const fetchedUser = response.data;
-          setUser({
-            id: fetchedUser.id,
-            name: fetchedUser.name,
-            image: fetchedUser.image,
-            login: fetchedUser.login,
-            bio: fetchedUser.bio,
-          });
-        }
-      } catch (error) {
-        console.error("Error fetching user:", error.message);
+  const fetchUser = async () => {
+    try {
+      axios.get("http://localhost:3003/user/me", {
+        withCredentials: true,
+      }).then((res) => {
+        setcurrUser(res.data);
       }
-    };
+      );
+    } catch (error) {
+      alert("Error fetching user:", error);
+      // console.error("Error fetching data:", error);
+    }
+  }
+
+  useEffect(() => {
+    console.log("new user : ", location.state?.user);
+    setincomingUser(location.state?.user);
 
     if (!location.state?.user) {
       fetchUser();
     } else {
-      setUser(location.state.user);
+      setcurrUser(location.state.user);
     }
-    console.log(location.state?.user);
     
-  }, []);
+  }, [location.state?.user]);
 
   const [friendRequestSent, setFriendRequestSent] = useState(false);
   const [friendBlocked, setFriendBlocked] = useState(false);
@@ -71,24 +67,24 @@ const Profile = () => {
 
   return (
     <div className="Profile">
-      {user && (
+      {incomingUser && (
         <div
-          className="overview"
-          style={{
-            backgroundSize: "cover",
-            filter: "blur(50%)",
-            backgroundImage: `url(${user.image})`,
-          }}
+        className="overview"
+        style={{
+          backgroundSize: "cover",
+          filter: "blur(50%)",
+          backgroundImage: `url(${incomingUser.image})`,
+        }}
         >
           <img
-            src={user.image}
+            src={incomingUser.image}
             alt="UserImg"
             className="UserImg"
             style={{ width: "100px" }}
           />
-          <p className="Name">{user.name}</p>
+          <p className="Name">{incomingUser.name}</p>
           {/* <p className="Bio">{user.bio}</p> */}
-          {location.state?.user !== undefined && (
+          {incomingUser.id != curruser.id && (
             <div className="status">
               <button
                 className={`block ${friendBlocked ? "disabled" : ""}`}

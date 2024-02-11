@@ -1,7 +1,7 @@
-body {
+/* body {
   font-family:Arial, Helvetica, sans-serif;
   color: white;
-}
+} */
 
 .Chat_Container {
   display: flex;
@@ -76,7 +76,7 @@ body {
 .User_Header{
   display: flex;
   font-weight: semi-bold;
-  font-size: 1.3rem;
+  /* font-size: 1.3rem; */
   /* padding: 10px; */
   margin-bottom: auto;
   align-items: center;

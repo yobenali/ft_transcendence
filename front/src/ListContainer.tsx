@@ -96,7 +96,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
         {users && users.map((user, index) => (
           <button
             onClick={() => setConvAndHandleClick(user.channelID, user)}
-            className={`friend ${activeFriend === user.channelID ? 'active' : 'not'}`}
+            className={`friend ${activeFriend === user.channelID ? 'active' : ''}`}
             key={index}
           >
             <img className='img' src={user.image} style={{ width: 35, height: 35 }} alt={user.login} />

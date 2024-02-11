@@ -2,19 +2,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  margin: 10px;
-  width: 90vw;
+  flex-direction: column;
+  /* margin: 10px; */
 }
 
 .overview {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  /* position: relative; */
+  /* display: flex; */
+  /* justify-content: center; */
+  /* align-items: center; */
   height: 20vh;
   width: 90vw;
-  overflow: hidden;
+
+  /* overflow: hidden; */
 }
 
 .UserImg {
@@ -146,8 +146,8 @@
   margin: 10px;
   overflow-y: scroll;
   flex-direction: column;
-  margin-right: auto;
-  justify-content: flex-start;
+  /* margin-right: auto; */
+  /* justify-content: flex-start; */
 }
 
 

@@ -110,7 +110,7 @@ function ListPop({ ClosePop, SelectedGroup }) {
     return (
         <div className="listbg">
             <div className="ListContainer">
-                <button className="exitBtn" onClick={() => { ClosePop(false) }}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></button>
+                <div className="exitBtn" onClick={() => { ClosePop(false) }}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></div>
                 <div className="users">
                 {userList.map((user, index) => (
                     <div key={index} className="user">

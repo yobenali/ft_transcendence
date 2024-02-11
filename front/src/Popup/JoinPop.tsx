@@ -36,10 +36,12 @@ function JoinPOP({ClosePop}){
         <div className="JoinBg">
             {/* <p>THINKKNKNFASNFKLSDN</p> */}
             <div className="JoinContainer">
-                <button className="exitBtn" onClick={() => {ClosePop(false)}}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></button>
+                <div className="exitBtn" onClick={() => {ClosePop(false)}}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></div>
                 <input  placeholder="Search For Group" type="text" className="Search" onChange={(e) => {setGrpName(e.target.value)}} />
-                <input  placeholder="Enter Group passcode (empty if public)" type="text" className="Search" onChange={(e) => {setCode(e.target.value)}}/>
-                <button className="SearchBtn" onClick={handleSearch}>Search</button>
+                <input  placeholder="Enter passcode (empty if public)" type="text" className="Search" onChange={(e) => {setCode(e.target.value)}}/>
+                <div className="SearchBtnContainer">
+                    <div className="SearchBtn" onClick={handleSearch}>Search</div>
+                    </div>
                 {SearchBool? (
                     <div className="Box"> </div>
                 ): null}

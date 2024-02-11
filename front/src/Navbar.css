@@ -91,3 +91,7 @@ nav ul li a {
 .navIcons {
   font-size: 30px;
 }
+
+.ProfileIcon{
+  cursor: pointer;
+}

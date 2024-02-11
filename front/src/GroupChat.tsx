@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import './GroupChat.css';
 import axios from "axios";
 import ListPop from './Popup/ListPop'
+import AddPop from './Popup/AddPop'
 
 interface Group{
   id: string;
@@ -41,6 +42,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     const navigate = useNavigate();
     const [selects, setSelects] = useState('');
     const [list, setList] = useState<boolean>(false);
+    const [add, setAdd] = useState<boolean>(false);
     const [currUser, setCurrUser] = useState<User | null>(null);
     // const [Msg, setMsg] = useState<{ login: string; msg: string; }[]>([]);
     // console.log("Selected Group in GroupChat", selectedGroup);
@@ -94,23 +96,11 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
           //implimentation of blocking a guy
         }
         else if (selectedValue === 'list'){
-          // axios.get('http://localhost:3003/chat/getGrpUsers/' + selectedGroup?.id, {withCredentials: true}).then((res)=>{
-          //   console.log(res.data);
-          //   const UserList = res.data;
-          // })
-          
           setList(true);
-          // <list/>
-          // impliment of inviting a guy (already exists z3ma ana 3arfha kayna)
         }
-        else if (selectedValue === 'mute'){
-          console.log("mute triggered");
-          //impliment of muting a guy (already exists z3ma ana 3arfha kayna)
-        }
-        else if (selectedValue === 'viewProfile'){
-          console.log("profile triggered");
-        //   navigate('/profile', { state: { user: SelectedUser } });
-          //la hadi ana sf dw
+        else if (selectedValue === 'add'){
+          setAdd(true);
+          console.log("add triggered");
         }
         event.target.value = "Default";
       };
@@ -126,6 +116,9 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
                   <option value="Default" disabled>Select an option</option>
                   <option value="leave" className="leave">leave group</option>
                   <option value="list" className="list">list users</option>
+                  //Check if user is admin/owner
+                  {currUser?.id === selectedGroup?.ownerId && <option value="add" className="add">add user</option>}
+                    
                   {/* <option value="list" className="list">list users</option> */}
                 </select>
               </div>
@@ -158,6 +151,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
             </button>
             </div>
             {list && <ListPop ClosePop={setList} SelectedGroup={selectedGroup} />}
+            {add && <AddPop ClosePop={setAdd} SelectedGroup={selectedGroup} />}
           </div>
       );
 };
