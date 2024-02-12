@@ -52,20 +52,43 @@ const Settings = ({close}:PopupProps) => {
   };
   const handleTfaStatus = async () => {
     try {
-      const response = await axios.get('http://localhost:3003/2fa/status');
+      const response = await axios.get('http://localhost:3003/2fa/status', {
+        withCredentials: true,
+      });
       setTfaEnabled(response.data.enabled);
+      console.log('2FA Status:', response.data.enabled);
     } catch (error) {
       console.error('Failed to retrieve TFA status:', error);
     }
   };
-  const handleDeleteAccount = async () => {
-    try {
-      const response = await axios.delete('http://localhost:3003/account/delete');
-      console.log('Account deleted successfully');
-    } catch (error) {
-        console.error('Failed to delete account:', error);
-      }
-    };
+  const handleLogout =() => {
+    const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
+    req.then((responce)=>{
+        if (responce.status===200){
+            localStorage.setItem('Logged', 'false')
+            localStorage.setItem('show', 'true')
+            window.location.reload()
+        }
+    }).catch((err)=>{
+        if (err.code === "ERR_BAD_REQUEST"){
+            localStorage.setItem('Logged', 'false')
+            localStorage.setItem('show', 'true')
+            window.location.reload()
+        }
+        console.log(err)
+    })    
+}
+const handleDeleteAccount = async () => {
+  try {
+    await axios.post('http://localhost:3003/user/delete_user', null, {
+      withCredentials: true,
+    });
+    console.log('Account deleted successfully');
+    handleLogout();
+  } catch (error) {
+    console.error('Failed to delete account:', error);
+  }
+};
     const post2faData = async () => {
       try {
         const response = await axios.post('http://localhost:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
@@ -154,7 +177,6 @@ const Settings = ({close}:PopupProps) => {
       <div className="delete-account"></div>
       <h2>Are you sure you want to delete your account?</h2>
       <SwitchButton onToggle={handleDeleteAccount}/>
-      {/* onClick={handleDeleteAccount} className="delete-button" */}
     </div>
   );
 };
