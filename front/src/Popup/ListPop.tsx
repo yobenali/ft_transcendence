@@ -70,12 +70,12 @@ function ListPop({ ClosePop, SelectedGroup }) {
             [userId]: !prevState[userId]
         }));
    
-        console.log("Curr User ID:", currUser.id);
-        console.log("Owner ID:", groupInfo.ownerId);
-        console.log("Admin IDs:", groupInfo.admins);
-        console.log("Dropdown Open:", dropdownOpen);
-        console.log("Selected User ID:", userId);
-        console.log("Is User an Admin:", groupInfo.admins && groupInfo.admins.includes(userId));
+        // console.log("Curr User ID:", currUser.id);
+        // console.log("Owner ID:", groupInfo.ownerId);
+        // console.log("Admin IDs:", groupInfo.admins);
+        // console.log("Dropdown Open:", dropdownOpen);
+        // console.log("Selected User ID:", userId);
+        // console.log("Is User an Admin:", groupInfo.admins && groupInfo.admins.includes(userId));
 
     };
 
@@ -91,7 +91,7 @@ function ListPop({ ClosePop, SelectedGroup }) {
         } 
         else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
             axios.post('http://localhost:3003/chat/mute', {grpName: groupInfo?.id , bannedID: user?.id, banTime:selectedValue}, {withCredentials:true}).then((resp)=>{
-                // console.log(resp);
+                console.log(resp);
             })
         }
         else if (selectedValue === 'ban') {

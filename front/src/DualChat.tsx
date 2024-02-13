@@ -54,8 +54,11 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
             setSelects(selectedValue);
         }
         if (selectedValue === 'block') {
-            console.log(SelectedUser);
-            axios.post('http://localhost:3003/chat/ban', { grpName: SelectedUser?.channelID, bannedID: SelectedUser?.id }, { withCredentials: true });
+            console.log("ana :", currUser.id)
+            console.log("howa : ", SelectedUser.id);
+            axios.post('http://localhost:3003/user/block', { grpName: SelectedUser?.channelID, blocked: SelectedUser?.login }, { withCredentials: true }).then((res) => {
+                console.log(res.data);
+            });
         } else if (selectedValue === 'invite') {
             console.log("invite triggered");
         } else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
