@@ -29,13 +29,13 @@ export class UserController {
   return res.sendFile(image, {root: './uploads'})
  }
 
- @HttpCode(HttpStatus.OK)
+//  @HttpCode(HttpStatus.OK)
  @UseGuards(AtGuard)
  @Get('logout')
- logout(@Req() req:Request,@Res() res: Response, @GetUser() user:any){
+ async logout(@Req() req:Request,@Res() res: Response, @GetUser() user:any){
+   this.userService.logout(user.id);
    res.clearCookie("Access-Token")
    res.clearCookie("Refresh-Token")
-   this.userService.logout(user.id);
    res.end();
  }
 
