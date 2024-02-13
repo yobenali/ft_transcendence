@@ -63,7 +63,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
             axios.post('http://localhost:3003/chat/mute', { bannedID: SelectedUser?.id }, { withCredentials: true });
         } else if (selectedValue === 'viewProfile') {
             console.log("profile triggered");
-            navigate('/profile', { state: { user: SelectedUser } });
+            navigate(`/profile/${SelectedUser?.name}`, { state: { user: SelectedUser } });
         }
     };
 

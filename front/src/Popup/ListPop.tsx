@@ -57,7 +57,7 @@ function ListPop({ ClosePop, SelectedGroup }) {
                 } else {
                     setUserRole('member');
                 }
-                console.log("groupInfo : ", groupInfo);
+                // console.log("group admins : ", groupInfo.admins);
             }
             // console.log(.Role);
             console.log("user data : ", groupInfo);
@@ -69,7 +69,14 @@ function ListPop({ ClosePop, SelectedGroup }) {
             ...prevState,
             [userId]: !prevState[userId]
         }));
-        console.log(dropdownOpen);
+   
+        console.log("Curr User ID:", currUser.id);
+        console.log("Owner ID:", groupInfo.ownerId);
+        console.log("Admin IDs:", groupInfo.admins);
+        console.log("Dropdown Open:", dropdownOpen);
+        console.log("Selected User ID:", userId);
+        console.log("Is User an Admin:", groupInfo.admins && groupInfo.admins.includes(userId));
+
     };
 
     const handleOptionChange = (event, user) => {
@@ -98,10 +105,15 @@ function ListPop({ ClosePop, SelectedGroup }) {
             }
             );
         }
+        else if (selectedValue === 'Make admin') {
+            axios.post('http://localhost:3003/chat/admins/add', { grpName: groupInfo?.id, joininID: user?.id }, { withCredentials: true }).then((resp)=>{
+                console.log("Make_Admin resp : ",resp);
+            });
+        }
 
         if (selectedValue === 'viewProfile') {
             console.log("profile triggered");
-            navigate('/profile', { state: { user: user } });
+            navigate(`/profile/${user.id}`, { state: { user: user } });
         }
         event.target.value = "Default";
         // setSelectedUser(event.target.value);
@@ -112,44 +124,50 @@ function ListPop({ ClosePop, SelectedGroup }) {
             <div className="ListContainer">
                 <div className="exitBtn" onClick={() => { ClosePop(false) }}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></div>
                 <div className="users">
-                {userList.map((user, index) => (
-                    <div key={index} className="user">
-                        {groupInfo?.banned && groupInfo.banned.includes(user.id) 
-                            ? <img className='ig_g' src={user.image} style={{ width: 100, height: 100, filter: "grayscale(100%)" , borderRadius: "50%", margin:"10px"}} alt={user.login} onClick={() => toggleDropdown(user.id)} />
-                            : <img className='img' src={user.image} style={{ width: 100, height: 100 }} alt={user.login} onClick={() => toggleDropdown(user.id)} />
-                        }
+                    {userList
+                        .filter(user => user.id !== currUser.id) // Filter out the current user
+                        .map((user, index) => (
+                        <div key={index} className="user">
+                            {groupInfo?.banned && groupInfo.banned.includes(user.id) 
+                                ? <img className='ig_g' src={user.image} style={{ width: 100, height: 100, filter: "grayscale(100%)" , borderRadius: "50%", margin:"10px"}} alt={user.login} onClick={() => toggleDropdown(user.id)} />
+                                : <img className='img' src={user.image} style={{ width: 100, height: 100 }} alt={user.login} onClick={() => toggleDropdown(user.id)} />
+                            }
+    
+                            {dropdownOpen[user.id] && (
+                                <select className="selection" defaultValue={"Default"} onChange={(event) => handleOptionChange(event, user)}>
+                                    <option value={"Default"} disabled>Select an option</option>
+                                    {userRole === 'admin' || userRole === 'owner' && (
+                                        <>
+                                            <optgroup label="mute" style={{color: "black"}}>
+                                                <option value="5" className="5min">5 Minutes</option>
+                                                <option value="10" className="10min">10 Minutes</option>
+                                                <option value="30" className="30min">30 Minutes</option>
+                                            </optgroup>
+                                            {userRole === 'owner' && groupInfo.admins && groupInfo.admins.some(admin => admin.id === user.id) && (
+                                                <option value="Remove from admin list" className="Remove_Admin">Remove from Admin List</option>
+                                            )}
+                                            {userRole === 'admin' || (userRole === 'owner' && groupInfo.admins && !groupInfo.admins.includes(user.id)) && (
+                                                <option value="Make admin" className="Make_Admin">Make Admin</option>
+                                            )}
 
-                        {/* <img className='img' src={user.image} style={{ width: 100, height: 100 }} alt={user.login} onClick={() => toggleDropdown(user.id)} /> */}
-                        {dropdownOpen[user.id] && (
-                            <select className="selection" defaultValue={"Default"} onChange={(event) => handleOptionChange(event, user)}>
-                                <option value={"Default"} disabled>Select an option</option>
-                                {userRole === 'admin' || userRole === 'owner' && (
-                                    <>
-                                        {/* <option value="mute">Mute</option> */}
-                                        <optgroup label="mute" style={{color: "black"}}>
-                                            <option value="5" className="5min">5 Minutes</option>
-                                            <option value="10" className="10min">10 Minutes</option>
-                                            <option value="30" className="30min">30 Minutes</option>
-                                        </optgroup>
-                                        {user.ismute && <option value="unmute">Unmute</option>}
-                                        <option value="kick">Kick</option>
-                                        {/* Check if the user's ID exists in the list of banned users' IDs */}
-                                        {groupInfo.banned && groupInfo.banned.includes(user.id)
-                                            ? <option value="unban">unban</option>
-                                            : <option value="ban">ban</option>}
-                                    </>
-                                )}
-                                {/* <option value={"Default"} disabled>Select an option</option> */}
-                                <option value="viewProfile">View Profile</option>
-                            </select>
-                        )}
-                    </div>
-                ))}
-
+                                            {user.ismute && <option value="unmute">Unmute</option>}
+                                            <option value="kick">Kick</option>
+                                            {groupInfo.banned && groupInfo.banned.includes(user.id)
+                                                ? <option value="unban">unban</option>
+                                                : <option value="ban">ban</option>}
+                                        </>
+                                    )}
+                                    <option value="viewProfile">View Profile</option>
+                                </select>
+                            )}
+                        </div>
+                    ))}
+    
                 </div>
             </div>
         </div>
     );
+    
 }
 
 export default ListPop;

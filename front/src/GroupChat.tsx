@@ -4,11 +4,18 @@ import './GroupChat.css';
 import axios from "axios";
 import ListPop from './Popup/ListPop'
 import AddPop from './Popup/AddPop'
+import EditPop from './Popup/EditPop'
+import { type } from "os";
 
 interface Group{
   id: string;
   image: string;
   users: User[];
+  admins: User[];
+  ownerId: number;
+  members: User[];
+  type: string;
+  code: string;
 }
 
 interface User{
@@ -43,6 +50,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     const [selects, setSelects] = useState('');
     const [list, setList] = useState<boolean>(false);
     const [add, setAdd] = useState<boolean>(false);
+    const [edit, setEdit] = useState<boolean>(false);
     const [currUser, setCurrUser] = useState<User | null>(null);
     // const [Msg, setMsg] = useState<{ login: string; msg: string; }[]>([]);
     // console.log("Selected Group in GroupChat", selectedGroup);
@@ -61,14 +69,14 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     useEffect(() => {
       if (selectedGroup)
         handleListMsg();
-      console.log("Selected Group in GroupChat", selectedGroup);
+      // console.log("Selected Group in GroupChat", selectedGroup?.admins.);
       getCurrentUser();
-    },[selectedGroup]);
-
+    },[]);
+    
     const handleListMsg = () => {
       axios.get('http://localhost:3003/chat/' + selectedGroup?.id, { withCredentials: true })
           .then((res) => {
-              console.log(res.data);
+              // console.log(res.data);
               setNewMsg(''); // Reset the newMsg state when fetching messages
               setMsg(Array.isArray(res.data) ? res.data : []); // Ensure messages is always an array
           })
@@ -78,9 +86,12 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
   };
 
     useEffect(() => {
-      console.log("Selected Group in GroupChat", selectedGroup);
+      console.log("Curruser id : ", currUser?.id);
+      console.log("selectedgroup owner id : ", selectedGroup?.ownerId);
+      console.log("selectedgroup owner id : ", selectedGroup?.admins);
+      // console.log("Selected Group in GroupChat", selectedGroup?.admins);
     }
-    , []);
+    , [currUser]);
 
     const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         const selectedValue = event.target.value;
@@ -102,6 +113,8 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
           setAdd(true);
           console.log("add triggered");
         }
+        else if (selectedValue === 'edit')
+          setEdit(true);
         event.target.value = "Default";
       };
 
@@ -112,15 +125,19 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
                 <span className='SelectedGroupName'>{selectedGroup.id}</span>
             <div className="GroupOptContainer">
               <div className="GroupCustomSelect">
-                <select defaultValue={"Default"} className="GroupOpt" onChange={handleSelectChange}>
-                  <option value="Default" disabled>Select an option</option>
-                  <option value="leave" className="leave">leave group</option>
-                  <option value="list" className="list">list users</option>
-                  //Check if user is admin/owner
-                  {currUser?.id === selectedGroup?.ownerId && <option value="add" className="add">add user</option>}
-                    
-                  {/* <option value="list" className="list">list users</option> */}
-                </select>
+              <select defaultValue={"Default"} className="GroupOpt" onChange={handleSelectChange}>
+                <option value="Default" disabled>Select an option</option>
+                <option value="leave" className="leave">Leave group</option>
+                <option value="list" className="list">List users</option>
+                {/* Check if user is admin/owner */}
+                {currUser && (currUser.id === selectedGroup?.ownerId || selectedGroup?.admins.map(admin => admin.id).includes(currUser.id)) && (
+                    <>
+                        <option value="add" className="add">Add user</option>
+                        <option value="edit" className="edit">Edit Group</option>
+                    </>
+                )}
+                {/* <option value="list" className="list">list users</option> */}
+              </select>
               </div>
             </div>
           </div>
@@ -152,6 +169,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
             </div>
             {list && <ListPop ClosePop={setList} SelectedGroup={selectedGroup} />}
             {add && <AddPop ClosePop={setAdd} SelectedGroup={selectedGroup} />}
+            {edit && <EditPop ClosePop={setEdit} SelectedGroup={selectedGroup} />}
           </div>
       );
 };

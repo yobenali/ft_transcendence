@@ -5,6 +5,7 @@ import { MagnifyingGlassIcon } from '@radix-ui/react-icons';
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Profile from "../Profile";
+import toast, { Toaster } from 'react-hot-toast';
 
 interface SearchPopProps {
     ClosePop: (bool: boolean) => void;
@@ -16,21 +17,22 @@ function SearchPop({ ClosePop }: SearchPopProps) {
 
   const handleSearch = async (event) => {
       if (event.key === 'Enter') {
-          try {
-              const searchTermValue = event.target.value;
-              const response = await axios.get('http://localhost:3003/profile/user/' + searchTermValue, { withCredentials: true });
-              console.log(response.data);
-              navigate(`/profile/${searchTermValue}`, { state: { user: response.data } }); // Pass user data as state
-              ClosePop(false);
-          } catch (error) {
-              console.error('Error fetching data:', error);
-              // Handle errors here
-          }
+        const searchTermValue = event.target.value;
+        const response = await axios.get('http://localhost:3003/profile/user/' + searchTermValue, { withCredentials: true });
+        console.log(" : ", response.data);
+        if(response.data === "user not found")
+            toast.error("user does not exist")
+        else{
+            navigate(`/profile/${searchTermValue}`, { state: { user: response.data } }); // Pass user data as state
+            ClosePop(false);
+            toast.success("user found")
+        }
       }
   };
 
   return (
       <div className="Search_Bg">
+          <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
           <div className="exitBtn" onClick={() => ClosePop(false)}>
               <img className="exitBtn" src={exitBtn} alt="exitBtn" />
           </div>

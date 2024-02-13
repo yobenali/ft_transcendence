@@ -10,7 +10,7 @@ import Navbar from './Navbar';
 import * as Icons from '@radix-ui/react-icons';
 import axios from 'axios';
 import IMG from './assets/mcharouh.jpg'
-
+import toast, { Toaster } from 'react-hot-toast';
 
 
 function App (){
@@ -31,8 +31,8 @@ function App (){
     check()
   },[isLogged]);
   return (
-    
     <Router>
+      <Toaster/>
       {isLogged && <Navbar />} 
       <Routes>
         <Route path="/" element={isLogged?<Navigate to='/home' replace/> : <Login isLogged={isLogged} setIsLogged={setIsLogged} />} />
