@@ -1,10 +1,10 @@
-// Profile.js
-
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
-import PlaceHolder from "./assets/mcharouh.jpg";
 import "./Profile.css";
+import History from './History';
+import Statistics from './Statistics';
+
 
 const Profile = () => {
   const [user, setUser] = useState<null | User>(null);
@@ -38,7 +38,6 @@ const Profile = () => {
       setUser(location.state.user);
     }
     console.log(location.state?.user);
-    
   }, []);
 
   const [friendRequestSent, setFriendRequestSent] = useState(false);
@@ -110,54 +109,8 @@ const Profile = () => {
           )}
         </div>
       )}  
-      <div className="History">
-        <header className="_History">HISTORY</header>
-        <div className="playerVsPlayer">
-          <img
-            className="PLeft"
-            src={user ? user.image : ""}
-            alt="msg"
-            style={{ width: "50px" }}
-          />
-          <span className="Score">VS</span>
-          <img
-            className="PRight"
-            src={PlaceHolder}
-            alt="msg"
-            style={{ width: "50px" }}
-          />
-        </div>
-        <div className="playerVsPlayer">
-          <img
-            className="PLeft"
-            src={user ? user.image : ""}
-            alt="msg"
-            style={{ width: "50px" }}
-          />
-          <span className="Score">VS</span>
-          <img
-            className="PRight"
-            src={PlaceHolder}
-            alt="msg"
-            style={{width: "50px"}}
-          />
-        </div>
-      </div>
-      <div className="LeaderBoard">
-        <header className="_LeaderBoard">LeaderBoard</header>
-        <ul className="leader">
-          <li className="userlist">
-            <img
-              src={user ? user.image : ""}
-              alt="msg"
-              style={{width: "50px", borderRadius: "50px"}}
-            />
-            {user ? user.name : ""}
-          </li>
-          <li className="userlist">ONE</li>
-          <li className="userlist">ONE</li>
-        </ul>
-      </div>
+      <History user={user} />
+      <Statistics user={user} />
     </div>
   );
 };

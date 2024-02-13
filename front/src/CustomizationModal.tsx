@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import './CustomizationModal.css'; // Import CSS file for styling
+import './CustomizationModal.css';
 
 interface CustomizationModalProps {
-  onClose: () => void; // Function to close the modal
+  onClose: () => void;
 }
 
 const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
@@ -19,7 +19,7 @@ const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
       setSelectedPaddleColor(savedOptions.paddleColor);
       setSelectedBackground(savedOptions.backgrounds);
     }
-  }, []); // Empty dependency array to run this effect only once, when the component mounts
+  }, []);
 
   const handleBallColorChange = (color: string) => {
     setSelectedBallColor(color);

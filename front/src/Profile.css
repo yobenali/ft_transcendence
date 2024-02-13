@@ -3,7 +3,7 @@
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  margin: 10px;
+  margin-left: 7vw;
   width: 90vw;
 }
 
@@ -52,7 +52,7 @@
 }
 
 .overview,.playerVsPlayer,
-.History, .LeaderBoard, .userlist{
+.History, .Statistics, .userlist{
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -139,7 +139,7 @@
 }
 
 
-.History, .LeaderBoard {
+.History, .Statistics {
   display: flex;
   width: 45%;
   max-height: 80vh;
@@ -182,7 +182,7 @@
   text-align: center;
 }
 
-._History, ._LeaderBoard {
+._History, ._Statistics {
   display: flex;
   width: 80%;
   font-weight: bolder;
@@ -199,7 +199,6 @@
 }
 
 .userlist{
-  /* flex-wrap: nowrap; */
   margin-top: 1%;
 }
 
