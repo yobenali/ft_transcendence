@@ -140,12 +140,9 @@ function FirstPop({ close }: PopupProps){
     return (
         <div className="FirstLogBg">
           <div className="FL-Container">
-            <pre> WELCOME {User?.username} !!
-            3MR ya wld ladina
-            </pre>
-            <button className="Log_exit" onClick={() => close()}>
-  <img src={exitBtn} alt="" className="Log_exit" />
-</button>
+            <div className="Log_exit" onClick={() => close()}>
+            <img src={exitBtn} alt="" className="Log_exit" />
+            </div>
             <div className="User_Img_Container">
               <input
                 type="file"

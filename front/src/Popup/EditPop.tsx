@@ -1,33 +1,48 @@
-import React, { ChangeEvent, useState } from "react";
+import React, { ChangeEvent, useEffect, useState } from "react";
 import './EditPop.css';
 import exitBtn from '../Buttons/exitBtn.png';
 import axios from "axios";
 import {FaceIcon} from '@radix-ui/react-icons';
 // import GroupImg from '../assets/profilePic.jpg';
 
-function ListPop({ ClosePop }) {
+function ListPop({ ClosePop, SelectedGroup}) {
   const [isPrv, setisPrv] = useState(false);
   const [isPublic, setisPublic] = useState(false);
   const [isProtected, setisProtected] = useState(false);
   const [groupName, setGroupName] = useState("");
   const [image, setImage] = useState<FormData>();
   const [GroupPass, setGroupPass] = useState("");
+  const [groupInfo, setGroupInfo] = useState(null);
+  const [groupType, setGroupType] = useState("");
+  const [updatedGroupType, setUpdatedGroupType] = useState("");
 
   const handleCheckBoxChange = () => {
     setisPrv((prev) => !prev);
   };
 
-
-  const fetchGroup = () => {
-    axios.get('http://localhost:3003/chat/group', { withCredentials: true })
-      .then((response) => {
-        console.log(response);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+  const fetchGroupInfo = () => {
+    axios.get('http://localhost:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
+    .then((res) => {
+        setGroupInfo(res.data);
+        fetchGroupType(res.data);
+    })
+    .catch(error => {
+        console.error("Error fetching group info:", error);
+    });
   }
 
+  const fetchGroupType = (groupData) => {
+    if (groupData.type === "PRIVATE")
+        setGroupType("private");
+    else if (groupData.type === "PROTECTED")
+        setGroupType("protected");
+    else if (groupData.type === "PUBLIC")
+        setGroupType("public");
+  }
+
+  useEffect(() => {
+    fetchGroupInfo();
+  }, [SelectedGroup]);
 
   const handleGImage = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -39,77 +54,77 @@ function ListPop({ ClosePop }) {
     }
   };
 
-  const HandleGroupCreation = () => {
-    axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, code:GroupPass}, { withCredentials: true })
-      .then((response) => {
-        console.log(response);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-      
-      if (image) {
-        axios.post('http://localhost:3003/chat/updateGrpImg', image, { withCredentials: true }).then((rsp) => {
-          console.log(rsp);
-        });
-      }
+  const HandleGroupEdit = (e: React.MouseEvent<HTMLButtonElement>) => {
+    handleGstate(e);
   };
-  const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
-    const selectedValue = e.target.value;
-    if (selectedValue === "private") {
-      setisPrv(true);
-      setisPublic(false);
-      setisProtected(false);
-    } else if (selectedValue === "protected") {
-      setisProtected(true);
-      setisPublic(false);
-      setisPrv(false);
+
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setUpdatedGroupType(e.target.value);
+    console.log("updatedGroupType : ",updatedGroupType);
+    // Update UI based on the selected option
+    if (updatedGroupType === "protected") {
+        setisProtected(true);
     } else {
-      setisPublic(true);
-      setisProtected(false);
-      setisPrv(false);
+        setisProtected(false);
+    }
+};
+
+const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
+    if (updatedGroupType === "public" && groupType === "private") {
+      //remove password
+      console.log(SelectedGroup.id);
+      axios.post('http://localhost:3003/chat/remove_password', {groupName:SelectedGroup.id}, {withCredentials:true}).then((rsp) => {
+        console.log("Current status : ",rsp);
+      });
+    }
+    if (updatedGroupType === "private" && groupType === "public") {
+      //give link
+    }
+    console.log("updatedGroupType : ",updatedGroupType);
+    console.log("groupType : ",groupType);
+    if (updatedGroupType === "protected" && groupType === "public" || updatedGroupType === "protected" && groupType === "private" || updatedGroupType === "protected" && groupType === "public") {
+      console.log("Current status : ",SelectedGroup.id, GroupPass);
+      axios.post('http://localhost:3003/chat/change_password', {grpName:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
+        console.log("Current status : ",rsp);
+      });
+    
+      //add password
     }
   };
   
   return (
     <div className="CreateBg">
-      <div className="CreateContainer">
-        <div className="exitBtn" onClick={() => { ClosePop(false) }}>
-          <img src={exitBtn} alt="exitBtn" className="exitBtn" />
+        <div className="CreateContainer">
+            <div className="exitBtn" onClick={() => { ClosePop(false) }}>
+                <img src={exitBtn} alt="exitBtn" className="exitBtn" />
+            </div>
+            <div className="GroupImgContainer" style={{width: "50px"}}>
+                <input
+                    type="file"
+                    id="GroupImgInput"
+                    className="GroupImg"
+                    style={{ display: "none" }}
+                    accept="image/*"
+                    onChange={handleGImage}
+                />
+                <label htmlFor="GroupImgInput" className="GroupImgContainer">
+                    <i className="GroupImg"></i>
+                </label>
+            </div>
+            <input required type="text" placeholder="Edit group name" className="GroupName" onChange={(e) => setGroupName(e.target.value)} />
+            <select className="G_State" value={groupType} onChange={handleSelectChange} name="Mode" id="">
+                <option value="default" disabled>Select Group Type</option>
+                <option value="public">Public</option>
+                <option value="private">Private</option>
+                <option value="protected">Protected</option>
+            </select>
+            {isProtected && (
+                <input required type="password" placeholder="Set your Group password" className="GroupPass" onChange={(e) => setGroupPass(e.target.value)} />
+            )}
+            <button className="Create-Confirm" onClick={HandleGroupEdit}>Edit Group</button>
         </div>
-        {/* <div className="_CreateGroup"> */}
-        <div className="GroupImgContainer" style={{width: "50px"}}>
-        <input
-          type="file"
-          id="GroupImgInput"
-          className="GroupImg"
-          style={{ display: "none" }}
-          accept="image/*"
-          onChange={handleGImage}
-        />
-        <label htmlFor="GroupImgInput" className="GroupImgContainer">
-          <i className="GroupImg"></i>
-        </label>
-      </div>
-          <input required type="text" placeholder="Edit group name" className="GroupName" onChange={(e) => setGroupName(e.target.value)} />
-          <select className="G_State" onChange={handleGstate} name="Mode" id="">
-            <option value="default" disabled>Select Group Type</option>
-            <option value="public">Public</option>
-            <option value="private">Private</option>
-            <option value="protected">Protected</option>
-          </select>
-          {/* <label className="checkbox-label">
-            <input type="checkbox" style={{ display: "none" }} onChange={handleCheckBoxChange} />
-            <i className={`fa ${isPrv ? 'fa-lock' : 'fa-lock-open'} fa-lg`} id="toggleIcon"></i>
-          </label> */}
-          {isProtected && (
-            <input required type="password" placeholder="Set your Group password" className="GroupPass" onChange={(e) => setGroupPass(e.target.value)} />
-          )}
-          <button className="Create-Confirm" onClick={() => { HandleGroupCreation(); ClosePop(false); }}>Edit Group</button>
-        </div>
-      {/* </div> */}
     </div>
-  );
+);
 }
 
 export default ListPop;
