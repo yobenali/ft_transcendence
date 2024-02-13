@@ -18,7 +18,6 @@ export class BlockController {
         console.log(blocked)
         return blocked
     }
-                
     @Post('block')
     @UseGuards(AtGuard)
     async blockUser(@GetUser() me, @Body() body){
