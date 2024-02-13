@@ -574,4 +574,16 @@ export class ChatService {
         else
             return room.members
     }
+    async isUserMuted(userId: number, room: string){
+        let isMuted = false
+        const grp = await this.prisma.mutedGrp.findFirst({
+            where: {
+                grpName: room,
+                mutedID: userId
+            }
+        })
+        if (grp && grp.muteEnd > new Date())
+            isMuted = true
+        return isMuted
+    }
 }

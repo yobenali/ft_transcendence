@@ -11,6 +11,14 @@ export class ChatController {
         private chat: ChatService
     ){}
     //should get muted muteTime(minutes) in body 
+    
+    @UseGuards(AtGuard)
+    @Post('isMuted')
+    async isMuted(@GetUser() me, @Body() body){
+      let user = me.id
+      return await this.chat.isUserMuted(user, body.room)
+    }
+
     @Post('mute')
     @UseGuards(AtGuard)
     async muteUser(@GetUser() me, @Body() body){

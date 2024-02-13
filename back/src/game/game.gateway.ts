@@ -1,4 +1,5 @@
 import { ConnectedSocket, MessageBody, OnGatewayConnection, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
+import { match } from 'assert';
 import { resolve } from 'path';
 import { Server, Socket } from 'socket.io';
 import { ChatService } from 'src/chat/chat.service';
@@ -9,6 +10,13 @@ type Game={
   P2ID: number
   P1score: number 
   P2score: number
+  play1Y: number
+  play2Y: number
+  ballX: number
+  ballY: number
+  moveXball: number
+  moveYball: number
+  date?: Date
 }
 type Customs={
   matchId: number
@@ -34,7 +42,7 @@ export class GameGateway implements OnGatewayConnection{
   private moveXball = 1
   private moveYball = 1
   private Players: string[] = []
-  private ballSpeed: number = 2;
+  private ballSpeed: number = 1;
   private connected: Map<number, Socket> = new Map();
   private queue: Set<number> = new Set();
   private Game: Set<Game> = new Set();
@@ -60,7 +68,7 @@ export class GameGateway implements OnGatewayConnection{
     let t: Game
     this.Game.forEach((value)=>{
       
-      console.log("m "+{value}.value)
+      // console.log("m ", value)
       if( value.P1ID === userID || value.P2ID === userID){
           t = value
         }
@@ -79,7 +87,69 @@ export class GameGateway implements OnGatewayConnection{
     return find
   }
 
-    @SubscribeMessage('game')
+  initMatch(match: Game){
+    match.ballX = this.ballX
+    match.ballY = this.ballY
+  }
+
+
+  @SubscribeMessage('Update')
+  async handleUpdate(@ConnectedSocket() socket:Socket, @MessageBody() msg){
+    let userId = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
+    let match: Game = this.getMatch(userId)
+    if (match.P1ID === undefined || match.P2ID === undefined)
+      return
+    if (match.date <= new Date())
+    {
+      this.quitGame(socket)
+    }
+    match.ballX += match.moveXball*this.ballSpeed
+    match.ballY += match.moveYball*this.ballSpeed
+    if (match.ballY >= 720-25){
+        match.moveYball = -1
+      }else if (match.ballY <= 25)
+        match.moveYball = 1
+      if (match.ballX-14 >= 1480){
+        this.initMatch(match)
+        match.P1score += 1
+        this.server.to([this.connected.get(match.P1ID).id,this.connected.get(match.P2ID).id]).emit(
+          'UpdateScore', {'P1score': match.P1score,
+                          'P2score': match.P2score})
+      }
+      else if (match.ballX+14 < -400){
+        this.initMatch(match)
+        match.P2score += 1
+        this.server.to([this.connected.get(match.P1ID).id,this.connected.get(match.P2ID).id]).emit(
+          'UpdateScore', {'P1score': match.P1score,
+                          'P2score': match.P2score})
+      }
+      if (match.ballX - 14 == 35 && match.ballY <= match.play1Y+100 && match.ballY >= match.play1Y-100 ){
+        match.moveXball = 1
+      }else if (match.ballX+14 == 1080-35 && match.ballY >= match.play2Y-100 && match.ballY < match.play2Y+100){
+        match.moveXball = -1
+      }
+      if (match.ballX-14 >= 1080 || match.ballX+14 < 0){
+          this.server.to([this.connected.get(match.P1ID).id,
+          this.connected.get(match.P2ID).id
+        ]).emit("Players", {
+          'Player1Y': match.play1Y,
+          'Player2Y': match.play2Y,
+          "ballX": this.ballX,
+          "ballY": this.ballY})
+      }
+      else{
+        this.server.to([this.connected.get(match.P1ID).id,
+          this.connected.get(match.P2ID).id
+        ]).emit("Players", {
+          'Player1Y': match.play1Y,
+          'Player2Y': match.play2Y,
+          "ballX": match.ballX,
+          "ballY": match.ballY})
+      }
+      
+  }
+
+  @SubscribeMessage('game')
   async mmm(@ConnectedSocket() socket: Socket, @MessageBody() msg){
     let cookie = socket.handshake.headers.cookie
     if (cookie){
@@ -138,7 +208,7 @@ export class GameGateway implements OnGatewayConnection{
     if (cookie){
       let userId = this.chat.getUserFromSocket(cookie)
       let match:Game = this.getMatch(userId)
-      if (match === undefined)
+      if (match.P1ID === undefined || match.P2ID === undefined)
         return 
       let customs = this.customs.get(match.matchId)
       if (customs !== undefined && customs.P1BallColor !== undefined 
@@ -146,19 +216,24 @@ export class GameGateway implements OnGatewayConnection{
           console.log('ur customs: '+customs.P1BallColor+' '+customs.P2BallColor)
           let P1 = this.connected.get(match.P1ID).id
           let P2 = this.connected.get(match.P2ID)
-          this.server.to(this.connected.get(match.P1ID).id)
-          .emit('getCustoms',
-                 {'ballColor': customs.P1BallColor,
-                  "P1paddleColor": customs.P1PaddleColor,
-                  "P2PaddleColor": customs.P2PaddleColor,
-                  "map": customs.P1map})
-          this.server.to(this.connected.get(match.P2ID).id)
-          .emit('getCustoms', {
+          if (userId === match.P1ID){
+
+            this.server.to(this.connected.get(match.P1ID).id)
+            .emit('getCustoms',
+            {'ballColor': customs.P1BallColor,
+            "P1PaddleColor": customs.P1PaddleColor,
+            "P2PaddleColor": customs.P2PaddleColor,
+            "map": customs.P1map})
+          }else if (userId === match.P2ID){
+
+            this.server.to(this.connected.get(match.P2ID).id)
+            .emit('getCustoms', {
               'ballColor': customs.P2BallColor,
-              "P1paddleColor": customs.P1PaddleColor,
-              "P2paddleColor": customs.P2PaddleColor,
+              "P1PaddleColor": customs.P1PaddleColor,
+              "P2PaddleColor": customs.P2PaddleColor,
               "map": customs.P2map
-          })
+            })
+          }
         }
     }
   }
@@ -211,17 +286,43 @@ export class GameGateway implements OnGatewayConnection{
         let customs = this.customs.get(match.matchId)
         if (customs !== undefined && customs.P1BallColor !== undefined 
           && customs.P2BallColor !== undefined){
+            // match
             console.log('ur customs: '+customs.P1BallColor+' '+customs.P2BallColor)
             let P1 = this.connected.get(match.P1ID).id
             let P2 = this.connected.get(match.P2ID)
-            this.server.to([this.connected.get(match.P1ID).id,
-              this.connected.get(match.P2ID).id
-            ]).emit('getCustoms', customs)
+            this.server.to(this.connected.get(match.P1ID).id)
+            .emit('getCustoms',
+                   {'ballColor': customs.P1BallColor,
+                    "P1PaddleColor": customs.P1PaddleColor,
+                    "P2PaddleColor": customs.P2PaddleColor,
+                    "map": customs.P1map})
+            this.server.to(this.connected.get(match.P2ID).id)
+            .emit('getCustoms', {
+                'ballColor': customs.P2BallColor,
+                "P1PaddleColor": customs.P1PaddleColor,
+                "P2PaddleColor": customs.P2PaddleColor,
+                "map": customs.P2map
+            })
+            match.date = new Date(Date.now()+ 60*1000)
+            console.log('==', match.date)
           }
-          
         }
   }
 
+  @SubscribeMessage("getTime")
+  async getMatchTime(@ConnectedSocket() client: Socket){
+    let cookie = client.handshake.headers.cookie
+    if (cookie){
+      let userId = this.chat.getUserFromSocket(cookie)
+      let Game : Game = this.getMatch(userId)
+      if (Game.P1ID === undefined || Game.P2ID === undefined)
+        return
+      this.server.to([this.connected.get(Game.P1ID).id,
+        this.connected.get(Game.P2ID).id
+      ]).emit('getTime', Game.date)
+      console.log('======')
+    }
+  }
 
   @SubscribeMessage("quitGame")
   async quitGame(@ConnectedSocket() client: Socket){
@@ -229,7 +330,7 @@ export class GameGateway implements OnGatewayConnection{
     this.Game.forEach((value)=>{
       if (userId === value.P1ID || userId === value.P2ID){
         this.server.to([this.connected.get(value.P1ID).id,
-          this.connected.get(value.P2ID).id]).emit('game', false)
+          this.connected.get(value.P2ID).id]).emit('isgame', false)
           //ADD MATCH DATA AND STUFF...
           this.customs.delete(value.matchId)
         this.Game.delete(value)
@@ -242,7 +343,7 @@ export class GameGateway implements OnGatewayConnection{
     let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
     let find: boolean = false
     this.Game.forEach((value)=>{
-      if (userId === value.P1ID || value.P2ID)
+      if (userId === value.P1ID || userId === value.P2ID)
         find = true
     })
     this.server.to(client.id).emit('isgame', find)
@@ -255,17 +356,24 @@ export class GameGateway implements OnGatewayConnection{
         this.queue.add(userId)
       if (this.queue.size >= 2 && !this.isUserGame(userId)){
         let Players = Array.from(this.queue.keys())
+        this.queue.delete(Players[0])
+        this.queue.delete(Players[1])
         let game: Game = {
           matchId : this.Game.size,
           P1ID: Players[0],
           P2ID: Players[1],
           P1score: 0,
-          P2score: 0
+          P2score: 0,
+          ballX: this.ballX,
+          ballY: this.ballY,
+          play1Y: this.play1Y,
+          play2Y: this.play2Y,
+          moveXball: this.moveXball,
+          moveYball: this.moveYball
         }
         this.Game.add(game)
+
         await new Promise(resolve =>setTimeout(resolve, 2000))
-        this.queue.delete(game.P1ID)
-        this.queue.delete(game.P2ID)
         this.server.to([this.connected.get(game.P1ID).id,
               this.connected.get(game.P2ID).id]).emit('isgame', true)
       }
@@ -280,51 +388,23 @@ export class GameGateway implements OnGatewayConnection{
     })  
   }
 
-  @SubscribeMessage('Update')
-  async handleUpdate(@ConnectedSocket() socket:Socket, @MessageBody() msg){
-    this.ballX += this.moveXball*this.ballSpeed
-    this.ballY += this.moveYball*this.ballSpeed
-    if (this.ballY >= 720-25){
-        this.moveYball = -1
-      }else if (this.ballY <= 25)
-      this.moveYball = 1
-      if (this.ballX-14 >= 1080){
-        this.p1Score += 1
-        this.server.to([this.Players[0], this.Players[1]]).emit('UpdateScore', {"P1score": this.p1Score,
-      'P2score': this.p2Score})
-        this.moveXball = -1
-      }
-      else if (this.ballX+14 < 0){
-        this.p2Score += 1
-        this.server.to([this.Players[0], this.Players[1]]).emit('UpdateScore', {'P1score': this.p1Score,
-          'P2score' : this.p2Score
-        })
-        this.moveXball = 1
-      }
-      if (this.ballX - 14<  35 && this.ballY <= this.play1Y+100 && this.ballY >= this.play1Y-100 ){
-        this.moveXball = 1
-      }else if (this.ballX+14 >= 1080-35 && this.ballY >= this.play2Y-100 && this.ballY < this.play2Y+100){
-        this.moveXball = -1
-      }
-    this.server.to(socket.id).emit("Players", {
-      'Player1Y': this.play1Y,
-      'Player2Y': this.play2Y,
-      "ballX": this.ballX,
-      "ballY": this.ballY})
-      
-  }
   @SubscribeMessage('UpdatePlayersY')
   async updatePlayers(@ConnectedSocket() playerSocket: Socket, @MessageBody() msg){
-    if (playerSocket.id === this.Players[0]){
-      if (msg === 'moveUp')
-        this.play1Y -= 10
-      else if (msg === 'moveDown')
-        this.play1Y += 10
-    }else if (playerSocket.id === this.Players[1]){
-      if (msg === 'moveUp')
-        this.play2Y -= 10
-      else if (msg == 'moveDown')
-        this.play2Y += 10
+    let cookie = playerSocket.handshake.headers.cookie
+    let userID = this.chat.getUserFromSocket(cookie)
+    let match: Game = this.getMatch(userID)
+    if (match.P1ID !== undefined && match.P2ID!==undefined){
+      if (playerSocket.id === this.connected.get(match.P1ID).id){
+        if (msg === 'moveUp' && match.play1Y-100 > 10)
+        match.play1Y -= 10
+        else if (msg === 'moveDown' && match.play1Y+100 < 730)
+        match.play1Y += 10
+      }else if (playerSocket.id === this.connected.get(match.P2ID).id){
+        if (msg === 'moveUp' && match.play2Y - 100 > 10)
+        match.play2Y -= 10
+        else if (msg == 'moveDown' && match.play2Y +100 < 730)
+        match.play2Y += 10
+      }
     }
   }
 
