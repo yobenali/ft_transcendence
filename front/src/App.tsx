@@ -22,35 +22,21 @@ function App (){
     const m = axios.get("http://localhost:3003/auth/check", {withCredentials: true})
     m.then((rsp)=>{
       const d = rsp.data
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
+
       // if (rsp.status === 200)
       // console.log(d)
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
+
       if (d.status === 404)
         setIsLogged(false)
       console.log(d)
->>>>>>> Stashed changes
     })
    }
   useEffect(()=> {
     check()
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
+
+
     localStorage.setItem('Logged', isLogged)
     console.log('==', isLogged);
->>>>>>> Stashed changes
   },[isLogged]);
   return (
     <Router>

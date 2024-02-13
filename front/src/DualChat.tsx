@@ -76,6 +76,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         }
         getCurrentUser();
         console.log(currUser.id)
+        isMuted();
     }, []);
 
     const handleListMsg = () => {
@@ -89,6 +90,12 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
                 console.error("Error fetching messages:", error);
             });
     };
+
+    const isMuted = () => {
+        axios.post('http://localhost:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
+            console.log("IS mute? : ", res.data);
+        });
+    }
 
     return (
         <div className="Chat_Container">
