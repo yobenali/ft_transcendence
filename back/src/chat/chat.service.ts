@@ -586,4 +586,23 @@ export class ChatService {
             isMuted = true
         return isMuted
     }
+
+    async addUserToGrp(userId: number, room: string){
+        // const grp = this.prisma.channel.findFirst({
+        //     where:{
+        //         id: room,
+        //         type: ''
+        //     }
+        // })
+        await this.prisma.channel.update({
+            where:{
+                id: room
+            },data:{
+                members: {
+                    connect: [{id: userId}]
+                }
+            }
+        })
+    }
 }
+

@@ -56,6 +56,7 @@ export class BlockService {
         }
     }
 
+    
     async unblockUser(myId: number, blockedId: number){
         const blocked = await this.prisma.block.findFirst({
             where:{

@@ -107,6 +107,11 @@ async getIs1stLog(userID: number){
     })
     if (!find)
         return 'cant find corresponding user'
-    const delted = await this 
+    const deleted = await this.prisma.user.deleteMany({
+        where:{
+            id: userId,
+            
+        }
+    })
  }
 }
