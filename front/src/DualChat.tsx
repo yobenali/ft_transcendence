@@ -75,13 +75,14 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
             handleListMsg();
         }
         getCurrentUser();
-        console.log(currUser.id)
+        console.log("Selected User : ", SelectedUser)
         isMuted();
-    }, []);
+    }, [SelectedUser]);
 
     const handleListMsg = () => {
         axios.get('http://localhost:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
             .then((res) => {
+                console.log("DATA")
                 console.log(res.data);
                 setNewMsg(''); // Reset the newMsg state when fetching messages
                 setMsg(Array.isArray(res.data) ? res.data : []); // Ensure messages is always an array

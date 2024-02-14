@@ -28,7 +28,7 @@ interface User{
 
 interface Msg{
   login: string,
-  sendID: number,
+  sendID: string,
   roomName: string
   reveiveID: number,
   msg: string
@@ -49,6 +49,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
 
     const navigate = useNavigate();
     const [selects, setSelects] = useState('');
+    const [blocked_list, setBlockList] = useState([]);
     const [list, setList] = useState<boolean>(false);
     const [add, setAdd] = useState<boolean>(false);
     const [edit, setEdit] = useState<boolean>(false);
@@ -69,25 +70,31 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
   }
 
     useEffect(() => {
-      if (selectedGroup)
-        handleListMsg();
+
+      // if (selectedGroup)
+      handleListMsg();
       // console.log("Selected Group in GroupChat", selectedGroup?.admins.);
       getCurrentUser();
+      fetchBlockedUsers();
       isMuted();
-    },[selectedGroup]);
+    },[]);
     
     const handleListMsg = () => {
-      axios.get('http://localhost:3003/chat/' + selectedGroup?.id, { withCredentials: true })
+      if (selectedGroup) {
+        axios.get('http://localhost:3003/chat/' + selectedGroup.id, { withCredentials: true })
           .then((res) => {
-              // console.log(res.data);
-              setNewMsg(''); // Reset the newMsg state when fetching messages
-              setMsg(Array.isArray(res.data) ? res.data : []); // Ensure messages is always an array
+            console.log("Messages response:", res.data);
+            setNewMsg(''); // Reset the newMsg state when fetching messages
+            setMsg(Array.isArray(res.data) ? res.data : []); // Ensure messages is always an array
           })
           .catch((error) => {
-              console.error("Error fetching messages:", error);
+            console.error("Error fetching messages:", error);
           });
-  };
-
+      } else {
+        console.log("No selected group to fetch messages for.");
+      }
+    };
+    
     useEffect(() => {
       console.log("Curruser id : ", currUser?.id);
       console.log("selectedgroup owner id : ", selectedGroup?.ownerId);
@@ -121,48 +128,64 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
         event.target.value = "Default";
       };
 
-      const isMuted = () => {
-        axios.post('http://localhost:3003/chat/isMuted', { room: selectedGroup?.id }, { withCredentials: true }).then((res) => {
-          setIsMute(res.data);
-          if (ismute == true)
-              toast.error("You are muted in this group for some time. You can't send messages.");
-          console.log("IS mdute? : ", ismute);
-      });
-    }
+      const fetchBlockedUsers = () => {
+        axios.get("http://localhost:3003/user/blocked_list", { withCredentials: true })
+            .then((resp) => {
+                console.log("resp: ", resp.data);
+                setBlockList(resp.data);
+              })
+              .catch(error => {
+                console.error("Error fetching blocked users:", error);
+              });
+            }
+            
+            const isMuted = () => {
+              axios.post('http://localhost:3003/chat/isMuted', { room: selectedGroup?.id }, { withCredentials: true }).then((res) => {
+                setIsMute(res.data);
+                if (ismute == true)
+                toast.error("You are muted in this group for some time. You can't send messages.");
+              // console.log("IS mdute? : ", ismute);
+            });
+          }
+          const blocked_ids = blocked_list.map(user => user.id);
+
+          // Filter messages based on blocked_ids
+          const filteredMessages = messages.filter(msg => !blocked_ids.includes(parseInt(msg.sendID)));
+
 
     return (
       <>
-      <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
-      <div className="GroupChat_Container">
+        <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
+        <div className="GroupChat_Container">
           <div className="Group_Header">
-              <img className='SelectedGroupImage' src={selectedGroup?.image} alt="img" />
-              <span className='SelectedGroupName'>{selectedGroup.id}</span>
-          <div className="GroupOptContainer">
-            <div className="GroupCustomSelect">
-            <select defaultValue={"Default"} className="GroupOpt" onChange={handleSelectChange}>
-              <option value="Default" disabled>Select an option</option>
-              <option value="leave" className="leave">Leave group</option>
-              <option value="list" className="list">List users</option>
-              {/* Check if user is admin/owner */}
-              {currUser && (currUser.id === selectedGroup?.ownerId || selectedGroup?.admins.map(admin => admin.id).includes(currUser.id)) && (
-                  <>
+            <img className='SelectedGroupImage' src={selectedGroup?.image} alt="img" />
+            <span className='SelectedGroupName'>{selectedGroup.id}</span>
+            <div className="GroupOptContainer">
+              <div className="GroupCustomSelect">
+                <select defaultValue={"Default"} className="GroupOpt" onChange={handleSelectChange}>
+                  <option value="Default" disabled>Select an option</option>
+                  <option value="leave" className="leave">Leave group</option>
+                  <option value="list" className="list">List users</option>
+                  {/* Check if user is admin/owner */}
+                  {currUser && (currUser.id === selectedGroup?.ownerId || selectedGroup?.admins.map(admin => admin.id).includes(currUser.id)) && (
+                    <>
                       <option value="add" className="add">Add user</option>
                       <option value="edit" className="edit">Edit Group</option>
-                  </>
-              )}
-              {/* <option value="list" className="list">list users</option> */}
-            </select>
+                    </>
+                  )}
+                  {/* <option value="list" className="list">list users</option> */}
+                </select>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="G_Msgs">
-              {messages && Array.isArray(messages) && messages.map((value, index) => (
-                  <div className={'G_bubbleContainer' + (currUser?.id == value.sendID ? ' right' : ' left')} key={index}>
-                      <div className={'G_bubble' + (currUser?.id == value.sendID ? ' rightBubble' : ' leftBubble')}>
-                          {value.msg}
-                      </div>
-                  </div>
-              ))}
+          <div className="G_Msgs">
+            {filteredMessages && Array.isArray(filteredMessages) && filteredMessages.map((value, index) => (
+              <div className={'G_bubbleContainer' + (currUser?.id == value.sendID ? ' right' : ' left')} key={index}>
+                <div className={'G_bubble' + (currUser?.id == value.sendID ? ' rightBubble' : ' leftBubble')}>
+                  {value.msg}
+                </div>
+              </div>
+            ))}
           </div>
           {!ismute && (
             <div className='G_Com'>
@@ -175,9 +198,11 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
                 }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
-                    sendMessage();}}}
+                    sendMessage();
+                  }
+                }}
               />
-      
+    
               <button className="G_Send" onClick={sendMessage}>
                 <i className="fa-solid fa-paper-plane"></i>
               </button>
@@ -187,8 +212,9 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
           {add && <AddPop ClosePop={setAdd} SelectedGroup={selectedGroup} />}
           {edit && <EditPop ClosePop={setEdit} SelectedGroup={selectedGroup} />}
         </div>
-        </>
+      </>
     );
+    
     
 };
 

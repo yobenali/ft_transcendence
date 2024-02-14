@@ -10,6 +10,7 @@ import { join } from 'path';
 import JoinPOP from './Popup/JoinPop';
 import ChatView from './ChatView';
 import CreatePop from './Popup/CreatePop';
+import ListBlock from './Popup/ListBlock';
 import ChatPlaceHolder from './ChatPlaceHolder';
 import './Chat.css'
 import { SocketAddress } from 'net';
@@ -53,6 +54,7 @@ const Chat = () => {
     
     const[JoinBool, setJoinBool] = useState(false);
     const[CreateBool, setCreateBool] = useState(false);
+    const[BlockBool, setBlockBool] = useState(false);
     
     
     const sendMessage = () => {
@@ -132,7 +134,7 @@ const Chat = () => {
   
   //TODO:Instead of using Name, let's use login for optimal resizability.
   return (
-   <Context.Provider value={[JoinBool, setJoinBool, CreateBool, setCreateBool, messages]}>
+<Context.Provider value={[JoinBool, setJoinBool, CreateBool, setCreateBool, BlockBool, setBlockBool, messages]}>
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div className='ChatCont'>
       {(SelectedUser || selectedGroup) ? (
@@ -160,6 +162,7 @@ const Chat = () => {
       </div>
       {JoinBool && <JoinPOP ClosePop={setJoinBool} />}
       {CreateBool && <CreatePop ClosePop={setCreateBool}/>}
+      {BlockBool && <ListBlock ClosePop={setBlockBool} />}
     </div>
   </Context.Provider> 
   )

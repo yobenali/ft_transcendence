@@ -36,7 +36,7 @@ interface ListContainerProps {
 
 
 const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupClick, setMsg }: ListContainerProps) => {
-  const [JoinBool, setJoinBool, CreateBool, setCreateBool] = useContext(Context);
+  const [JoinBool, setJoinBool, CreateBool, setCreateBool, BlockBool, setBlockBool, messages] = useContext(Context);
   const [activeFriend, setActiveFriend] = useState<string | null>(null);
   const [activeGroup, setActiveGroup] = useState<string | null>(null);
   // const [Messages, setmessages] = useState<Msg[] | null> (null);
@@ -111,6 +111,9 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
             <i className="fas fa-plus"></i>
           </button>
         </div>
+        <button className='ListBlock' onClick={() => { setBlockBool(true); }}>
+              <i className="fas fa-ban"></i>
+          </button>
       </div>
     </div>
   );
