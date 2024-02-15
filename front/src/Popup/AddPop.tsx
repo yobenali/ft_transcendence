@@ -18,21 +18,23 @@ function AddPop ({ ClosePop, SelectedGroup }) {
         });
     }
 
-const sendInvite = (e) => {
-    setUserID(e.target.value);
-    console.log(userID)
-    console.log(SelectedGroup)
-    axios.post('http://localhost:3003/chat/addUser', { userID:userID, room:SelectedGroup.id }, { withCredentials: true })
-    .then((res) => {
-        if (res.data === "Not group owner") {
-            alert("You are not the owner of this group");
-        }
-        else if (res.data === "CAN\'T ADD USER TO ADMIN") {
-            alert('CAN\'T ADD USER TO ADMIN');
-        }
-        console.log(res);
-    })
-}
+    const sendInvite = (e) => {
+        const selectedUserID = e.target.value;
+        setUserID(selectedUserID);
+        console.log(selectedUserID); // Log the selectedUserID instead of userID
+
+        console.log(SelectedGroup);
+        axios.post('http://localhost:3003/chat/addUser', { userID: selectedUserID, room: SelectedGroup.id }, { withCredentials: true })
+        .then((res) => {
+            if (res.data === "Not group owner") {
+                alert("You are not the owner of this group");
+            }
+            else if (res.data === "CAN\'T ADD USER TO ADMIN") {
+                alert('CAN\'T ADD USER TO ADMIN');
+            }
+            console.log(res);
+        })
+    }
 
     useEffect(() => {
         GetFriends();
