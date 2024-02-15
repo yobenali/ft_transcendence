@@ -77,7 +77,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
       getCurrentUser();
       fetchBlockedUsers();
       isMuted();
-    },[]);
+    },[selectedGroup]);
     
     const handleListMsg = () => {
       if (selectedGroup) {
