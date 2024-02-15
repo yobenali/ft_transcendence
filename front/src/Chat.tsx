@@ -91,7 +91,7 @@ const Chat = () => {
       axios.get("http://localhost:3003/chat/groups", { withCredentials: true })
         .then((response) => {
           setGroups(response.data);
-          // console.log(response);
+          console.log("Groups : ",response.data);
         })
         .catch((error) => {
           console.error("Error fetching groups:", error);

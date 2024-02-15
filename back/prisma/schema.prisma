@@ -51,20 +51,19 @@ model User {
 }
 
 model Match {
-  gameID   Int    @id
+  gameID   Int    @id @default(autoincrement())
   P1       User   @relation(fields: [P1ID], references: [id])
   P2       User   @relation("opponent", fields: [P2ID], references: [id])
   P1ID     Int
   P2ID     Int
-  duration Int
-  Score    String
-  WinnerID Int
+  P1score  Int
+  P2score  Int
 }
 
 model MutedGrp {
   grpName String
   muteEnd DateTime?
-  muted   User      @relation("MutedFromGrp", fields: [mutedID], references: [id])
+  muted   User      @relation("MutedFromGrp", fields: [mutedID], references: [id], onDelete: Cascade)
   mutedID Int
 
   @@id([grpName, mutedID])
@@ -120,6 +119,7 @@ model Block {
 enum MsgType {
   PRIVATE
   PUBLIC
+  PROTECTED
   DUO
 }
 

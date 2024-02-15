@@ -28,10 +28,13 @@ function JoinPOP({ClosePop}){
             }
             else if (resp.data === "Error in code")
                 toast.error("Wrong Password")
+            else if (resp.data === "Private grp"){
+                    toast.error("Private Group! ask Admins to add you.")
+                }
             else{
                 toast.success("Channel Joined")
                 ClosePop(false);}
-        }})
+    }})
     }
     const handleKeydown = (e) => {
         if (e.key === 'Enter') {

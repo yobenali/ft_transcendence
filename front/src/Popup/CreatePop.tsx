@@ -12,6 +12,7 @@ function CreatePop({ ClosePop }) {
   const [groupName, setGroupName] = useState("");
   const [image, setImage] = useState<FormData>();
   const [GroupPass, setGroupPass] = useState("");
+  const [GroupType, setGroupType] = useState("");
 
   const handleCheckBoxChange = () => {
     setisPrv((prev) => !prev);
@@ -32,7 +33,7 @@ function CreatePop({ ClosePop }) {
 
 
   const HandleGroupCreation = () => {
-    axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, code:GroupPass}, { withCredentials: true })
+    axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
       .then((response) => {
         console.log(response);
       })
@@ -49,14 +50,17 @@ function CreatePop({ ClosePop }) {
   const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
     const selectedValue = e.target.value;
     if (selectedValue === "private") {
+      setGroupType("PRIVATE");
       setisPrv(true);
       setisPublic(false);
       setisProtected(false);
     } else if (selectedValue === "protected") {
+      setGroupType("PROTECTED");
       setisProtected(true);
       setisPublic(false);
       setisPrv(false);
     } else {
+      setGroupType("PUBLIC");
       setisPublic(true);
       setisProtected(false);
       setisPrv(false);

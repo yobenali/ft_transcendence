@@ -6,6 +6,7 @@ import './AddPop.css';
 
 function AddPop ({ ClosePop, SelectedGroup }) {
     const [userList, setUserList] = useState([]);
+    const [userID, setUserID] = useState();
 
     const GetFriends = () => {
         axios.get('http://localhost:3003/friend/list', { withCredentials: true })
@@ -18,9 +19,10 @@ function AddPop ({ ClosePop, SelectedGroup }) {
     }
 
 const sendInvite = (e) => {
-    console.log("user id : ",e.target.value);
-    console.log("group id : ",SelectedGroup.id);
-    axios.post('http://localhost:3003/chat/admins/add', { joininID: e.target.value, grpName:SelectedGroup.name }, { withCredentials: true })
+    setUserID(e.target.value);
+    console.log(userID)
+    console.log(SelectedGroup)
+    axios.post('http://localhost:3003/chat/addUser', { userID:userID, room:SelectedGroup.id }, { withCredentials: true })
     .then((res) => {
         if (res.data === "Not group owner") {
             alert("You are not the owner of this group");
@@ -34,7 +36,7 @@ const sendInvite = (e) => {
 
     useEffect(() => {
         GetFriends();
-    }, []);
+    }, [SelectedGroup]);
 
     return (
         <div>

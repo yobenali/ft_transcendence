@@ -52,6 +52,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
   //       console.error("Error fetching groups:", error);
   //     });
   // };
+  console.log(groups);
 
   const setGroupAndHandleClick = (channelID: string, data: Group) => {
     setConv(data.id);

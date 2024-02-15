@@ -12,6 +12,14 @@ export class ChatController {
     ){}
     //should get muted muteTime(minutes) in body 
     
+
+    @UseGuards(AtGuard)
+    @Post('addUser')
+    async addUserToPrivateGrp(@Body() body){
+      // body.room  body.userID
+      await this.chat.addUserToGrp(body.userID, body.room)
+    }
+
     @UseGuards(AtGuard)
     @Post('isMuted')
     async isMuted(@GetUser() me, @Body() body){

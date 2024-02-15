@@ -118,7 +118,8 @@ export class ChatService {
                     connect: [{id: grp.ownerID}]
             
                 },
-                type: grp.code ? 'PRIVATE' : 'PUBLIC',
+                // TODO change
+                type: grp.type,
                 code : grp.code ? grp.code : ''
             }
         })
@@ -144,7 +145,7 @@ export class ChatService {
        return grps
     }
 
-    async joinGrp(joinData: JoinDto){0
+    async joinGrp(joinData: JoinDto){
         try{
             if (joinData.code == undefined)
                 joinData.code = ""
@@ -158,10 +159,11 @@ export class ChatService {
                 if (value == joinData.joininID)
                     throw new Error("banned from this grp")
             })
-                
-            if (grp.type === 'PRIVATE' && joinData.code !== grp.code){
+            if (grp.type === 'PROTECTED' && joinData.code !== grp.code){
                 throw new Error("Error in code")
             }
+            if (grp.type === 'PRIVATE')
+                throw new Error("Private grp")
             const joined = await this.prisma.channel.update({
                 where: {
                     id: grp.id
@@ -586,4 +588,23 @@ export class ChatService {
             isMuted = true
         return isMuted
     }
+
+    async addUserToGrp(userId: number, room: string){
+        // const grp = this.prisma.channel.findFirst({
+        //     where:{
+        //         id: room,
+        //         type: ''
+        //     }
+        // })
+        await this.prisma.channel.update({
+            where:{
+                id: room
+            },data:{
+                members: {
+                    connect: [{id: userId}]
+                }
+            }
+        })
+    }
 }
+
