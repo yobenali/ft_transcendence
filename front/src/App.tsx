@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import Login from './login';
 import Home  from './Home';
 import Chat from './Chat';
@@ -11,48 +11,57 @@ import * as Icons from '@radix-ui/react-icons';
 import axios from 'axios';
 import IMG from './assets/mcharouh.jpg'
 import toast, { Toaster } from 'react-hot-toast';
+import { io } from "socket.io-client";
+import JoinQ from "./joinQ";
+import GameCustoms from './GameCustoms';
 
+const socket = io('http://localhost:3003/game', {transports: ['websocket']})
 
 function App (){
+  const [inGame, setInGame] = useState<boolean>()
   const [isLogged, setIsLogged] = useState(()=>{
     const status = localStorage.getItem('Logged');
     return status? JSON.parse(status): false;
   })
+  const handleJoinQ = () => {
+    socket.emit('JoinQueue')}
+
+    const handleQuit= () =>{
+        socket.emit('quitGame')
+    }
+    if (inGame === undefined){
+
+        socket.emit('isgame')
+    }
+    socket.on('isgame', (data)=>{
+    console.log('kk '+data)
+    setInGame(data)
+        if (data === true){
+          
+          setInGame(true)
+        }
+        // window.location.assign("http://localhost:3000/settings")
+        })
+
    const check = ()=>{
+     console.log("===")
     const m = axios.get("http://localhost:3003/auth/check", {withCredentials: true})
     m.then((rsp)=>{
       const d = rsp.data
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-      // if (rsp.status === 200)
-      // console.log(d)
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
       if (d.status === 404)
         setIsLogged(false)
       console.log(d)
->>>>>>> Stashed changes
     })
    }
   useEffect(()=> {
     check()
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     localStorage.setItem('Logged', isLogged)
     console.log('==', isLogged);
->>>>>>> Stashed changes
-  },[isLogged]);
+  },[]);
+
+
   return (
+    (inGame ? <GameCustoms socket={socket} /> : 
     <Router>
       <Toaster/>
       {isLogged && <Navbar />} 
@@ -63,8 +72,11 @@ function App (){
         <Route path="/game" element={!isLogged? <Navigate to='/' replace/>: <Game/>} />
         <Route path="/profile/:user" element={!isLogged? <Navigate to='/' replace/>: <Profile/>} />
         <Route path="/settings" element={!isLogged? <Navigate to='/' replace/>: <Settings/>} />
+        <Route path="/queue" element={isLogged && inGame? <JoinQ/>:<Navigate to='/home' replace/>} />
+
       </Routes>
     </Router>
+      )
   );
 };
 

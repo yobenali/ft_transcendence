@@ -1,23 +1,34 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import './Home.css'
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGamepad } from '@fortawesome/free-solid-svg-icons'
 import FirstPop from "./Popup/firstLoginPop";
+import { io } from "socket.io-client";
+import JoinQ from "./joinQ";
+
+const socket = io('http://localhost:3003/game', {transports: ['websocket']})
 
 interface User {
     id: number,
     username: string,
     image:string
 }
+
 function Home(): JSX.Element {
+    const [inGame, setInGame] = useState<boolean>()
     const [User, SetUSer] = useState<User | null>();
     const [showPopup, setPop] = useState(
         localStorage.getItem('show') !== 'false'
     )
+    const handleJoinQ = () => {
+        socket.emit('JoinQueue')}
 
-    const fetchUser = () => {
+        const handleQuit= () =>{
+            socket.emit('quitGame')
+        }
+        const fetchUser = () => {
         const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
@@ -61,16 +72,9 @@ function Home(): JSX.Element {
 }, []);
 return (
     <div className="parent">
-
-    {/* <div>
-        <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
-        <h1>L3eeeb lia mea krk a si {User?.username}</h1>
-        <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>
-        
-    </div> */}
     <div className="home">
         {/* <p>Welcome to our cutting-edge web project! Experience real-time multiplayer Pong, a sleek user interface, and interactive chat. Our NestJS backend and React frontend ensure a secure, seamless experience. With stringent security measures, OAuth login, two-factor authentication, and comprehensive user profiles, we prioritize user safety. Our chat feature allows channel creation, direct messaging, and seamless player interaction. The game offers live Pong matches, a matchmaking system, and customizable gameplay options, all within a responsive environment. Join us as we redefine online gaming with innovation and excitement.</p> */}
-        <Link to="/game"><button className="gameBtn"><FontAwesomeIcon icon={faGamepad} />Play</button></Link>    
+        <button className="gameBtn" onClick={handleJoinQ}><FontAwesomeIcon icon={faGamepad}/>Play</button>    
     </div>
     <div className="friends"> </div>
     <div className="profile"> </div>

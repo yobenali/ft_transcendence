@@ -3,8 +3,9 @@ import { match } from 'assert';
 import { resolve } from 'path';
 import { Server, Socket } from 'socket.io';
 import { ChatService } from 'src/chat/chat.service';
+import { GameService } from './game.service';
 
-type Game={
+export type Game={
   matchId: number
   P1ID: number
   P2ID: number
@@ -30,7 +31,8 @@ type Customs={
 @WebSocketGateway({namespace: 'game'})
 export class GameGateway implements OnGatewayConnection{
   constructor(
-    private readonly chat: ChatService
+    private readonly chat: ChatService,
+    private readonly gameService: GameService
   ){}
   private game: Set<string> = new Set()
   private p1Score = 0
@@ -97,10 +99,13 @@ export class GameGateway implements OnGatewayConnection{
   async handleUpdate(@ConnectedSocket() socket:Socket, @MessageBody() msg){
     let userId = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
     let match: Game = this.getMatch(userId)
-    if (match.P1ID === undefined || match.P2ID === undefined)
+    if (match === undefined || match.P1ID === undefined || match.P2ID === undefined)
       return
     if (match.date <= new Date())
     {
+      console.log("===> ", match.P1ID,' ', match.P1score)
+      console.log("===> ", match.P2ID,' ', match.P2score)
+      this.gameService.updateMatchData(match)
       this.quitGame(socket)
     }
     match.ballX += match.moveXball*this.ballSpeed
@@ -304,7 +309,7 @@ export class GameGateway implements OnGatewayConnection{
                 "map": customs.P2map
             })
             match.date = new Date(Date.now()+ 60*1000)
-            console.log('==', match.date)
+            console.log('=', match.date) 
           }
         }
   }
@@ -393,6 +398,8 @@ export class GameGateway implements OnGatewayConnection{
     let cookie = playerSocket.handshake.headers.cookie
     let userID = this.chat.getUserFromSocket(cookie)
     let match: Game = this.getMatch(userID)
+    if (match === undefined)
+      return
     if (match.P1ID !== undefined && match.P2ID!==undefined){
       if (playerSocket.id === this.connected.get(match.P1ID).id){
         if (msg === 'moveUp' && match.play1Y-100 > 10)

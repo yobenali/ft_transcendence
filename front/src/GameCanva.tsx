@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
 import { io, Socket } from 'socket.io-client';
+import './Game.css';
 import { Customs } from "./GameCustoms";
 
 interface socketRsp {
@@ -14,6 +15,8 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     const [minutes, setMinutes] = useState<number>(-1)
     const [seconds, setSeconds] = useState<number>(-1)
     const [deadline, setDeadline] = useState(new Date())
+    const [P1score, setP1score] = useState<number>(0)
+    const [P2score, setP2score] = useState<number>(0)
     const [socketRsp, setSocketRsp] = useState<socketRsp>({
         "Player1Y":0 ,
         "Player2Y": 0,
@@ -23,10 +26,14 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     if (minutes === -1 && seconds === -1){
       socket.emit('getTime')
     }
-      socket.on('getTime', (msg)=>{
+    socket.on('getTime', (msg)=>{
       setDeadline(msg)})
-
-
+      
+      socket.on("UpdateScore", (msg)=>{
+        setP1score(msg.P1score)
+        setP2score(msg.P2score)
+      })
+      
       let t : any= new Date(deadline)
       setInterval(()=>{
         let t1 : any= new Date(Date.now())
@@ -43,11 +50,24 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
         console.log(Customs)
     },[])
     return (
-        <div>
-            <h1>PingPongGame</h1>
-            <h1>{minutes}:{seconds}</h1>
-            <Canvas obj={socketRsp} socket={socket} customs={Customs}/>
+      <div className="game-container">
+                 <h1>{minutes}:{seconds}</h1>
+      <div className="cadre">
+        {/* <ResponsiveCanvas /> */}
+      <Canvas obj={socketRsp} socket={socket} customs={Customs}/>
+        <div className="player-info">
+          <p className="player-name">Player Name</p>
         </div>
+        <div className="score">
+          <div className="player-score">{P1score}</div>
+          <div className="score-separator">:</div>
+          <div className="opponent-score">{P2score}</div>
+        </div>
+        <div className="opponent-info">
+          <p className="opponent-name">Opponent Name</p>
+        </div>
+      </div>
+    </div>
     )
 }
 
@@ -56,8 +76,8 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   const [ballColor, setBallColor] = useState<string>()
   const [P1paddleColor, setP1paddleColor] = useState<string>()
   const [P2paddleColor, setP2paddleColor] = useState<string>()
-  const [width, setWidth] = useState<number>(1080)
-  const [height, setHeight] = useState<number>(720)
+  const [width, setWidth] = useState<number>()
+  const [height, setHeight] = useState<number>()
   const [ballX, setBallX] = useState<number>(obj.ballX)
   const [ballY, setBallY] = useState<number>(obj.ballY)
   const [moveBallX, setMoveBallX] = useState<number>(1)
@@ -65,18 +85,13 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   const [player1Y, setPlayer1Y] = useState<number>(obj.Player1Y)
   const [player2Y, setPlayer2Y] = useState<number>(obj.Player2Y)
   const [gameSockets, setGameSockets] = useState<socketRsp>()
-  const [P1score, setP1score] = useState<number>(0)
-  const [P2score, setP2score] = useState<number>(0)
+
   const u = 1
 
   // socket.on('game', (message)=>{
   //   console.log(message)
   // })
 
-  socket.on("UpdateScore", (msg)=>{
-    setP1score(msg.P1score)
-    setP2score(msg.P2score)
-  })
   const drawMap = (context:CanvasRenderingContext2D) => {
     context.fillStyle = '#000000'
     context.fillRect(0, 0, width, height)
@@ -102,19 +117,19 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   const drawBall = (x: number, y: number, context:CanvasRenderingContext2D) =>{
     context.beginPath()
     context.fillStyle = ballColor
-    context.arc(x, y, 14, 0, 2*Math.PI)
+    context.arc(x, y, 14*(height/720), 0, 2*Math.PI)
     context.fill()
     context.stroke()
   }
   const drawPaddle = (context: CanvasRenderingContext2D) => {
     context.beginPath()
     context.fillStyle = P1paddleColor
-    context.fillRect(20, player1Y -100, 15, 200)
+    context.fillRect(20, player1Y -100*(height/720), 15, 200*(height/720))
     context.stroke()  
     
     context.beginPath()
     context.fillStyle = P2paddleColor
-    context.fillRect(width-35, player2Y-100 , 15, 200)
+    context.fillRect(width-35, player2Y-100*(height/720) , 15, 200*(height/720))
     context.stroke()  
   }
   // useEffect(()=>{
@@ -128,17 +143,15 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
       let x: number;
       let y: number;
       // context.clearRect(0,0,width, height)
-      setPlayer1Y(obj.Player1Y)
-      setPlayer2Y(obj.Player2Y)
-      setBallX(obj.ballX)
-      setBallY(obj.ballY)
+      setPlayer1Y(obj.Player1Y*(height/720))
+      setPlayer2Y(obj.Player2Y*(height/720))
+      setBallX(obj.ballX*(width/1080))
+      setBallY(obj.ballY*(height/720))
 
 
       drawMap(context)
       drawBall(ballX, ballY, context)
       drawPaddle(context)
-      context.fillText(""+P1score, 1080/2-50, 50, 20)
-      context.fillText(""+P2score, 1080/2+50, 50, 20)
       socket.emit('Update', 'game info')
 
       }
@@ -157,9 +170,10 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   useEffect(()=>{
   }, [])
   useEffect(() => {
-    // setWidth(window.innerWidth)
-    // setHeight(window.innerHeight)
-    // console.log('P1ball :', customs.ballColor)
+    setWidth(window.innerWidth*0.75)
+    setHeight(window.innerHeight*0.75)
+    console.log('width :', width)
+    console.log('height :', height)
     // console.log('P1paddle :',customs.P1PaddleColor)
     // console.log('P2paddle :',customs.P2PaddleColor)
     setBallColor(customs.ballColor)
@@ -176,7 +190,7 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
       
     // console.log(width)
     // console.log(height)
-  }, [obj,  player1Y, player2Y, ballX, ballY, P1score, P2score])
+  }, [obj,  player1Y, player2Y, ballX, ballY, height, width])
   return (<canvas ref={canvasRef} width={width} height={height}/>)
 }
 
