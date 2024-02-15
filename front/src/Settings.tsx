@@ -25,7 +25,7 @@ const Settings = ({close}:PopupProps) => {
 
 
   const fetchUser = () => {
-    const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
+    const fetchUser = axios.get("http://192.168.8.130:3003/user/me", {withCredentials: true})
     fetchUser.then((responce)=>{
         if (responce.status === 200){
             const fetchedUser = responce.data;
@@ -52,7 +52,7 @@ const Settings = ({close}:PopupProps) => {
   };
   const handleTfaStatus = async () => {
     try {
-      const response = await axios.get('http://localhost:3003/2fa/status');
+      const response = await axios.get('http://192.168.8.130:3003/2fa/status');
       setTfaEnabled(response.data.enabled);
     } catch (error) {
       console.error('Failed to retrieve TFA status:', error);
@@ -60,7 +60,7 @@ const Settings = ({close}:PopupProps) => {
   };
   const handleDeleteAccount = async () => {
     try {
-      const response = await axios.delete('http://localhost:3003/account/delete');
+      const response = await axios.delete('http://192.168.8.130:3003/account/delete');
       console.log('Account deleted successfully');
     } catch (error) {
         console.error('Failed to delete account:', error);
@@ -68,7 +68,7 @@ const Settings = ({close}:PopupProps) => {
     };
     const post2faData = async () => {
       try {
-        const response = await axios.post('http://localhost:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
+        const response = await axios.post('http://192.168.8.130:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
         console.log('2fa rsp :> ', response.data);
         if (response.data) {
           close();
@@ -83,7 +83,7 @@ const Settings = ({close}:PopupProps) => {
     const handleNameUpdate = async () => {
       if (newUserName) {
         try {
-          const response = await axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
+          const response = await axios.post('http://192.168.8.130:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
           console.log(response);
           alert('Name updated successfully');
           SetNewUserName('');
@@ -97,7 +97,7 @@ const Settings = ({close}:PopupProps) => {
     };
       useEffect(()=>{            
         const checkis2FA = () =>{
-            axios.get('http://localhost:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
+            axios.get('http://192.168.8.130:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
                 Set2Fa(rsp.data)
             })
         }
@@ -118,7 +118,7 @@ const Settings = ({close}:PopupProps) => {
           <div className="popup-content">
             <button onClick={handleClosePopup}>Close</button>
             <h2>Scan with Google Authenticator</h2>
-            <img className="qr_code" src="http://localhost:3003/2fa/generate" alt="QR Code" />
+            <img className="qr_code" src="http://192.168.8.130:3003/2fa/generate" alt="QR Code" />
             <label htmlFor="code" className="SFAL"></label>
             <input
               className="SFA"

@@ -540,7 +540,7 @@ export class ChatService {
                     id: data.grpName
                 }
             })
-            let path = 'http://localhost:3003/user/'+data.grpImg
+            let path = 'http://192.168.8.130:3003/user/'+data.grpImg
             if (grp.image === path)
                 return 
             await this.prisma.channel.update({

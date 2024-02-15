@@ -55,7 +55,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     // const [Msg, setMsg] = useState<{ login: string; msg: string; }[]>([]);
     // console.log("Selected Group in GroupChat", selectedGroup);
     const getCurrentUser = () => {
-      axios.get('http://localhost:3003/user/me', { withCredentials: true })
+      axios.get('http://192.168.8.130:3003/user/me', { withCredentials: true })
           .then((res) => {
               // console.log(res.data);
               setCurrUser(res.data);
@@ -74,7 +74,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     },[]);
     
     const handleListMsg = () => {
-      axios.get('http://localhost:3003/chat/' + selectedGroup?.id, { withCredentials: true })
+      axios.get('http://192.168.8.130:3003/chat/' + selectedGroup?.id, { withCredentials: true })
           .then((res) => {
               // console.log(res.data);
               setNewMsg(''); // Reset the newMsg state when fetching messages
@@ -101,7 +101,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
         }
         if (selectedValue === 'leave'){
           // console.log(selectedGroup.id);
-          axios.post('http://localhost:3003/chat/leave', {grpName:selectedGroup.id}, {withCredentials: true})
+          axios.post('http://192.168.8.130:3003/chat/leave', {grpName:selectedGroup.id}, {withCredentials: true})
         
           console.log("leave triggered");
           //implimentation of blocking a guy

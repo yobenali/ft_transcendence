@@ -15,7 +15,7 @@ import './Chat.css'
 import { SocketAddress } from 'net';
 
 
-const socket = io('http://localhost:3003', {transports: ['websocket']})
+const socket = io('http://192.168.8.130:3003', {transports: ['websocket']})
 
 interface Msg{
   login: string,
@@ -79,14 +79,14 @@ const Chat = () => {
     };
 
     const ListFriends = () => {
-      const fetFriends = axios.get("http://localhost:3003/friend", {withCredentials:true})
+      const fetFriends = axios.get("http://192.168.8.130:3003/friend", {withCredentials:true})
       fetFriends.then((resp)=>{
         if (resp.status === 200){
           setUser(resp.data)
         }})
       }
     const ListGroups = () => {
-      axios.get("http://localhost:3003/chat/groups", { withCredentials: true })
+      axios.get("http://192.168.8.130:3003/chat/groups", { withCredentials: true })
         .then((response) => {
           setGroups(response.data);
           // console.log(response);
@@ -105,13 +105,13 @@ const Chat = () => {
     
     useEffect(() => {
       // if (SelectedUser){
-      //   axios.get("http://localhost:3003/chat/" + SelectedUser?.channelID  , { withCredentials: true })
+      //   axios.get("http://192.168.8.130:3003/chat/" + SelectedUser?.channelID  , { withCredentials: true })
       //   .then((response) => {
       //     setMsg(response.data);
       //   })
       // }
       // else if (selectedGroup){
-      //   axios.get("http://localhost:3003/chat/" + selectedGroup?.id, { withCredentials: true })
+      //   axios.get("http://192.168.8.130:3003/chat/" + selectedGroup?.id, { withCredentials: true })
       //   .then((response) => {
       //     setMsg(response.data);
       //   })

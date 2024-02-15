@@ -25,7 +25,7 @@ model User {
   is2fa      Boolean @default(false)
   code2fa    String?
   isFirstLog Boolean @default(true)
-  isOnline   Boolean @default(false)
+  userState  State @default(DISCONNECTED)
 
   friends  User[] @relation("Friend")
   friendOf User[] @relation("Friend")
@@ -46,6 +46,7 @@ model User {
   wins         Int        @default(0)
   draw         Int        @default(0)
   loses        Int        @default(0)
+  scored       Int        @default(0)
   matchHistory Match[]
   Match        Match[]    @relation("opponent")
 }
@@ -127,4 +128,10 @@ enum ReqStatus {
   ACCEPTED
   PENDING
   REFUSED
+}
+
+enum State{
+  DISCONNECTED
+  ONLINE
+  INGAME
 }

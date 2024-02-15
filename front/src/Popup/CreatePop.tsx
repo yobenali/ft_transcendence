@@ -24,7 +24,7 @@ function CreatePop({ ClosePop }) {
       data.append('grpName', groupName);
       data.append('photo', e.target.files[0], e.target.files[0].name);
       setImage(data);
-      console.log(image);
+      console.log("=> ",e.target.files[0]);
     }
 
 
@@ -32,7 +32,7 @@ function CreatePop({ ClosePop }) {
 
 
   const HandleGroupCreation = () => {
-    axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, code:GroupPass}, { withCredentials: true })
+    axios.post('http://192.168.8.130:3003/chat/create_group', {grpName:groupName, code:GroupPass}, { withCredentials: true })
       .then((response) => {
         console.log(response);
       })
@@ -41,7 +41,7 @@ function CreatePop({ ClosePop }) {
       });
       
       if (image) {
-        axios.post('http://localhost:3003/chat/updateGrpImg', image, { withCredentials: true }).then((rsp) => {
+        axios.post('http://192.168.8.130:3003/chat/updateGrpImg', image, { withCredentials: true }).then((rsp) => {
           console.log(rsp);
         });
       }

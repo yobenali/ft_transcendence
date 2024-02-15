@@ -9,7 +9,7 @@ interface socketRsp {
     ballX: number
     ballY: number
 }
-// const socket = io('http://localhost:3003', {transports: ['websocket']})
+// const socket = io('http://192.168.8.130:3003', {transports: ['websocket']})
 
 function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.Element {
     const [minutes, setMinutes] = useState<number>(-1)
@@ -186,11 +186,8 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
       return ()=>{
         window.removeEventListener('keydown', handlePress)
       }
-    // }
-      
-    // console.log(width)
-    // console.log(height)
   }, [obj,  player1Y, player2Y, ballX, ballY, height, width])
+
   return (<canvas ref={canvasRef} width={width} height={height}/>)
 }
 

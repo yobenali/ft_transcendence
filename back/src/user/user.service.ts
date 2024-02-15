@@ -12,7 +12,7 @@ async logout(user: number){
         id: user,
     },data:{
         rt: null,
-        isOnline: false
+        userState: 'DISCONNECTED'
     }
 })
 }
@@ -85,7 +85,7 @@ async getIs1stLog(userID: number){
     if (newAvatar != user.image)
     {
         //TODO : GET PATH FROM ENV
-        let path = 'http://localhost:3003/user/'+newAvatar
+        let path = 'http://192.168.8.130:3003/user/'+newAvatar
         console.log('=>',path)
         const tt = this.prisma.user.update({
             where:{

@@ -37,7 +37,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
 
 
     const getCurrentUser = () => {
-        axios.get('http://localhost:3003/user/me', { withCredentials: true })
+        axios.get('http://192.168.8.130:3003/user/me', { withCredentials: true })
             .then((res) => {
                 // console.log(res.data);
                 setCurrUser(res.data);
@@ -55,12 +55,12 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         }
         if (selectedValue === 'block') {
             console.log(SelectedUser);
-            axios.post('http://localhost:3003/chat/ban', { grpName: SelectedUser?.channelID, bannedID: SelectedUser?.id }, { withCredentials: true });
+            axios.post('http://192.168.8.130:3003/chat/ban', { grpName: SelectedUser?.channelID, bannedID: SelectedUser?.id }, { withCredentials: true });
         } else if (selectedValue === 'invite') {
             console.log("invite triggered");
         } else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
             console.log('mute triggered');
-            axios.post('http://localhost:3003/chat/mute', { bannedID: SelectedUser?.id }, { withCredentials: true });
+            axios.post('http://192.168.8.130:3003/chat/mute', { bannedID: SelectedUser?.id }, { withCredentials: true });
         } else if (selectedValue === 'viewProfile') {
             console.log("profile triggered");
             navigate(`/profile/${SelectedUser?.name}`, { state: { user: SelectedUser } });
@@ -76,7 +76,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
     }, []);
 
     const handleListMsg = () => {
-        axios.get('http://localhost:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
+        axios.get('http://192.168.8.130:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
             .then((res) => {
                 console.log(res.data);
                 setNewMsg(''); // Reset the newMsg state when fetching messages
