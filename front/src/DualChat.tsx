@@ -54,8 +54,11 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
             setSelects(selectedValue);
         }
         if (selectedValue === 'block') {
-            console.log(SelectedUser);
-            axios.post('http://192.168.8.130:3003/chat/ban', { grpName: SelectedUser?.channelID, bannedID: SelectedUser?.id }, { withCredentials: true });
+            console.log("ana :", currUser.id)
+            console.log("howa : ", SelectedUser.id);
+            axios.post('http://19.168.8.130:3003/user/block', { grpName: SelectedUser?.channelID, blocked: SelectedUser?.login }, { withCredentials: true }).then((res) => {
+                console.log(res.data);
+            });
         } else if (selectedValue === 'invite') {
             console.log("invite triggered");
         } else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
@@ -72,12 +75,14 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
             handleListMsg();
         }
         getCurrentUser();
-        console.log(currUser.id)
-    }, []);
+        console.log("Selected User : ", SelectedUser)
+        isMuted();
+    }, [SelectedUser]);
 
     const handleListMsg = () => {
         axios.get('http://192.168.8.130:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
             .then((res) => {
+                console.log("DATA")
                 console.log(res.data);
                 setNewMsg(''); // Reset the newMsg state when fetching messages
                 setMsg(Array.isArray(res.data) ? res.data : []); // Ensure messages is always an array
@@ -86,6 +91,12 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
                 console.error("Error fetching messages:", error);
             });
     };
+
+    const isMuted = () => {
+        axios.post('http://localhost:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
+            console.log("IS mute? : ", res.data);
+        });
+    }
 
     return (
         <div className="Chat_Container">

@@ -1,3 +1,13 @@
+/* Use media queries to make the UI responsive */
+@media screen and (max-width: 768px) {
+    .JoinContainer, .Search, .SearchBtn, .Password {
+        width: 80%; /* Adjust width for smaller screens */
+    }
+    .SearchBtnContainer {
+        width: 50%; /* Adjust width for smaller screens */
+    }
+}
+
 .JoinBg {
     width: 100vw;
     height: 100vh;
@@ -8,10 +18,19 @@
     flex-direction: column;
     backdrop-filter: blur(40px);
     animation: Fadein ease-in-out 1s, blur ease-in-out 2s;
+}
+
+.Password{
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    font-size: large;
+    border-radius: 20px;
 
 }
 
-.JoinContainer, .Search, .SearchBtn{
+
+.JoinContainer, .Search, .SearchBtn, .Password {
     color: white;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     border: 1px solid rgb(83, 149, 207);
@@ -20,50 +39,41 @@
       50deg,
       rgba(2, 8, 39, 0.4) 12%,
       rgba(255, 255, 255, 0.1) 77%
-      );
-      box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(5px);
-      /* margin: 10px; */
-      width: 60%;
-    }
-.JoinContainer{
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(5px);
+    width: 60%; /* Adjusted width for responsiveness */
+}
+
+.JoinContainer {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    justify-content: space-evenly;
-    /* width: ; */
-    height: 22%;
-    /* position: relative; */
-    /* overflow-y:auto; */
+    height: auto; /* Changed height to auto for responsiveness */
+    padding: 20px; /* Added padding for better spacing */
 }
 
 .SearchBtnContainer {
     display: flex;
-    justify-content: center; /* Horizontally centers child elements */
+    justify-content: center;
     align-items: center;
     width: 30%;
-    /* margin-bottom: auto; */
+    margin-top: 20px; /* Added margin for better spacing */
 }
 
 .SearchBtn {
     text-align: center;
-    /* height: 150%; */
 }
 
-    
-.Search{
+.Search {
     width: 90%;
-    /* margin-left: 10%; */
-    /* margin-top: 20px; */
-    /* height: 5%; */
     padding: 10px;
     font-size: large;
     border-radius: 20px;
-
 }
 
-.exitBtn{
+.exitBtn {
     width: 25px;
     height: 25px;
     padding: 0%;
@@ -73,12 +83,12 @@
     opacity: 50%;
     transition: transform ease-in-out 1s, opacity ease-in-out 1s;
 }
-.exitBtn:hover{
+.exitBtn:hover {
     transform: translateY(10%);
     opacity: 100%;
 }
 
-.Box{
+.Box {
     width: 80%;
     height: 80%;
     margin-left: 10%;
@@ -86,8 +96,7 @@
     animation: Fadein ease-in-out 1s, opacity ease-in-out 2s;
 }
 
-
-@keyframes Fadein{
+@keyframes Fadein {
     from {
         opacity: 0;
         transform: translateY(5%);
@@ -101,7 +110,7 @@
     from {
         backdrop-filter: blur(0);
     }
-    to{
+    to {
         backdrop-filter: blur(10%);
     }
 }

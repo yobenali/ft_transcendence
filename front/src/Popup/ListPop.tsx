@@ -3,6 +3,7 @@ import './ListPop.css';
 import exitBtn from '../Buttons/exitBtn.png';
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import toast, { Toaster } from 'react-hot-toast';
 
 function ListPop({ ClosePop, SelectedGroup }) {
     const [userList, setUserList] = useState([]);
@@ -70,12 +71,12 @@ function ListPop({ ClosePop, SelectedGroup }) {
             [userId]: !prevState[userId]
         }));
    
-        console.log("Curr User ID:", currUser.id);
-        console.log("Owner ID:", groupInfo.ownerId);
-        console.log("Admin IDs:", groupInfo.admins);
-        console.log("Dropdown Open:", dropdownOpen);
-        console.log("Selected User ID:", userId);
-        console.log("Is User an Admin:", groupInfo.admins && groupInfo.admins.includes(userId));
+        // console.log("Curr User ID:", currUser.id);
+        // console.log("Owner ID:", groupInfo.ownerId);
+        // console.log("Admin IDs:", groupInfo.admins);
+        // console.log("Dropdown Open:", dropdownOpen);
+        // console.log("Selected User ID:", userId);
+        // console.log("Is User an Admin:", groupInfo.admins && groupInfo.admins.includes(userId));
 
     };
 
@@ -91,7 +92,7 @@ function ListPop({ ClosePop, SelectedGroup }) {
         } 
         else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
             axios.post('http://192.168.8.130:3003/chat/mute', {grpName: groupInfo?.id , bannedID: user?.id, banTime:selectedValue}, {withCredentials:true}).then((resp)=>{
-                // console.log(resp);
+                console.log(resp);
             })
         }
         else if (selectedValue === 'ban') {
@@ -108,6 +109,7 @@ function ListPop({ ClosePop, SelectedGroup }) {
         else if (selectedValue === 'Make admin') {
             axios.post('http://192.168.8.130:3003/chat/admins/add', { grpName: groupInfo?.id, joininID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("Make_Admin resp : ",resp);
+                toast.success("User is now an admin")
             });
         }
 
@@ -121,6 +123,7 @@ function ListPop({ ClosePop, SelectedGroup }) {
 
     return (
         <div className="listbg">
+          <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
             <div className="ListContainer">
                 <div className="exitBtn" onClick={() => { ClosePop(false) }}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></div>
                 <div className="users">

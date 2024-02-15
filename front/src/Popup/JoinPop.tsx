@@ -2,6 +2,8 @@ import React, {useState} from "react";
 import './JoinPop.css';
 import exitBtn from '../Buttons/exitBtn.png'
 import axios from "axios";
+import toast, { Toaster } from "react-hot-toast";
+
 
 
 function JoinPOP({ClosePop}){
@@ -21,7 +23,18 @@ function JoinPOP({ClosePop}){
        reso.then((resp) => {
         if (resp.status === 201){
             console.log(resp.data);
-        }})    
+            if (resp.data === "No Channel found"){
+                toast.error("No Channel Found");
+            }
+            else if (resp.data === "Error in code")
+                toast.error("Wrong Password")
+            else if (resp.data === "Private grp"){
+                    toast.error("Private Group! ask Admins to add you.")
+                }
+            else{
+                toast.success("Channel Joined")
+                ClosePop(false);}
+    }})
     }
     const handleKeydown = (e) => {
         if (e.key === 'Enter') {
@@ -34,11 +47,12 @@ function JoinPOP({ClosePop}){
     }
     return (
         <div className="JoinBg">
+          <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
             {/* <p>THINKKNKNFASNFKLSDN</p> */}
             <div className="JoinContainer">
                 <div className="exitBtn" onClick={() => {ClosePop(false)}}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></div>
                 <input  placeholder="Search For Group" type="text" className="Search" onChange={(e) => {setGrpName(e.target.value)}} />
-                <input  placeholder="Enter passcode (empty if public)" type="text" className="Search" onChange={(e) => {setCode(e.target.value)}}/>
+                <input  placeholder="Enter passcode (empty if public)" type="password" className="Password" onChange={(e) => {setCode(e.target.value)}}/>
                 <div className="SearchBtnContainer">
                     <div className="SearchBtn" onClick={handleSearch}>Search</div>
                     </div>

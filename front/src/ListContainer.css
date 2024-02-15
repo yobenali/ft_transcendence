@@ -91,7 +91,7 @@
 
 
 
-.JoinGroup, .CreateGroup{
+.JoinGroup, .CreateGroup, .ListBlock{
   color: white;
   width: 45%;
   height: 200%;
@@ -116,4 +116,14 @@
 
 .CreateGroup:hover {
   transform: translateY(10%);
+}
+
+.ListBlock:hover {
+  transform: translateY(-10%);
+}
+
+.ListBlock{
+  justify-self: flex-end;
+  height: 50px;
+  width: 100%;
 }
