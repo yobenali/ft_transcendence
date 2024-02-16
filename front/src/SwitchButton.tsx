@@ -1,13 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Settings.css';
 
-function SwitchButton({ onToggle }) {
-  const [isToggled, setIsToggled] = useState(false);
+interface SwitchButtonProps {
+  onToggle: (isToggled: boolean) => void;
+  enabled?: boolean; // Make the enabled prop optional
+}
+
+function SwitchButton({ onToggle, enabled = false }: SwitchButtonProps) {
+  const [isToggled, setIsToggled] = useState(enabled);
+
+  useEffect(() => {
+    setIsToggled(enabled); // Update the toggle state when the enabled prop changes
+  }, [enabled]);
 
   const handleToggle = () => {
-    const newToggledState = !isToggled; // Calculate the new toggled state
-    setIsToggled(newToggledState); // Update the state
-    onToggle(newToggledState); // Call the onToggle callback with the new state
+    const newToggledState = !isToggled;
+    setIsToggled(newToggledState);
+    onToggle(newToggledState);
   };
 
   return (

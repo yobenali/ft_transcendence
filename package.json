@@ -6,6 +6,7 @@
     "@nestjs/jwt": "^10.2.0",
     "argon2": "^0.31.2",
     "passport-jwt": "^4.0.1",
-    "react": "^18.2.0"
+    "react": "^18.2.0",
+    "react-hot-toast": "^2.4.1"
   }
 }

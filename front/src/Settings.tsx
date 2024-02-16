@@ -5,43 +5,37 @@ import './Settings.css';
 
 interface User {
   id: number,
-  username: string,
-  image:string
+  name: string,
+  image: string
+  login: string;
 }
 
 type PopupProps = {
-  close:()=>void;
+  close: () => void;
 }
 
-const Settings = ({close}:PopupProps) => {
-  const [newUserName, SetNewUserName] = useState<string>("");
-  const [User, SetUSer] = useState<User | null>();
+const Settings = ({ close }: PopupProps) => {
+  const [newUserName, setNewUserName] = useState<string>("");
+  const [user, setUser] = useState<User | null>(null);
   const [showPopup, setShowPopup] = useState(false);
   const [dfaCode, setDfaCode] = useState<string>("");
-  const [tfaEnabled, setTfaEnabled] = useState(false);
-  const [tempFA, setTemp] = useState<boolean>(true);
+  const [tfaEnabled, setTfaEnabled] = useState<boolean>(false);
   const [isUsernameValid, setIsUsernameValid] = useState<boolean>(true);
-  const [dfa, Set2Fa] = useState<boolean | null>();
-
 
   const fetchUser = () => {
-    const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
-    fetchUser.then((responce)=>{
-        if (responce.status === 200){
-            const fetchedUser = responce.data;
-            const user: User = {
-                id: fetchedUser.id,
-                username: fetchedUser.name,
-                image: fetchedUser.image
-            } 
-            SetUSer(user);
-            console.log(User?.username)
+    axios.get("http://localhost:3003/user/me", { withCredentials: true })
+      .then((response) => {
+        if (response.status === 200) {
+          const fetchedUser = response.data;
+          setUser(fetchedUser);
+          setTfaEnabled(fetchedUser.is2FA);
+          console.log(user?.name);
         }
-    })
-    .catch((err)=>{
-        console.log(err);
-    })
-}
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   const handleToggle = (isToggled: boolean) => {
     setShowPopup(isToggled);
@@ -50,92 +44,93 @@ const Settings = ({close}:PopupProps) => {
   const handleClosePopup = () => {
     setShowPopup(false);
   };
+
   const handleTfaStatus = async () => {
     try {
       const response = await axios.get('http://localhost:3003/2fa/status', {
         withCredentials: true,
       });
-      setTfaEnabled(response.data.enabled);
-      console.log('2FA Status:', response.data.enabled);
+      const is2FA = response.data.is2FA; // Assuming response.data contains the is2FA property
+      setTfaEnabled(is2FA);
+      console.log('2FA Status:', is2FA);
     } catch (error) {
       console.error('Failed to retrieve TFA status:', error);
     }
   };
-  const handleLogout =() => {
-    const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
-    req.then((responce)=>{
-        if (responce.status===200){
-            localStorage.setItem('Logged', 'false')
-            localStorage.setItem('show', 'true')
-            window.location.reload()
+
+  const handleLogout = () => {
+    axios.get('http://localhost:3003/user/logout', { withCredentials: true })
+      .then((response) => {
+        if (response.status === 200) {
+          localStorage.setItem('Logged', 'false');
+          localStorage.setItem('show', 'true');
+          window.location.reload();
         }
-    }).catch((err)=>{
-        if (err.code === "ERR_BAD_REQUEST"){
-            localStorage.setItem('Logged', 'false')
-            localStorage.setItem('show', 'true')
-            window.location.reload()
+      })
+      .catch((error) => {
+        if (error.code === "ERR_BAD_REQUEST") {
+          localStorage.setItem('Logged', 'false');
+          localStorage.setItem('show', 'true');
+          window.location.reload();
         }
-        console.log(err)
-    })    
-}
-const handleDeleteAccount = async () => {
-  try {
-    await axios.post('http://localhost:3003/user/delete_user', null, {
-      withCredentials: true,
-    });
-    console.log('Account deleted successfully');
-    handleLogout();
-  } catch (error) {
-    console.error('Failed to delete account:', error);
-  }
-};
-    const post2faData = async () => {
+        console.log(error);
+      });
+  };
+
+  const handleDeleteAccount = async () => {
+    try {
+      await axios.post('http://localhost:3003/user/delete_user', null, {
+        withCredentials: true,
+      });
+      console.log('Account deleted successfully');
+      handleLogout();
+    } catch (error) {
+      console.error('Failed to delete account:', error);
+    }
+  };
+
+  const post2faData = async () => {
+    try {
+      const response = await axios.post('http://localhost:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
+      console.log('2fa rsp :> ', response.data);
+      if (response.data) {
+        await axios.post('http://localhost:3003/2fa/status', { is2FA: true }, { withCredentials: true });
+        setTfaEnabled(true);
+        handleClosePopup();
+      } else {
+        console.log('Invalid 2FA code');
+      }
+    } catch (error) {
+      console.error('Error during 2FA validation:', error);
+    }
+  };
+
+  const handleNameUpdate = async () => {
+    if (newUserName) {
       try {
-        const response = await axios.post('http://localhost:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
-        console.log('2fa rsp :> ', response.data);
-        if (response.data) {
-          close();
-        } else {
-          console.log('Invalid 2FA code');
-        }
-        setTemp(!tempFA);
-      } catch (error) {
-        console.error('Error during 2FA validation:', error);
-      }
-    };
-    const handleNameUpdate = async () => {
-      if (newUserName) {
-        try {
-          const response = await axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
-          console.log(response);
-          alert('Name updated successfully');
-          SetNewUserName('');
-          setIsUsernameValid(true);
-          fetchUser();
-        } catch (error) {
-          console.error(error);
-          setIsUsernameValid(false);
-        }
-      }
-    };
-      useEffect(()=>{            
-        const checkis2FA = () =>{
-            axios.get('http://localhost:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
-                Set2Fa(rsp.data)
-            })
-        }
+        const response = await axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
+        console.log(response);
+        alert('Name updated successfully');
+        setNewUserName('');
+        setIsUsernameValid(true);
         fetchUser();
-        checkis2FA();
-    },[])
-        useEffect(() => {
-          handleTfaStatus();
+      } catch (error) {
+        console.error(error);
+        setIsUsernameValid(false);
+      }
+    }
+  };
+
+  useEffect(() => {
+    fetchUser();
+    handleTfaStatus();
   }, []);
 
   return (
     <div className="Settings-Container">
       <div className="tfa" />
       <h2>When enabled, Two-Factor Authentication adds an extra layer of security to your online account.</h2>
-      <SwitchButton onToggle={handleToggle} />
+      <SwitchButton onToggle={handleToggle} enabled={tfaEnabled} />
       {showPopup && (
         <div className="popup-overlay">
           <div className="popup-content">

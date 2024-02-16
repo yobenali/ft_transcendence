@@ -8,77 +8,108 @@ import FirstPop from "./Popup/firstLoginPop";
 
 interface User {
     id: number,
-    username: string,
-    image:string
+    name: string,
+    image: string
 }
+
+interface Friend {
+    id: number;
+    name: string;
+    image: string;
+    login: string; // Assuming login is the unique identifier for each friend
+}
+
 function Home(): JSX.Element {
     const [User, SetUSer] = useState<User | null>();
+    const [friends, setFriends] = useState<Friend[]>([]);
     const [showPopup, setPop] = useState(
         localStorage.getItem('show') !== 'false'
     )
 
     const fetchUser = () => {
-        const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
-        fetchUser.then((responce)=>{
-            if (responce.status === 200){
-                const fetchedUser = responce.data;
+        const fetchUser = axios.get("http://localhost:3003/user/me", { withCredentials: true })
+        fetchUser.then((response) => {
+            if (response.status === 200) {
+                const fetchedUser = response.data;
                 const user: User = {
                     id: fetchedUser.id,
-                    username: fetchedUser.name,
+                    name: fetchedUser.name,
                     image: fetchedUser.image
-                } 
+                }
                 SetUSer(user);
             }
-        })
-        .catch((err)=>{
-            console.log(err);
+        }).catch((error) => {
+            console.error("Error fetching user:", error);
         })
     }
+
+    const fetchFriends = () => {
+        axios.get("http://localhost:3003/friend", { withCredentials: true })
+            .then((response) => {
+                if (response.status === 200) {
+                    setFriends(response.data);
+                } else {
+                    console.error("Failed to fetch friends data:", response.statusText);
+                }
+            })
+            .catch((error) => {
+                console.error("Error fetching friends:", error);
+            });
+    };
+
     const closePopup = (value: boolean) => {
         setPop(value);
         localStorage.setItem('show', value ? 'true' : 'false');
     }
-    const handleLogout =() => {
-        const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
-        req.then((responce)=>{
-            if (responce.status===200){
+
+    const handleLogout = () => {
+        const req = axios.get('http://localhost:3003/user/logout', { withCredentials: true })
+        req.then((response) => {
+            if (response.status === 200) {
                 localStorage.setItem('Logged', 'false')
                 localStorage.setItem('show', 'true')
                 window.location.reload()
             }
-        }).catch((err)=>{
-            if (err.code === "ERR_BAD_REQUEST"){
+        }).catch((error) => {
+            if (error.code === "ERR_BAD_REQUEST") {
                 localStorage.setItem('Logged', 'false')
                 localStorage.setItem('show', 'true')
                 window.location.reload()
             }
-            console.log(err)
+            console.error("Logout error:", error)
         })
-        
     }
-    useEffect(()=>{
-    fetchUser();
-}, []);
-return (
-    <div className="parent">
 
-    {/* <div>
-        <img src={User?.image} style={{width: 150,borderRadius: 100}}></img>
-        <h1>L3eeeb lia mea krk a si {User?.username}</h1>
-        <h5>Wanna <a onClick={handleLogout}>Logout</a></h5>
-        
-    </div> */}
-    <div className="home">
-        {/* <p>Welcome to our cutting-edge web project! Experience real-time multiplayer Pong, a sleek user interface, and interactive chat. Our NestJS backend and React frontend ensure a secure, seamless experience. With stringent security measures, OAuth login, two-factor authentication, and comprehensive user profiles, we prioritize user safety. Our chat feature allows channel creation, direct messaging, and seamless player interaction. The game offers live Pong matches, a matchmaking system, and customizable gameplay options, all within a responsive environment. Join us as we redefine online gaming with innovation and excitement.</p> */}
-        <Link to="/game"><button className="gameBtn"><FontAwesomeIcon icon={faGamepad} />Play</button></Link>    
-    </div>
-    <div className="friends"> </div>
-    <div className="profile"> </div>
-    <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
-    
-    {showPopup && <FirstPop close={closePopup}/>}
+    useEffect(() => {
+        fetchUser();
+        fetchFriends();
+    }, []);
 
-    </div>
+    return (
+        <div className="parent">
+            <div className="home">
+                <Link to="/game"><button className="gameBtn"><FontAwesomeIcon icon={faGamepad} />Play</button></Link>
+            </div>
+            <div className="friends">
+            <Link to="/chat" className="chatlink"> 
+                <h2 className="friends-title">Friends:</h2>
+                <ul className="friends-list">
+                    {friends.map((friend) => (
+                    <li key={friend.id}>
+                        <img src={friend.image} alt={friend.name} style={{ width: "50px", borderRadius: "50%" }} />
+                        <span>{friend.name} </span>
+                        <span>({friend.login})</span>
+                    </li>
+                    ))}
+                </ul>
+            </Link>
+            </div>
+            <div className="profile"> </div>
+            <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
+
+            {showPopup && <FirstPop close={closePopup} />}
+        </div>
     );
 }
+
 export default Home;

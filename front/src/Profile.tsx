@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { useLocation } from "react-router-dom";
 import "./Profile.css";
@@ -6,47 +6,42 @@ import History from './History';
 import Statistics from './Statistics';
 
 
-const Profile = ({user}) => {
-  const [curruser, setcurrUser] = useState<null | User>(null);
-  const [incomingUser, setincomingUser] = useState<null | User>(null);
+const Profile = ({ user }) => {
+  const [curruser, setCurrUser] = useState<null | User>(null);
+  const [incomingUser, setIncomingUser] = useState<null | User>(null);
+  const [friendRequestSent, setFriendRequestSent] = useState(false);
+  const [friendBlocked, setFriendBlocked] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    setIncomingUser(location.state?.user);
+  }, [location.state?.user]);
+
+  useEffect(() => {
+    fetchUser();
+  }, []);
 
   const fetchUser = async () => {
     try {
-      axios.get("http://localhost:3003/user/me", {
-        withCredentials: true,
-      }).then((res) => {
-        setcurrUser(res.data);
-      }
-      );
+      const response = await axios.get("http://localhost:3003/user/me", { withCredentials: true });
+      setCurrUser(response.data);
     } catch (error) {
-      alert("Error fetching user:", error);
-      // console.error("Error fetching data:", error);
+      console.error("Error fetching user:", error);
     }
   }
 
-  useEffect(() => {
-    console.log("new user : ", location.state?.user);
-    setincomingUser(location.state?.user);
-
-    if (!location.state?.user) {
-      fetchUser();
-    } else {
-      setcurrUser(location.state.user);
-    }
-    console.log(location.state?.user);
-  }, []);
-
-  const [friendRequestSent, setFriendRequestSent] = useState(false);
-  const [friendBlocked, setFriendBlocked] = useState(false);
-
   const handleFriendRequest = () => {
+    if (!incomingUser || !incomingUser.login) {
+      console.error("Incoming user object or login property is undefined");
+      return;
+    }
+
     const baseURL = "http://localhost:3003/friend";
 
-    axios
-      .post(`${baseURL}/invite`, { invited: user.login }, { withCredentials: true })
+    axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true })
       .then((response) => {
         setFriendRequestSent(true);
+        console.log("Friend request sent:", response.data);
       })
       .catch((error) => {
         console.error("Error sending friend request:", error.message);
@@ -54,9 +49,14 @@ const Profile = ({user}) => {
   };
 
   const handleBlock = () => {
+    if (!incomingUser || !incomingUser.login) {
+      console.error("Incoming user object or login property is undefined");
+      return;
+    }
+
     const baseURL = "http://localhost:3003/user";
     axios
-      .post(`${baseURL}/block`, { blocked: user.login }, { withCredentials: true })
+      .post(`${baseURL}/block`, { blocked: incomingUser.login }, { withCredentials: true })
       .then((response) => {
         setFriendBlocked(true);
       })
@@ -82,32 +82,29 @@ const Profile = ({user}) => {
             className="UserImg"
             style={{ width: "100px" }}
           />
-          <p className="Name">{incomingUser.name}</p>
-          {/* <p className="Bio">{user.bio}</p> */}
-          {incomingUser.id != curruser.id && (
+         <p className="Name">{incomingUser?.id}</p>
+          {incomingUser && incomingUser.id !== curruser?.id && (
             <div className="status">
               <button
                 className={`block ${friendBlocked ? "disabled" : ""}`}
                 onClick={handleBlock}
                 disabled={friendBlocked}
-              >
+              >block
                 {friendBlocked ? "Friend blocked" : "Block this person"}
               </button>
               <button
                 className={`invite ${friendRequestSent ? "disabled" : ""}`}
                 onClick={handleFriendRequest}
                 disabled={friendRequestSent}
-              >
-                {friendRequestSent
-                  ? "Friend Request Sent"
-                  : "Send a friend request"}
+              >invite
+                {friendRequestSent ? "Friend Request Sent" : "Send a friend request"}
               </button>
             </div>
           )}
         </div>
       )}  
-      <History user={user} />
-      <Statistics user={user} />
+      <History user={incomingUser || curruser} />
+      <Statistics user={incomingUser || curruser} />
     </div>
   );
 };

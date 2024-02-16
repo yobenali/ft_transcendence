@@ -77,9 +77,9 @@ export class FriendService {
                 status : "ACCEPTED"
             }
         })
-        // console.log('>', reqStatus)
         if (reqStatus.count == 0)
-            throw new Error('Friend request not found')
+        throw new Error('Friend request not found')
+        console.log('>', reqStatus)
         const addedUser = await this.prisma.user.update({
             where:{
                 id: me.id
