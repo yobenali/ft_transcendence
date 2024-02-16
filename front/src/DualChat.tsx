@@ -77,6 +77,9 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         getCurrentUser();
         console.log("Selected User : ", SelectedUser)
         isMuted();
+        return () => {
+            console.log("DualChat component unmounted.");
+          };
     }, [SelectedUser]);
 
     const handleListMsg = () => {

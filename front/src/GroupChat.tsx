@@ -7,6 +7,7 @@ import AddPop from './Popup/AddPop'
 import EditPop from './Popup/EditPop'
 import { type } from "os";
 import toast, { Toaster } from 'react-hot-toast';
+import userEvent from "@testing-library/user-event";
 
 interface Group{
   id: string;
@@ -55,6 +56,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     const [edit, setEdit] = useState<boolean>(false);
     const [currUser, setCurrUser] = useState<User | null>(null);
     const [ismute, setIsMute] = useState<boolean>(false);
+    const [Banned, setIsBanned] = useState<boolean>(false);
     // const [Msg, setMsg] = useState<{ login: string; msg: string; }[]>([]);
     // console.log("Selected Group in GroupChat", selectedGroup);
     const getCurrentUser = () => {
@@ -77,6 +79,10 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
       getCurrentUser();
       fetchBlockedUsers();
       isMuted();
+      isBanned();
+      return () => {
+        console.log("DualChat component unmounted.");
+      };
     },[selectedGroup]);
     
     const handleListMsg = () => {
@@ -95,13 +101,13 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
       }
     };
     
-    useEffect(() => {
-      console.log("Curruser id : ", currUser?.id);
-      console.log("selectedgroup owner id : ", selectedGroup?.ownerId);
-      console.log("selectedgroup owner id : ", selectedGroup?.admins);
-      // console.log("Selected Group in GroupChat", selectedGroup?.admins);
-    }
-    , [currUser]);
+    // useEffect(() => {
+    //   console.log("Curruser id : ", currUser?.id);
+    //   console.log("selectedgroup owner id : ", selectedGroup?.ownerId);
+    //   console.log("selectedgroup owner id : ", selectedGroup?.admins);
+    //   // console.log("Selected Group in GroupChat", selectedGroup?.admins);
+    // }
+    // , [currUser]);
 
     const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         const selectedValue = event.target.value;
@@ -143,78 +149,92 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
               axios.post('http://localhost:3003/chat/isMuted', { room: selectedGroup?.id }, { withCredentials: true }).then((res) => {
                 setIsMute(res.data);
                 if (ismute == true)
-                toast.error("You are muted in this group for some time. You can't send messages.");
+                  toast.error("You are muted in this group for some time. You can't send messages.");
               // console.log("IS mdute? : ", ismute);
             });
           }
+          const isBanned = () => {
+            axios.post('http://localhost:3003/chat/isBanned', { grpName: selectedGroup?.id , userID:currUser?.id}, { withCredentials: true }).then((res) => {
+              setIsBanned(res.data);
+              console.log (">>>>>>>>>>>>>>>>",res.data)
+              if (Banned == true)
+                toast.error("You are banned from this group. You can't send messages.");
+            });
+          }
+      
+
           const blocked_ids = blocked_list.map(user => user.id);
 
           // Filter messages based on blocked_ids
           const filteredMessages = messages.filter(msg => !blocked_ids.includes(parseInt(msg.sendID)));
 
 
-    return (
-      <>
-        <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
-        <div className="GroupChat_Container">
-          <div className="Group_Header">
-            <img className='SelectedGroupImage' src={selectedGroup?.image} alt="img" />
-            <span className='SelectedGroupName'>{selectedGroup.id}</span>
-            <div className="GroupOptContainer">
-              <div className="GroupCustomSelect">
-                <select defaultValue={"Default"} className="GroupOpt" onChange={handleSelectChange}>
-                  <option value="Default" disabled>Select an option</option>
-                  <option value="leave" className="leave">Leave group</option>
-                  <option value="list" className="list">List users</option>
-                  {/* Check if user is admin/owner */}
-                  {currUser && (currUser.id === selectedGroup?.ownerId || selectedGroup?.admins.map(admin => admin.id).includes(currUser.id)) && (
-                    <>
-                      <option value="add" className="add">Add user</option>
-                      <option value="edit" className="edit">Edit Group</option>
-                    </>
-                  )}
-                  {/* <option value="list" className="list">list users</option> */}
-                </select>
+          return (
+            <>
+              <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
+              
+              <div className="GroupChat_Container">
+                {!Banned && (
+                  <div className="Group_Header">
+                    <img className='SelectedGroupImage' src={selectedGroup?.image} alt="img" />
+                    <span className='SelectedGroupName'>{selectedGroup.id}</span>
+                    <div className="GroupOptContainer">
+                      <div className="GroupCustomSelect">
+                        <select defaultValue={"Default"} className="GroupOpt" onChange={handleSelectChange}>
+                          <option value="Default" disabled>Select an option</option>
+                          <option value="leave" className="leave">Leave group</option>
+                          <option value="list" className="list">List users</option>
+                          {/* Check if user is admin/owner */}
+                          {currUser && (currUser.id === selectedGroup?.ownerId || selectedGroup?.admins.map(admin => admin.id).includes(currUser.id)) && (
+                            <>
+                              <option value="add" className="add">Add user</option>
+                              <option value="edit" className="edit">Edit Group</option>
+                            </>
+                          )}
+                          {/* <option value="list" className="list">list users</option> */}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {!Banned && (
+                  <div className="G_Msgs">
+                    {filteredMessages && Array.isArray(filteredMessages) && filteredMessages.map((value, index) => (
+                      <div className={'G_bubbleContainer' + (currUser?.id == value.sendID ? ' right' : ' left')} key={index}>
+                        <div className={'G_bubble' + (currUser?.id == value.sendID ? ' rightBubble' : ' leftBubble')}>
+                          {value.msg}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {!ismute && !Banned && (
+                  <div className='G_Com'>
+                    <input
+                      className="G_TBox"
+                      value={newMsg}
+                      placeholder='Type a message'
+                      onChange={(e) => {
+                        setNewMsg(e.target.value)
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          sendMessage();
+                        }
+                      }}
+                    />
+                    <button className="G_Send" onClick={sendMessage}>
+                      <i className="fa-solid fa-paper-plane"></i>
+                    </button>
+                  </div>
+                )}
+                {list && <ListPop ClosePop={setList} SelectedGroup={selectedGroup} />}
+                {add && <AddPop ClosePop={setAdd} SelectedGroup={selectedGroup} />}
+                {edit && <EditPop ClosePop={setEdit} SelectedGroup={selectedGroup} />}
               </div>
-            </div>
-          </div>
-          <div className="G_Msgs">
-            {filteredMessages && Array.isArray(filteredMessages) && filteredMessages.map((value, index) => (
-              <div className={'G_bubbleContainer' + (currUser?.id == value.sendID ? ' right' : ' left')} key={index}>
-                <div className={'G_bubble' + (currUser?.id == value.sendID ? ' rightBubble' : ' leftBubble')}>
-                  {value.msg}
-                </div>
-              </div>
-            ))}
-          </div>
-          {!ismute && (
-            <div className='G_Com'>
-              <input
-                className="G_TBox"
-                value={newMsg}
-                placeholder='Type a message'
-                onChange={(e) => {
-                  setNewMsg(e.target.value)
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    sendMessage();
-                  }
-                }}
-              />
-    
-              <button className="G_Send" onClick={sendMessage}>
-                <i className="fa-solid fa-paper-plane"></i>
-              </button>
-            </div>
-          )}
-          {list && <ListPop ClosePop={setList} SelectedGroup={selectedGroup} />}
-          {add && <AddPop ClosePop={setAdd} SelectedGroup={selectedGroup} />}
-          {edit && <EditPop ClosePop={setEdit} SelectedGroup={selectedGroup} />}
-        </div>
-      </>
-    );
-    
+            </>
+          );
+          
     
 };
 

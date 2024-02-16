@@ -11,7 +11,7 @@
 }
 
 
-.AddContainer{
+.AddContainer, .SendBTN{
     /* width: 100%; */
     height: inherit;
     color: white;
@@ -26,6 +26,10 @@
       /* box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28); */
       backdrop-filter: blur(5px);
       margin: 10px;
+}
+
+.SendBTN{
+    text-align: center;
 }
 
 .PotUsers{

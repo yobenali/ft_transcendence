@@ -47,22 +47,26 @@ function ListPop({ ClosePop, SelectedGroup }) {
                     console.error("Error fetching user list:", error);
                 });
             }
-        }, [SelectedGroup]);
-        
-        useEffect(() => {
+            console.log("currUser : ", currUser);
+            console.log("group info : ", groupInfo);
             if (currUser && groupInfo) {
                 if (currUser.id === groupInfo.ownerId) {
                     setUserRole('owner');
-                } else if (groupInfo.admins && groupInfo.admins.includes(currUser.id)) {
+                } else if (groupInfo.admins && groupInfo.admins.includes(parseInt(currUser.id))) {
                     setUserRole('admin');
                 } else {
                     setUserRole('member');
                 }
+                console.log(userRole);
                 // console.log("group admins : ", groupInfo.admins);
             }
-            // console.log(.Role);
-            console.log("user data : ", groupInfo);
-    }, [currUser, groupInfo, selectedUser, selects]);
+        }, [SelectedGroup]);
+        
+    //     useEffect(() => {
+    //         console.log("currUser : ", currUser);
+    //         console.log("groupInfo : ", groupInfo);
+    //         console.log("user data : ", groupInfo);
+    // }, []);
 
 
     const toggleDropdown = (userId) => {

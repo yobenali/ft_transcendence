@@ -12,7 +12,7 @@ function CreatePop({ ClosePop }) {
   const [groupName, setGroupName] = useState("");
   const [image, setImage] = useState<FormData>();
   const [GroupPass, setGroupPass] = useState("");
-  const [GroupType, setGroupType] = useState("");
+  const [GroupType, setGroupType] = useState("PUBLIC");
 
   const handleCheckBoxChange = () => {
     setisPrv((prev) => !prev);
@@ -33,6 +33,7 @@ function CreatePop({ ClosePop }) {
 
 
   const HandleGroupCreation = () => {
+    console.log("Group type", GroupType);
     axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
       .then((response) => {
         console.log(response);
