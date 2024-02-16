@@ -596,15 +596,28 @@ export class ChatService {
         //         type: ''
         //     }
         // })
-        await this.prisma.channel.update({
+        console.log('=>', userId, '=>', room)
+        const qdd = await this.prisma.channel.update({
             where:{
                 id: room
             },data:{
-                members: {
+                members:{
                     connect: [{id: userId}]
                 }
             }
         })
     }
+    async isUserBanned(userId: number, room: string){
+        const grp = await this.prisma.channel.findFirst({
+            where: {
+                id: room,
+                banned: {
+                    has: userId
+                }
+            }
+        })
+        if (grp)
+            return true
+        return false
+    }
 }
-

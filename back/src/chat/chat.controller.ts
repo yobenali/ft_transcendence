@@ -17,7 +17,7 @@ export class ChatController {
     @Post('addUser')
     async addUserToPrivateGrp(@Body() body){
       // body.room  body.userID
-      await this.chat.addUserToGrp(body.userID, body.room)
+      await this.chat.addUserToGrp(+body.userID, body.room)
     }
 
     @UseGuards(AtGuard)
@@ -167,6 +167,12 @@ export class ChatController {
     async getGrpInfo(@Param("room") room){
 
       return this.chat.grpInfo(room)      
+    }
+
+    @Post("isBanned")
+    async isBanned(@Body() body){
+      //body.userID body.grpName
+      return await this.chat.isUserBanned(+body.userID, body.grpName)
     }
 
     @Get(":room")
