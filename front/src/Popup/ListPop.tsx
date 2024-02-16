@@ -15,53 +15,45 @@ function ListPop({ ClosePop, SelectedGroup }) {
     const [selects, setSelects] = useState('');
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const fetchCurrentUser = () => {
-            axios.get('http://localhost:3003/user/me', { withCredentials: true })
-                .then((res) => {
-                    setCurrUser(res.data);
-                })
-                .catch(error => {
-                    console.error("Error fetching user:", error);
-                });
-            }
-            
-            const fetchGroupInfo = () => {
-                axios.get('http://localhost:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
-                .then((res) => {
-                    setGroupInfo(res.data);
-                })
-                .catch(error => {
-                    console.error("Error fetching group info:", error);
-                });
-            }
-            
-            if (SelectedGroup) {
-                fetchCurrentUser();
-                fetchGroupInfo();
-                axios.get('http://localhost:3003/chat/getGrpUsers/' + SelectedGroup.id, { withCredentials: true })
-                .then((res) => {
-                    setUserList(res.data);
-                })
-                .catch(error => {
-                    console.error("Error fetching user list:", error);
-                });
-            }
-            console.log("currUser : ", currUser);
-            console.log("group info : ", groupInfo);
-            if (currUser && groupInfo) {
-                if (currUser.id === groupInfo.ownerId) {
+    const fetchData = async () => {
+        try {
+            const [currentUserRes, groupInfoRes, groupUsersRes] = await Promise.all([
+                axios.get('http://localhost:3003/user/me', { withCredentials: true }),
+                axios.get(`http://localhost:3003/chat/getGrpInfo/${SelectedGroup.id}`, { withCredentials: true }),
+                axios.get(`http://localhost:3003/chat/getGrpUsers/${SelectedGroup.id}`, { withCredentials: true })
+            ]);
+    
+            setCurrUser(currentUserRes.data);
+            console.log("currUser : ", currentUserRes.data);
+            setGroupInfo(groupInfoRes.data);
+            console.log("group info : ", groupInfoRes.data);
+
+            setUserList(groupUsersRes.data);
+    
+            // Set userRole after fetching data
+            if (currentUserRes.data && groupInfoRes.data) {
+                console.log("rak dkhlti");
+                if (currentUserRes.data.id === groupInfoRes.data.ownerId) {
                     setUserRole('owner');
-                } else if (groupInfo.admins && groupInfo.admins.includes(parseInt(currUser.id))) {
+                    console.log("you became an owner");
+                } else if (groupInfoRes.data.admins && groupInfoRes.data.admins.some(admin => admin.id === currentUserRes.data.id)) {
                     setUserRole('admin');
+                    console.log("you became an admin");
                 } else {
                     setUserRole('member');
+                    console.log("you became a member");
+
                 }
-                console.log(userRole);
-                // console.log("group admins : ", groupInfo.admins);
+                // console.log("userRole : ", userRole);
             }
-        }, [SelectedGroup]);
-        
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        }
+    };
+    useEffect(() => {
+        fetchData();        
+    }, [SelectedGroup]);
+    
     //     useEffect(() => {
     //         console.log("currUser : ", currUser);
     //         console.log("groupInfo : ", groupInfo);
@@ -143,19 +135,19 @@ function ListPop({ ClosePop, SelectedGroup }) {
                             {dropdownOpen[user.id] && (
                                 <select className="selection" defaultValue={"Default"} onChange={(event) => handleOptionChange(event, user)}>
                                     <option value={"Default"} disabled>Select an option</option>
-                                    {userRole === 'admin' || userRole === 'owner' && (
+                                    {(userRole == 'admin' || userRole == 'owner') && (user.id != groupInfo.ownerId) && (
                                         <>
                                             <optgroup label="mute" style={{color: "black"}}>
                                                 <option value="5" className="5min">5 Minutes</option>
                                                 <option value="10" className="10min">10 Minutes</option>
                                                 <option value="30" className="30min">30 Minutes</option>
                                             </optgroup>
-                                            {userRole === 'owner' && groupInfo.admins && groupInfo.admins.some(admin => admin.id === user.id) && (
-                                                <option value="Remove from admin list" className="Remove_Admin">Remove from Admin List</option>
-                                            )}
-                                            {userRole === 'admin' || (userRole === 'owner' && groupInfo.admins && !groupInfo.admins.includes(user.id)) && (
+                                            {userRole && userRole === 'admin' || (userRole === 'owner' && groupInfo.admins && !groupInfo.admins.includes(user.id)) && (
                                                 <option value="Make admin" className="Make_Admin">Make Admin</option>
                                             )}
+                                            {/* {userRole === 'owner' && groupInfo.admins && groupInfo.admins.some(admin => admin.id === user.id) && (
+                                                <option value="Remove from admin list" className="Remove_Admin">Remove from Admin List</option>
+                                            )} */}
 
                                             {user.ismute && <option value="unmute">Unmute</option>}
                                             <option value="kick">Kick</option>

@@ -185,8 +185,9 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
                           <option value="leave" className="leave">Leave group</option>
                           <option value="list" className="list">List users</option>
                           {/* Check if user is admin/owner */}
-                          {currUser && (currUser.id === selectedGroup?.ownerId || selectedGroup?.admins.map(admin => admin.id).includes(currUser.id)) && (
+                          {currUser && (currUser.id === selectedGroup?.ownerId || selectedGroup?.admins.some(admin => admin.id === currUser?.id)) && (
                             <>
+                            {/* groupInfoRes.data.admins.some(admin => admin.id === currentUserRes.data.id) */}
                               <option value="add" className="add">Add user</option>
                               <option value="edit" className="edit">Edit Group</option>
                             </>

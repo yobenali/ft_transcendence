@@ -71,9 +71,9 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
     };
 
     useEffect(() => {
-        if (SelectedUser) {
-            handleListMsg();
-        }
+        // if (SelectedUser) {
+        handleListMsg();
+        // }
         getCurrentUser();
         console.log("Selected User : ", SelectedUser)
         isMuted();
