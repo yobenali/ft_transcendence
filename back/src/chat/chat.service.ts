@@ -109,7 +109,6 @@ export class ChatService {
         const group = await this.prisma.channel.create({
             data:{
                 id : grp.grpName,
-                image: grp.grpImg,
                 ownerId: grp.ownerID,
                 admins: {
                     connect: [{id:grp.ownerID}]
@@ -533,23 +532,31 @@ export class ChatService {
         return 'unbanned'
     }
 //jrb meak hdchi a mehdi
-    async changeGrpImage(data: GrpModifDto){
+    async changeGrpImage(newImg: string, room: string){
         try{
-            const grp = await this.prisma.channel.findFirstOrThrow({
+
+            await new Promise(resolve =>setTimeout(resolve, 1000))
+            console.log(room)
+            const grp = await this.prisma.channel.findFirst({
                 where: {
-                    id: data.grpName
+                    id: room
                 }
             })
-            let path = 'http://192.168.8.130:3003/user/'+data.grpImg
-            if (grp.image === path)
+
+            console.log(grp)
+            if (!grp)
                 return 
+            let path = 'http://192.168.8.130:3003/user/'+ newImg
+            console.log("=>", room)
+            console.log("=>", path)
             await this.prisma.channel.update({
                 where:{
-                    id: data.grpName
+                    id: room
                 },data:{
-                    image: data.grpImg
+                    image: path
                 }
             })
+            console.log("65656565656565")
             return 'update'
         }catch(e)
         {

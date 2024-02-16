@@ -129,7 +129,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
       };
 
       const fetchBlockedUsers = () => {
-        axios.get("http://localhost:3003/user/blocked_list", { withCredentials: true })
+        axios.get("http://192.168.8.130:3003/user/blocked_list", { withCredentials: true })
             .then((resp) => {
                 console.log("resp: ", resp.data);
                 setBlockList(resp.data);
@@ -140,7 +140,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
             }
             
             const isMuted = () => {
-              axios.post('http://localhost:3003/chat/isMuted', { room: selectedGroup?.id }, { withCredentials: true }).then((res) => {
+              axios.post('http://192.168.8.130:3003/chat/isMuted', { room: selectedGroup?.id }, { withCredentials: true }).then((res) => {
                 setIsMute(res.data);
                 if (ismute == true)
                 toast.error("You are muted in this group for some time. You can't send messages.");
@@ -151,7 +151,6 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
 
           // Filter messages based on blocked_ids
           const filteredMessages = messages.filter(msg => !blocked_ids.includes(parseInt(msg.sendID)));
-
 
     return (
       <>

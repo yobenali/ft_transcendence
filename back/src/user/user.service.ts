@@ -81,9 +81,7 @@ async getIs1stLog(userID: number){
  }
 
  changeAvatar(newAvatar: string, user){
-    
-    if (newAvatar != user.image)
-    {
+    if (newAvatar != user.image){
         //TODO : GET PATH FROM ENV
         let path = 'http://192.168.8.130:3003/user/'+newAvatar
         console.log('=>',path)
@@ -93,8 +91,7 @@ async getIs1stLog(userID: number){
             }, 
             data: {
                 image: path
-            }
-        })
+            }})
         return tt;
     }
     return
@@ -104,6 +101,7 @@ async getIs1stLog(userID: number){
         where:{
             id:userId
         }
+    
     })
     if (!find)
         return 'cant find corresponding user'

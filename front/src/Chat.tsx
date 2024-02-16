@@ -103,7 +103,7 @@ const Chat = () => {
     useEffect(() =>{
       ListFriends();
       ListGroups();
-    }, []);
+    }, [JoinBool,CreateBool, BlockBool, selectedGroup]);
     
     useEffect(() => {
       // if (SelectedUser){
