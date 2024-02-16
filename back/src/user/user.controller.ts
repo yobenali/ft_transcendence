@@ -86,6 +86,12 @@ export class UserController {
     const userId = me.id
     await this.userService.deleteUserFromDb(userId)
   }
+
+  @Get('Status/:userID')
+  // @UseGuards(AtGuard)
+  async getPlayerStatus(@Param("userID") userID){
+      return await this.userService.getStatus(+userID)
+  }
  //TODO change avatar 
  //TODO change username
 }
