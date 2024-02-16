@@ -22,7 +22,7 @@ const Navbar = () => {
 
     
     const fetchUser = () => {
-        const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
+        const fetchUser = axios.get("http://192.168.8.130:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
 
@@ -40,7 +40,7 @@ const Navbar = () => {
         })
     }
     const handleLogout =() => {
-        const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
+        const req = axios.get('http://192.168.8.130:3003/user/logout', {withCredentials: true})
         req.then((responce)=>{
             if (responce.status===200){
                 localStorage.setItem('Logged', 'false')

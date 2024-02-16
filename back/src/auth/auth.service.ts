@@ -24,7 +24,7 @@ export class AuthService {
       where : {id: parseInt(userId)},
       data: {
         rt: rfToken,
-        isOnline: true
+        userState: 'ONLINE'
       }
     })
   }
@@ -47,7 +47,7 @@ export class AuthService {
         id: parseInt(obj.id),
         image: obj.image,
         rt: obj.rt,
-        isOnline: true
+        userState: 'ONLINE'
       }})
   }
   

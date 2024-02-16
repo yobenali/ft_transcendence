@@ -5,6 +5,7 @@ import { GetUser } from "../../user/user.decorator";
 import { ProfileService } from 'src/profile/profile.service';
 import { UserController } from 'src/user/user.controller';
 import { UserDto } from '../User_dto/user.dto';
+
 @Controller('user')
 export class BlockController {
     constructor(private readonly blockService: BlockService,

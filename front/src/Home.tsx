@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import './Home.css'
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -8,7 +8,7 @@ import FirstPop from "./Popup/firstLoginPop";
 import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
 
-const socket = io('http://localhost:3003/game', {transports: ['websocket']})
+const socket = io('http://192.168.8.130:3003/game', {transports: ['websocket']})
 
 interface User {
     id: number,
@@ -21,7 +21,8 @@ function Home(): JSX.Element {
     const [User, SetUSer] = useState<User | null>();
     const [showPopup, setPop] = useState(
         localStorage.getItem('show') !== 'false'
-    )
+        )
+  const canvasRef = useRef<HTMLCanvasElement|null>(null)
     const handleJoinQ = () => {
         socket.emit('JoinQueue')}
 
@@ -29,7 +30,7 @@ function Home(): JSX.Element {
             socket.emit('quitGame')
         }
         const fetchUser = () => {
-        const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
+        const fetchUser = axios.get("http://192.168.8.130:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
                 const fetchedUser = responce.data;
@@ -50,7 +51,7 @@ function Home(): JSX.Element {
         localStorage.setItem('show', value ? 'true' : 'false');
     }
     const handleLogout =() => {
-        const req = axios.get('http://localhost:3003/user/logout', {withCredentials: true})
+        const req = axios.get('http://192.168.8.130:3003/user/logout', {withCredentials: true})
         req.then((responce)=>{
             if (responce.status===200){
                 localStorage.setItem('Logged', 'false')
@@ -67,7 +68,12 @@ function Home(): JSX.Element {
         })
         
     }
+    
     useEffect(()=>{
+        const canvas = canvasRef.current
+        if (!canvas) return 
+        const context = canvas.getContext('2d')
+        if (!context) return
     fetchUser();
 }, []);
 return (
@@ -81,7 +87,7 @@ return (
     <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
     
     {showPopup && <FirstPop close={closePopup}/>}
-
+    {/* <canvas ref={canvasRef} width={width} height={}/>) */}
     </div>
     );
 }

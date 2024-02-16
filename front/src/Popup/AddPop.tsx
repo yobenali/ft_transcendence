@@ -11,7 +11,7 @@ function AddPop ({ ClosePop, SelectedGroup }) {
     const [userID, setUserID] = useState();
 
     const GetFriends = () => {
-        axios.get('http://localhost:3003/friend/list', { withCredentials: true })
+        axios.get('http://192.168.8.130:3003/friend/list', { withCredentials: true })
         .then((res) => {
             setUserList(res.data);
         })

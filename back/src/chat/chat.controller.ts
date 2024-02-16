@@ -109,6 +109,7 @@ export class ChatController {
       return await this.chat.createGroup(grpInfo)
     }
 
+
     @Post("join_channel")
     @UseGuards(AtGuard)
     async joinGrp(@GetUser() me, @Body() body){
@@ -143,15 +144,13 @@ export class ChatController {
       return await this.chat.removePassword(data)
     }
 
-    @Post("updateGrpImg")
+    @Post("updateGrpImg/:grp")
     @UseInterceptors(FileInterceptor('photo', {dest:"./uploads"}))
     @UseGuards(AtGuard)
-    async updategrpImage(@Body() body, @GetUser() me,@UploadedFile() file){
-      const data = new GrpModifDto()
-      data.grpName = body.grpName
-      data.grpImg = file
-      data.ownerID = me.id
-       return await this.chat.changeGrpImage(data)
+    async updategrpImage(@Body() body,@UploadedFile() file, @Param('grp') grp){
+      console.log("=>", file)
+      console.log("=><=><=>"+grp)
+       return await this.chat.changeGrpImage(file.path, grp)
     }
 
     //

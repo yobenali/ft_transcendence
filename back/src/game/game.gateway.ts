@@ -308,8 +308,9 @@ export class GameGateway implements OnGatewayConnection{
                 "P2PaddleColor": customs.P2PaddleColor,
                 "map": customs.P2map
             })
+            // TODO set INGAME
+            this.gameService.setInGame(match, true)
             match.date = new Date(Date.now()+ 60*1000)
-            console.log('=', match.date) 
           }
         }
   }
@@ -331,6 +332,8 @@ export class GameGateway implements OnGatewayConnection{
 
   @SubscribeMessage("quitGame")
   async quitGame(@ConnectedSocket() client: Socket){
+    if (!client.handshake.headers.cookie)
+      return 
     let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
     this.Game.forEach((value)=>{
       if (userId === value.P1ID || userId === value.P2ID){
@@ -338,6 +341,7 @@ export class GameGateway implements OnGatewayConnection{
           this.connected.get(value.P2ID).id]).emit('isgame', false)
           //ADD MATCH DATA AND STUFF...
           this.customs.delete(value.matchId)
+          this.gameService.setInGame(value, false)
         this.Game.delete(value)
       }
     })
@@ -345,6 +349,8 @@ export class GameGateway implements OnGatewayConnection{
 
   @SubscribeMessage('isgame')
   async isGame(@ConnectedSocket() client:Socket){
+    if (!client.handshake.headers.cookie)
+      return 
     let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
     let find: boolean = false
     this.Game.forEach((value)=>{

@@ -82,28 +82,28 @@ function ListPop({ ClosePop, SelectedGroup }) {
             setSelects(selectedValue);
         }
         if (selectedValue === 'kick') {
-            axios.post('http://localhost:3003/chat/kick', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
+            axios.post('http://192.168.8.130:3003/chat/kick', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("kick resp : ",resp);
             });
         } 
         else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
-            axios.post('http://localhost:3003/chat/mute', {grpName: groupInfo?.id , bannedID: user?.id, banTime:selectedValue}, {withCredentials:true}).then((resp)=>{
+            axios.post('http://192.168.8.130:3003/chat/mute', {grpName: groupInfo?.id , bannedID: user?.id, banTime:selectedValue}, {withCredentials:true}).then((resp)=>{
                 console.log(resp);
             })
         }
         else if (selectedValue === 'ban') {
-            axios.post('http://localhost:3003/chat/ban', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
+            axios.post('http://192.168.8.130:3003/chat/ban', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("ban resp : ",resp);
             });
         }
         else if (selectedValue === 'unban') {
-            axios.post('http://localhost:3003/chat/unban', { grpName: groupInfo?.id, unbanned: user?.id }, { withCredentials: true }).then((resp)=>{
+            axios.post('http://192.168.8.130:3003/chat/unban', { grpName: groupInfo?.id, unbanned: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("unban resp : ",resp);
             }
             );
         }
         else if (selectedValue === 'Make admin') {
-            axios.post('http://localhost:3003/chat/admins/add', { grpName: groupInfo?.id, joininID: user?.id }, { withCredentials: true }).then((resp)=>{
+            axios.post('http://192.168.8.130:3003/chat/admins/add', { grpName: groupInfo?.id, joininID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("Make_Admin resp : ",resp);
                 toast.success("User is now an admin")
             });

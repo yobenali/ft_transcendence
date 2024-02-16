@@ -13,7 +13,7 @@ const Profile = ({user}) => {
 
   const fetchUser = async () => {
     try {
-      axios.get("http://localhost:3003/user/me", {
+      axios.get("http://192.168.8.130:3003/user/me", {
         withCredentials: true,
       }).then((res) => {
         setcurrUser(res.data);
@@ -41,7 +41,7 @@ const Profile = ({user}) => {
   const [friendBlocked, setFriendBlocked] = useState(false);
 
   const handleFriendRequest = () => {
-    const baseURL = "http://localhost:3003/friend";
+    const baseURL = "http://192.168.8.130:3003/friend";
 
     axios
       .post(`${baseURL}/invite`, { invited: user.login }, { withCredentials: true })
@@ -54,7 +54,7 @@ const Profile = ({user}) => {
   };
 
   const handleBlock = () => {
-    const baseURL = "http://localhost:3003/user";
+    const baseURL = "http://192.168.8.130:3003/user";
     axios
       .post(`${baseURL}/block`, { blocked: user.login }, { withCredentials: true })
       .then((response) => {
