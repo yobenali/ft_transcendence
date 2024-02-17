@@ -11,7 +11,7 @@ function ChatView({message}: {message : Msg[]}): JSX.Element {
     const [messages, setmsg] = useState<Msg[]>([])
     const fetchMsg = async () => {
         if (message[0]){
-            const rsp = await axios.get('http://192.168.8.130:3003/chat/'+message[0].roomName,
+            const rsp = await axios.get('http://172.18.117.43:3003/chat/'+message[0].roomName,
             {withCredentials: true})
             console.log('//// ', rsp.data)
             setmsg([...rsp.data])

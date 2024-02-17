@@ -43,7 +43,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
   // const [groups, setGroups] = useState([]);
   
   // const ListGroups = () => {
-  //   axios.get("http://192.168.8.130:3003/chat/groups", { withCredentials: true })
+  //   axios.get("http://172.18.117.43:3003/chat/groups", { withCredentials: true })
   //     .then((response) => {
   //       setGroups(response.data);
   //       console.log(response);
@@ -70,7 +70,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
         handleFriendClick(user);
         setActiveGroup(null); // Reset activeGroup state
         setActiveFriend(user.channelID);
-        axios.get('http://192.168.8.130:3003/chat/' + channelID , { withCredentials: true }).then((response) => {
+        axios.get('http://172.18.117.43:3003/chat/' + channelID , { withCredentials: true }).then((response) => {
           setMsg(response);
         }
       );

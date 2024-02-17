@@ -37,7 +37,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
 
 
     const getCurrentUser = () => {
-        axios.get('http://192.168.8.130:3003/user/me', { withCredentials: true })
+        axios.get('http://172.18.117.43:3003/user/me', { withCredentials: true })
             .then((res) => {
                 // console.log(res.data);
                 setCurrUser(res.data);
@@ -63,7 +63,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
             console.log("invite triggered");
         } else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
             console.log('mute triggered');
-            axios.post('http://192.168.8.130:3003/chat/mute', { bannedID: SelectedUser?.id }, { withCredentials: true });
+            axios.post('http://172.18.117.43:3003/chat/mute', { bannedID: SelectedUser?.id }, { withCredentials: true });
         } else if (selectedValue === 'viewProfile') {
             console.log("profile triggered");
             navigate(`/profile/${SelectedUser?.name}`, { state: { user: SelectedUser } });
@@ -83,7 +83,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
     }, [SelectedUser]);
 
     const handleListMsg = () => {
-        axios.get('http://192.168.8.130:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
+        axios.get('http://172.18.117.43:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
             .then((res) => {
                 console.log("DATA")
                 console.log(res.data);
@@ -96,7 +96,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
     };
 
     const isMuted = () => {
-        axios.post('http://localhost:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
+        axios.post('http://172.18.117.43:300:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
             console.log("IS mute? : ", res.data);
         });
     }

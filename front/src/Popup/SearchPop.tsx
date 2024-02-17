@@ -18,7 +18,7 @@ function SearchPop({ ClosePop }: SearchPopProps) {
   const handleSearch = async (event) => {
       if (event.key === 'Enter') {
         const searchTermValue = event.target.value;
-        const response = await axios.get('http://192.168.8.130:3003/profile/user/' + searchTermValue, { withCredentials: true });
+        const response = await axios.get('http://172.18.117.43:3003/profile/user/' + searchTermValue, { withCredentials: true });
         console.log(" : ", response.data);
         if(response.data === "user not found")
             toast.error("user does not exist")
