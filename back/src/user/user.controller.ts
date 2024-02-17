@@ -92,6 +92,6 @@ export class UserController {
   async getPlayerStatus(@Param("userID") userID){
       return await this.userService.getStatus(+userID)
   }
- //TODO change avatar 
+
  //TODO change username
 }
