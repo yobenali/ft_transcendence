@@ -7,7 +7,7 @@ import * as cookieParser from 'cookie-parser';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.enableCors({
-    origin: ["http://172.18.117.43:3000"], // Add the home page URL to the allowed origins
+    origin: ["http://10.14.57.132:3000"], // Add the home page URL to the allowed origins
     methods: ['POST', 'PUT', 'GET', 'PATCH'],
     credentials: true,
     // preflightContinue: false,

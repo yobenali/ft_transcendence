@@ -83,7 +83,7 @@ async getIs1stLog(userID: number){
  changeAvatar(newAvatar: string, user){
     if (newAvatar != user.image){
         //TODO : GET PATH FROM ENV
-        let path = 'http://172.18.117.43:3003/user/'+newAvatar
+        let path = 'http://10.14.57.132:3003/user/'+newAvatar
         console.log('=>',path)
         const tt = this.prisma.user.update({
             where:{

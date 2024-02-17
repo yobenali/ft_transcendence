@@ -11,9 +11,9 @@ export class FortyTwoStrategy extends PassportStrategy(Strategy, '42')
   constructor(private readonly authService: AuthService,
               private readonly jwt: JwtService) {
     super({
-      clientID: 'u-s4t2ud-8d04fc215b787608830fac45fcc1e3a5e0de84d9470d99c83265e196f8269dbb',
-      clientSecret: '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',
-      callbackURL: 'http://172.18.117.43:3003/auth/42/callback',
+      clientID: 'u-s4t2ud-4d200b1517048fecc777655aa50ced0d27260dd98dca7141804cd1ff52e6b4e6',
+      clientSecret: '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',
+      callbackURL: 'http://10.14.57.132:3003/auth/42/callback',
       passReqToCallback: true
     });
   }
