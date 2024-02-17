@@ -8,9 +8,9 @@ import Statistics from './Statistics';
 const Profile = ({ user }) => {
   const [curruser, setCurrUser] = useState<null | User>(null);
   const [incomingUser, setIncomingUser] = useState<null | User>(null);
-  const [friendRequestStatus, setFriendRequestStatus] = useState<string | null>(null);
+  const [friendRequestSent, setFriendRequestSent] = useState(false);
   const [friendBlocked, setFriendBlocked] = useState(false);
-  const [isFriend, setIsFriend] = useState(false);
+  const [isFriend, setIsFriend] = useState(false); // New state to track if the incoming user is a friend
   const location = useLocation();
 
   useEffect(() => {
@@ -22,8 +22,10 @@ const Profile = ({ user }) => {
   }, []);
 
   useEffect(() => {
-    checkFriendStatus();
-  }, [incomingUser]);
+    if (curruser && incomingUser) {
+      checkFriendshipStatus();
+    }
+  }, [curruser, incomingUser]);
 
   const fetchUser = async () => {
     try {
@@ -34,43 +36,31 @@ const Profile = ({ user }) => {
     }
   }
 
-  const checkFriendStatus = async () => {
-    if (!incomingUser || !incomingUser.id) return;
-
+  const checkFriendshipStatus = async () => {
     try {
-      const response = await axios.get(`http://192.168.8.114:3003/friend/request/status`);
-      setFriendRequestStatus(response.data.status);
-      setIsFriend(response.data.status === 'accepted');
+      const response = await axios.get("http://192.168.8.114:3003/friend", { withCredentials: true });
+      const friends = response.data;
+      const isFriend = friends.some(friend => friend.id === incomingUser.id);
+      setIsFriend(isFriend);
     } catch (error) {
-      console.error("Error fetching friend request status:", error);
+      console.error("Error checking friendship status:", error);
     }
-  };
+  }
 
-  const handleFriendRequest = async () => {
+  const handleFriendRequest = () => {
     if (!incomingUser || !incomingUser.login) {
       console.error("Incoming user object or login property is undefined");
       return;
     }
-
-    try {
-      const friendRequestsResponse = await axios.get("http://192.168.8.114:3003/friend/list", { withCredentials: true });
-      const friendRequests = friendRequestsResponse.data;
-      console.log("Friend requests:", friendRequestsResponse.data);
-      const isFriendRequestSent = friendRequests.some(request => request.id === incomingUser.id);
-      
-      if (isFriendRequestSent) {
-        console.log("Friend request already sent to this user");
-        return;
-      }
-
-      const baseURL = "http://192.168.8.114:3003/friend";
-      const inviteResponse = await axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true });
-      setFriendRequestStatus("sent");
-      setIsFriend(false);
-      console.log("Friend request sent:", inviteResponse.data);
-    } catch (error) {
-      console.error("Error sending friend request:", error.message);
-    }
+    const baseURL = "http://192.168.8.114:3003/friend";
+    axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true })
+      .then((response) => {
+        setFriendRequestSent(true);
+        console.log("Friend request sent:", response.data);
+      })
+      .catch((error) => {
+        console.error("Error sending friend request:", error.message);
+      });
   };
 
   const handleBlock = () => {
@@ -78,69 +68,36 @@ const Profile = ({ user }) => {
       console.error("Incoming user object or login property is undefined");
       return;
     }
-  
-    const baseURL = "http://192.168.8.114:3003/user";
-    axios
-      .post(`${baseURL}/block`, { blocked: incomingUser.login }, { withCredentials: true })
-      .then((response) => {
-        setFriendBlocked(true);
-        console.log("User blocked successfully");
-      })
-      .catch((error) => {
-        console.error("Error blocking user:", error.message);
-      });
-  };
-  // const handleAccept = () => {
-  //   if (!incomingUser || !incomingUser.login) {
-  //     console.error("Incoming user object or login property is undefined");
-  //     return;
-  //   }
-  
-  //   const baseURL = "http://192.168.8.114:3003/friend/accept";
-  //   axios
-  //     .post(baseURL, { accepted: incomingUser.login }, { withCredentials: true })
-  //     .then((response) => {
-  //       console.log("Friend request accepted successfully");
-  //     })
-  //     .catch((error) => {
-  //       console.error("Error accepting friend request:", error.message);
-  //     });
-  // };
 
-  // const handleRefuse = () => {
-  //   if (!incomingUser || !incomingUser.login) {
-  //     console.error("Incoming user object or login property is undefined");
-  //     return;
-  //   }
-  
-  //   const baseURL = "http://192.168.8.114:3003/friend/refuse";
-  //   axios
-  //     .post(baseURL, { refused: incomingUser.login }, { withCredentials: true })
-  //     .then((response) => {
-  //       console.log("Friend request refused successfully");
-  //     })
-  //     .catch((error) => {
-  //       console.error("Error refusing friend request:", error.message);
-  //     });
-  // };
+    const baseURL = "http://192.168.8.114:3003/user";
+    axios.post(`${baseURL}/block`, { blocked: incomingUser.login }, { withCredentials: true })
+    .then((response) => {
+      setFriendBlocked(true);
+    })
+    .catch((error) => {
+      console.error("Error blocking user:", error.message);
+    });
+  };
 
   const handleRemove = () => {
     if (!incomingUser || !incomingUser.login) {
       console.error("Incoming user object or login property is undefined");
       return;
     }
-  
+
     const baseURL = "http://192.168.8.114:3003/friend/remove";
-    axios
-      .post(baseURL, { removed: incomingUser.login }, { withCredentials: true })
+    axios.post(baseURL, { removed: incomingUser.login }, { withCredentials: true })
       .then((response) => {
         console.log("Friend removed successfully");
+        setFriendRequestSent(false); // Reset the friend request status
       })
       .catch((error) => {
         console.error("Error removing friend:", error.message);
       });
   };
-  
+
+  const buttonText = isFriend ? "Remove User" : (friendRequestSent ? "Friend Request Sent" : "Send a friend request");
+
   return (
     <div className="Profile">
       {incomingUser && (
@@ -168,25 +125,17 @@ const Profile = ({ user }) => {
               >
                 {friendBlocked ? "Friend blocked" : "Block this person"}
               </button>
-              {friendRequestStatus === "pending" && (
-                <button className="pending">Friend Request Pending</button>
-              )}
-              {friendRequestStatus === "sent" && (
-                <button className="sent">Friend Request Sent</button>
-              )}
-              {friendRequestStatus === "accepted" && (
-                <button className="remove" onClick={handleRemove}>Remove User</button>
-              )}
-              {friendRequestStatus === "refused" && (
-                <button className="refused" onClick={handleFriendRequest}>Send Friend Request</button>
-              )}
-              {!isFriend && !friendRequestStatus && (
-                <button className="invite" onClick={handleFriendRequest}>Send Friend Request</button>
-              )}
+              <button
+                className={`invite ${friendRequestSent ? "disabled" : ""}`}
+                onClick={isFriend ? handleRemove : handleFriendRequest}
+                disabled={friendRequestSent || friendBlocked}
+              >
+                {buttonText}
+              </button>
             </div>
           )}
         </div>
-      )}  
+      )}
       <History user={incomingUser || curruser} />
       <Statistics user={incomingUser || curruser} />
     </div>
@@ -194,3 +143,4 @@ const Profile = ({ user }) => {
 };
 
 export default Profile;
+
