@@ -42,10 +42,10 @@ export class AuthController {
     res.cookie('Refresh-Token', req.user['rfsh'], {httpOnly: true});
     // if (this.authService.check2FaStatus(user.id))
     // {
-    //   res.redirect('https://192.168.8.130:3000/2fa')
+    //   res.redirect('https://172.18.117.43:3000/2fa')
     //   console.log('double auth is on')
     // }
-    res.redirect('http://192.168.8.130:3000/home');
+    res.redirect('http://172.18.117.43:3000/home');
 
   }
     
@@ -54,7 +54,7 @@ export class AuthController {
   checkLoggedStatus(@Req() req:Request){
     
     if (req.cookies['Access-Token'] === undefined){
-      // req.res.redirect('http://192.168.8.130:3000/login')
+      // req.res.redirect('http://172.18.117.43:3000/login')
       return {status: 404, msg: 'Not Logged'}
     }
     else{
