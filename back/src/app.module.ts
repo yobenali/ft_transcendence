@@ -14,6 +14,7 @@ import { BlockModule } from './relation/Block/block.module';
 import { ChatModule } from './chat/chat.module';
 import { GameGateway } from './game/game.gateway';
 import { GameModule } from './game/game.module';
+import { NotifsModule } from './notifs/notifs.module';
 
 @Module({
   imports: [AuthModule,
@@ -23,7 +24,8 @@ import { GameModule } from './game/game.module';
             FriendModule,
             BlockModule,
             ChatModule,
-            GameModule],
+            GameModule,
+            NotifsModule],
   controllers: [],
   providers: [],
 })

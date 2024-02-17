@@ -128,6 +128,13 @@ export class ChatController {
       return grps
     }
 
+    @Post('change_grpname')
+    @UseGuards(AtGuard)
+    async changeGroupName(@GetUser() me, @Body() body){
+      // body.room body.newName
+      return await this.chat.changeGrpName(body.room, body.newName)
+    }
+
     @Post('change_password')
     @UseGuards(AtGuard)
     async changePassword(@GetUser() me, @Body() body){

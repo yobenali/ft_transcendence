@@ -66,6 +66,33 @@ export class ChatService {
         return
     }
 
+    async changeGrpName(room: string, newName: string){
+        if (room === newName)
+            return 
+        const grp = await this.prisma.channel.findFirst({
+            where: {
+                id: room
+            }
+        })
+        if (!grp)
+            return 'grp not found'
+        const checkNewName = await this.prisma.channel.findFirst({
+            where:{
+                id: newName
+            }
+        })
+        if (checkNewName)
+            return 'Name already used'
+        await this.prisma.channel.update({
+            where:{
+                id: room
+            },data:{
+                id: newName
+            }
+        })
+        return 'done'
+    }
+
     async createMsg(channelID: string,
         sendID: number,
         msg: string){

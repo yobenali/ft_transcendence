@@ -16,6 +16,17 @@ async logout(user: number){
     }
 })
 }
+
+async getStatus(userId: number){
+    const status = await this.prisma.user.findFirst({
+        where:{
+            id: userId
+        },select:{
+            userState: true
+        }
+    })
+    return status
+}
 async setBio(userId: number, Bio: string)
 {
     const user = await this.prisma.user.update({
