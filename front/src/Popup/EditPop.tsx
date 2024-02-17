@@ -54,7 +54,18 @@ function ListPop({ ClosePop, SelectedGroup}) {
     }
   };
 
+  const handleNameUpdate = () => {
+    console.log("groupName : ",groupName);
+    if (groupName) {
+      axios.post('http://10.14.57.132:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
+        console.log("Current status : ",rsp);
+      }
+      );
+    }
+  }
+
   const HandleGroupEdit = (e: React.MouseEvent<HTMLButtonElement>) => {
+    handleNameUpdate();
     handleGstate(e);
   };
 
