@@ -12,6 +12,7 @@ function CreatePop({ ClosePop }) {
   const [groupName, setGroupName] = useState("");
   const [image, setImage] = useState<FormData>();
   const [GroupPass, setGroupPass] = useState("");
+  const [GroupType, setGroupType] = useState("PUBLIC");
 
   const handleCheckBoxChange = () => {
     setisPrv((prev) => !prev);
@@ -21,18 +22,17 @@ function CreatePop({ ClosePop }) {
   const handleGImage = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       let data = new FormData();
-      data.append('grpName', groupName);
       data.append('photo', e.target.files[0], e.target.files[0].name);
       setImage(data);
-      console.log(image);
+      console.log("=> ",e.target.files[0]);
     }
-
 
   };
 
 
   const HandleGroupCreation = () => {
-    axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, code:GroupPass}, { withCredentials: true })
+    console.log("Group type", GroupType);
+    axios.post('http://192.168.8.114:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
       .then((response) => {
         console.log(response);
       })
@@ -41,7 +41,8 @@ function CreatePop({ ClosePop }) {
       });
       
       if (image) {
-        axios.post('http://localhost:3003/chat/updateGrpImg', image, { withCredentials: true }).then((rsp) => {
+        console.log('gfdvsqhbkj  =>', groupName);
+        axios.post('http://192.168.8.114:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
           console.log(rsp);
         });
       }
@@ -49,14 +50,17 @@ function CreatePop({ ClosePop }) {
   const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
     const selectedValue = e.target.value;
     if (selectedValue === "private") {
+      setGroupType("PRIVATE");
       setisPrv(true);
       setisPublic(false);
       setisProtected(false);
     } else if (selectedValue === "protected") {
+      setGroupType("PROTECTED");
       setisProtected(true);
       setisPublic(false);
       setisPrv(false);
     } else {
+      setGroupType("PUBLIC");
       setisPublic(true);
       setisProtected(false);
       setisPrv(false);
@@ -84,7 +88,8 @@ function CreatePop({ ClosePop }) {
           <i className="GroupImg"></i>
         </label>
       </div>
-          <input required type="text" placeholder="Name your group" className="GroupName" onChange={(e) => setGroupName(e.target.value)} />
+          <input required type="text" placeholder="Name your group" className="GroupName" onChange={(e) => {
+            setGroupName(e.target.value)}} />
           <select className="G_State" onChange={handleGstate} name="Mode" id="">
             <option value="public">Public</option>
             <option value="private">Private</option>

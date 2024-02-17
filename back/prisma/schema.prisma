@@ -25,7 +25,7 @@ model User {
   is2fa      Boolean @default(false)
   code2fa    String?
   isFirstLog Boolean @default(true)
-  isOnline   Boolean @default(false)
+  userState  State @default(DISCONNECTED)
 
   friends  User[] @relation("Friend")
   friendOf User[] @relation("Friend")
@@ -46,25 +46,25 @@ model User {
   wins         Int        @default(0)
   draw         Int        @default(0)
   loses        Int        @default(0)
+  scored       Int        @default(0)
   matchHistory Match[]
   Match        Match[]    @relation("opponent")
 }
 
 model Match {
-  gameID   Int    @id
+  gameID   Int    @id @default(autoincrement())
   P1       User   @relation(fields: [P1ID], references: [id])
   P2       User   @relation("opponent", fields: [P2ID], references: [id])
   P1ID     Int
   P2ID     Int
-  duration Int
-  Score    String
-  WinnerID Int
+  P1score  Int
+  P2score  Int
 }
 
 model MutedGrp {
   grpName String
   muteEnd DateTime?
-  muted   User      @relation("MutedFromGrp", fields: [mutedID], references: [id])
+  muted   User      @relation("MutedFromGrp", fields: [mutedID], references: [id], onDelete: Cascade)
   mutedID Int
 
   @@id([grpName, mutedID])
@@ -120,6 +120,7 @@ model Block {
 enum MsgType {
   PRIVATE
   PUBLIC
+  PROTECTED
   DUO
 }
 
@@ -127,4 +128,10 @@ enum ReqStatus {
   ACCEPTED
   PENDING
   REFUSED
+}
+
+enum State{
+  DISCONNECTED
+  ONLINE
+  INGAME
 }

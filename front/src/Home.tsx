@@ -1,10 +1,14 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import './Home.css'
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGamepad } from '@fortawesome/free-solid-svg-icons'
 import FirstPop from "./Popup/firstLoginPop";
+import { io } from "socket.io-client";
+import JoinQ from "./joinQ";
+
+const socket = io('http://192.168.8.114:3003/game', {transports: ['websocket']})
 
 interface User {
     id: number,
@@ -16,18 +20,22 @@ interface Friend {
     id: number;
     name: string;
     image: string;
-    login: string; // Assuming login is the unique identifier for each friend
+    login: string;
 }
 
 function Home(): JSX.Element {
+    const [inGame, setInGame] = useState<boolean>()
     const [User, SetUSer] = useState<User | null>();
     const [friends, setFriends] = useState<Friend[]>([]);
     const [showPopup, setPop] = useState(
         localStorage.getItem('show') !== 'false'
-    )
+        )
+  const canvasRef = useRef<HTMLCanvasElement|null>(null)
+    const handleJoinQ = () => {
+        socket.emit('JoinQueue')}
 
     const fetchUser = () => {
-        const fetchUser = axios.get("http://localhost:3003/user/me", { withCredentials: true })
+        const fetchUser = axios.get("http://192.168.8.114:3003/user/me", { withCredentials: true })
         fetchUser.then((response) => {
             if (response.status === 200) {
                 const fetchedUser = response.data;
@@ -45,7 +53,7 @@ function Home(): JSX.Element {
     }
 
     const fetchFriends = () => {
-        axios.get("http://localhost:3003/friend", { withCredentials: true })
+        axios.get("http://192.168.8.114:3003/friend", { withCredentials: true })
             .then((response) => {
                 if (response.status === 200) {
                     setFriends(response.data);
@@ -64,7 +72,7 @@ function Home(): JSX.Element {
     }
 
     const handleLogout = () => {
-        const req = axios.get('http://localhost:3003/user/logout', { withCredentials: true })
+        const req = axios.get('http://192.168.8.114:3003/user/logout', { withCredentials: true })
         req.then((response) => {
             if (response.status === 200) {
                 localStorage.setItem('Logged', 'false')

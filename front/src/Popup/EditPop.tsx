@@ -21,7 +21,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
   };
 
   const fetchGroupInfo = () => {
-    axios.get('http://localhost:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
+    axios.get('http://192.168.8.114:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
     .then((res) => {
         setGroupInfo(res.data);
         fetchGroupType(res.data);
@@ -73,7 +73,7 @@ const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
     if (updatedGroupType === "public" && groupType === "private") {
       //remove password
       console.log(SelectedGroup.id);
-      axios.post('http://localhost:3003/chat/remove_password', {groupName:SelectedGroup.id}, {withCredentials:true}).then((rsp) => {
+      axios.post('http://192.168.8.114:3003/chat/remove_password', {groupName:SelectedGroup.id}, {withCredentials:true}).then((rsp) => {
         console.log("Current status : ",rsp);
       });
     }
@@ -84,7 +84,7 @@ const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
     console.log("groupType : ",groupType);
     if (updatedGroupType === "protected" && groupType === "public" || updatedGroupType === "protected" && groupType === "private" || updatedGroupType === "protected" && groupType === "public") {
       console.log("Current status : ",SelectedGroup.id, GroupPass);
-      axios.post('http://localhost:3003/chat/change_password', {grpName:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
+      axios.post('http://192.168.8.114:3003/chat/change_password', {grpName:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
         console.log("Current status : ",rsp);
       });
     

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Socket } from "socket.io-client";
 import Game from "./Game";
 import GameSetup from "./GameCanva";
+import './CustomizationModal.css'; // Import CSS file for styling
 
 export type Customs={
   matchId: number
@@ -16,101 +17,141 @@ export type Customs={
 function GameCustoms({socket}:{socket: Socket}): JSX.Element {
     const [ballColor, setBallColor] = useState<string>('#FFFFFF')
     const [paddleColor, setpaddleColor] = useState<string>('#000000')
-    const [map, setMap] = useState<number>(0)
+    const [map, setMap] = useState<string>('')
+    const [selectedBallColor, setSelectedBallColor] = useState<string>('#FFFFFF');
+    const [selectedPaddleColor, setSelectedPaddleColor] = useState<string>('#FFFFFF');
+    const [selectedBackground, setSelectedBackground] = useState<'space' | 'black'>('black'); 
     // fct where map are identified with index ?
     const [startGame, setStartGame] = useState<Customs>()
     
     const handleReady = () => {
+        console.log('==> data emited', selectedBallColor, selectedBackground, selectedPaddleColor)
         socket.emit("readyForGame", 
-        {'ballColor': ballColor,
-        'paddleColor': paddleColor,
-        'map': map})
+        {'ballColor': selectedBallColor,
+        'paddleColor': selectedPaddleColor,
+        'map': selectedBackground})
     }
 if (startGame === undefined)
     socket.emit('getCustoms')
+
+
+const handleQuit= () =>{
+        socket.emit('quitGame')
+}
 
 socket.on('getCustoms', (msg)=>{
     setStartGame(msg)
     console.log("=====> ", msg)
 })
+const handleBallColorChange = (color: string) => {
+    setSelectedBallColor(color);
+  };
+
+  const handlePaddleColorChange = (color: string) => {
+    setSelectedPaddleColor(color);
+  };
+
+  const handleBackgroundChange = (background: 'space' | 'black') => {
+      setSelectedBackground(background); 
+  };
+
     return(
         ( startGame === undefined?
-        <div>            
-        <h1>choose ur ball map:</h1>
-        <br></br>
-        <label>
-        <input
-            checked={map === 0}
-            type="checkbox"
-            onChange={()=>setMap(0)}
-            />
-            WHITE</label>
-        <br></br>
-        <label>
-            <input
-              checked={map === 1}
-              onChange={()=>setMap(1)}
-              type="checkbox"
-              />RED</label>
-        <br></br>
-        <label>
-            <input
-              checked={map === 2}
-              value="#0000FF"
-              onChange={()=>setMap(2)}
-              type="checkbox"
-            />BLUE
-        </label>
-            <h1>choose ur ball color:</h1>
-            <br></br>
-            <label>
-            <input
-                checked={ballColor === '#000000'}
-                type="checkbox"
-                onChange={()=>setBallColor("#000000")}
-                />
-                WHITE</label>
-            <br></br>
-            <label>
-                <input
-                  checked={ballColor === '#FF0000'}
-                  onChange={()=>setBallColor("#FF0000")}
-                  type="checkbox"
-                  />RED</label>
-            <br></br>
-            <label>
-                <input
-                  checked={ballColor === '#0000FF'}
-                  onChange={()=>setBallColor("#0000FF")}
-                  type="checkbox"
-                />BLUE
-            </label>
-            <h1>choose ur paddle color:</h1>
-            <br></br>
-            <label>
-            <input
-                checked={paddleColor === '#000000'}
-                type="checkbox"
-                onChange={()=>setpaddleColor("#000000")}
-                />
-                WHITE</label>
-            <br></br>
-            <label>
-                <input
-                  checked={paddleColor === '#FF0000'}
-                  onChange={()=>setpaddleColor("#FF0000")}
-                  type="checkbox"
-                  />RED</label>
-            <br></br>
-            <label>
-                <input
-                  checked={paddleColor === '#0000FF'}
-                  onChange={()=>setpaddleColor("#0000FF")}
-                  type="checkbox"
-                />BLUE
-            </label>
-            <button onClick={handleReady}>READYYY</button>
-        </div>: 
+            <div className="customization-modal">
+            <div className="background-section">
+              <h3>Select background canvas:</h3>
+              <div
+                className={`space-background ${selectedBackground === 'space' ? 'selected' : ''}`}
+                onClick={() => handleBackgroundChange('space')}
+              />
+              <div
+                className={`black-background ${selectedBackground === 'black' ? 'selected' : ''}`}
+                onClick={() => handleBackgroundChange('black')}
+              />
+            </div>
+            <div className="ball-section">
+              <h3>Select Ball Color:</h3>
+              <div className="color-options">
+                <div
+                  className="ball"
+                  style={{ backgroundColor: selectedBallColor }}
+                ></div>
+                <label>
+                  <input
+                    type="radio"
+                    name="ballColor"
+                    value="white"
+                    checked={selectedBallColor === '#FFFFFF'}
+                    onChange={() => handleBallColorChange('#FFFFFF')}
+                  />
+                  White
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="ballColor"
+                    value="blue"
+                    checked={selectedBallColor === '#0000FF'}
+                    onChange={() => handleBallColorChange('#0000FF')}
+                  />
+                  Blue
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="ballColor"
+                    value="red"
+                    checked={selectedBallColor === '#FF0000'}
+                    onChange={() => handleBallColorChange('#FF0000')}
+                  />
+                  Red
+                </label>
+              </div>
+            </div>
+            <div className="paddle-section">
+              <h3>Select Paddle Color:</h3>
+              <div className="color-options">
+                <div
+                  className="paddle"
+                  style={{ backgroundColor: selectedPaddleColor }}
+                ></div>
+                <label>
+                  <input
+                    type="radio"
+                    name="paddleColor"
+                    value="white"
+                    checked={selectedPaddleColor === '#FFFFFF'}
+                    onChange={() => handlePaddleColorChange('#FFFFFF')}
+                  />
+                  White
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="paddleColor"
+                    value="blue"
+                    checked={selectedPaddleColor === '#0000FF'}
+                    onChange={() => handlePaddleColorChange('#0000FF')}
+                  />
+                  Blue
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="paddleColor"
+                    value="red"
+                    checked={selectedPaddleColor === '#FF0000'}
+                    onChange={() => handlePaddleColorChange('#FF0000')}
+                  />
+                  Red
+                </label>
+              </div>
+            </div>
+            <div className="buttons-section">
+              <button className='save' onClick={handleReady}>Save</button>
+              <button className='cancel' onClick={handleQuit}>Cancel</button>
+            </div>
+          </div>: 
         <div>
             <GameSetup socket={socket}  Customs={startGame}/>
         </div>

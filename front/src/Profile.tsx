@@ -27,7 +27,7 @@ const Profile = ({ user }) => {
 
   const fetchUser = async () => {
     try {
-      const response = await axios.get("http://localhost:3003/user/me", { withCredentials: true });
+      const response = await axios.get("http://192.168.8.114:3003/user/me", { withCredentials: true });
       setCurrUser(response.data);
     } catch (error) {
       console.error("Error fetching user:", error);
@@ -38,7 +38,7 @@ const Profile = ({ user }) => {
     if (!incomingUser || !incomingUser.id) return;
 
     try {
-      const response = await axios.get(`http://localhost:3003/friend/request/status`);
+      const response = await axios.get(`http://192.168.8.114:3003/friend/request/status`);
       setFriendRequestStatus(response.data.status);
       setIsFriend(response.data.status === 'accepted');
     } catch (error) {
@@ -53,7 +53,7 @@ const Profile = ({ user }) => {
     }
 
     try {
-      const friendRequestsResponse = await axios.get("http://localhost:3003/friend/list", { withCredentials: true });
+      const friendRequestsResponse = await axios.get("http://192.168.8.114:3003/friend/list", { withCredentials: true });
       const friendRequests = friendRequestsResponse.data;
       console.log("Friend requests:", friendRequestsResponse.data);
       const isFriendRequestSent = friendRequests.some(request => request.id === incomingUser.id);
@@ -63,7 +63,7 @@ const Profile = ({ user }) => {
         return;
       }
 
-      const baseURL = "http://localhost:3003/friend";
+      const baseURL = "http://192.168.8.114:3003/friend";
       const inviteResponse = await axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true });
       setFriendRequestStatus("sent");
       setIsFriend(false);
@@ -79,7 +79,7 @@ const Profile = ({ user }) => {
       return;
     }
   
-    const baseURL = "http://localhost:3003/user";
+    const baseURL = "http://192.168.8.114:3003/user";
     axios
       .post(`${baseURL}/block`, { blocked: incomingUser.login }, { withCredentials: true })
       .then((response) => {
@@ -96,7 +96,7 @@ const Profile = ({ user }) => {
   //     return;
   //   }
   
-  //   const baseURL = "http://localhost:3003/friend/accept";
+  //   const baseURL = "http://192.168.8.114:3003/friend/accept";
   //   axios
   //     .post(baseURL, { accepted: incomingUser.login }, { withCredentials: true })
   //     .then((response) => {
@@ -113,7 +113,7 @@ const Profile = ({ user }) => {
   //     return;
   //   }
   
-  //   const baseURL = "http://localhost:3003/friend/refuse";
+  //   const baseURL = "http://192.168.8.114:3003/friend/refuse";
   //   axios
   //     .post(baseURL, { refused: incomingUser.login }, { withCredentials: true })
   //     .then((response) => {
@@ -130,7 +130,7 @@ const Profile = ({ user }) => {
       return;
     }
   
-    const baseURL = "http://localhost:3003/friend/remove";
+    const baseURL = "http://192.168.8.114:3003/friend/remove";
     axios
       .post(baseURL, { removed: incomingUser.login }, { withCredentials: true })
       .then((response) => {

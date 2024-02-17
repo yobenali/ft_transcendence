@@ -19,7 +19,7 @@ function JoinPOP({ClosePop}){
         // const formData = new FormData();
         formData.append('grpName',grpName);
         formData.append('code', Code);
-       const reso = axios.post('http://localhost:3003/chat/join_channel', {grpName:grpName , code:Code}, {withCredentials: true})
+       const reso = axios.post('http://192.168.8.114:3003/chat/join_channel', {grpName:grpName , code:Code}, {withCredentials: true})
        reso.then((resp) => {
         if (resp.status === 201){
             console.log(resp.data);
@@ -28,10 +28,13 @@ function JoinPOP({ClosePop}){
             }
             else if (resp.data === "Error in code")
                 toast.error("Wrong Password")
+            else if (resp.data === "Private grp"){
+                    toast.error("Private Group! ask Admins to add you.")
+                }
             else{
                 toast.success("Channel Joined")
                 ClosePop(false);}
-        }})
+    }})
     }
     const handleKeydown = (e) => {
         if (e.key === 'Enter') {

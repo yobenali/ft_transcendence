@@ -21,7 +21,7 @@ const Settings = () => {
   const [avatar, setAvatar] = useState<FormData | null>(null);
 
   const fetchUser = () => {
-    axios.get("http://localhost:3003/user/me", { withCredentials: true })
+    axios.get("http://192.168.8.114:3003/user/me", { withCredentials: true })
       .then((response) => {
         if (response.status === 200) {
           const fetchedUser = response.data;
@@ -49,7 +49,7 @@ const Settings = () => {
 
   const handleTfaStatus = async () => {
     try {
-      const response = await axios.get('http://localhost:3003/2fa/status', {
+      const response = await axios.get('http://192.168.8.114:3003/2fa/status', {
         withCredentials: true,
       });
       const is2FA = response.data;
@@ -61,7 +61,7 @@ const Settings = () => {
 
   const enableTwoFactorAuth = async () => {
     try {
-      await axios.post('http://localhost:3003/2fa/status', { is2FA: true }, { withCredentials: true });
+      await axios.post('http://192.168.8.114:3003/2fa/status', { is2FA: true }, { withCredentials: true });
       setTfaEnabled(true);
       handleClosePopup();
     } catch (error) {
@@ -71,7 +71,7 @@ const Settings = () => {
 
   const disableTwoFactorAuth = async () => {
     try {
-      await axios.post('http://localhost:3003/2fa/status', { is2FA: false }, { withCredentials: true });
+      await axios.post('http://192.168.8.114:3003/2fa/status', { is2FA: false }, { withCredentials: true });
       setTfaEnabled(false);
     } catch (error) {
       console.error('Error disabling 2FA:', error);
@@ -80,7 +80,7 @@ const Settings = () => {
 
   const post2faData = async () => {
     try {
-      const response = await axios.post('http://localhost:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
+      const response = await axios.post('http://192.168.8.114:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
       if (response.data) {
         enableTwoFactorAuth();
       } else {
@@ -94,7 +94,7 @@ const Settings = () => {
   const handleNameUpdate = async () => {
     if (newUserName) {
       try {
-        const response = await axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
+        const response = await axios.post('http://192.168.8.114:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
         console.log(response);
         alert('Name updated successfully');
         setNewUserName('');
@@ -116,7 +116,7 @@ const Settings = () => {
 
   const handleImageUpdate = () => {
     if (avatar){
-      axios.post('http://localhost:3003/user/modify_avatar', avatar, { withCredentials: true })
+      axios.post('http://192.168.8.114:3003/user/modify_avatar', avatar, { withCredentials: true })
         .then((rsp) => {
           console.log(rsp);
           // Handle success, update user data or UI accordingly
@@ -142,7 +142,7 @@ const Settings = () => {
           <div className="popup-content">
             <button onClick={handleClosePopup}>Close</button>
             <h2>Scan with Google Authenticator</h2>
-            <img className="qr_code" src="http://localhost:3003/2fa/generate" alt="QR Code" />
+            <img className="qr_code" src="http://192.168.8.114:3003/2fa/generate" alt="QR Code" />
             <label htmlFor="code" className="SFAL"></label>
             <input
               className="SFA"

@@ -19,11 +19,11 @@ export class UserController {
   getUserData(@GetUser() req:any){
     const d = new Date()
     d.getTime()
-    // Date.parse()
     console.log(Date.parse("17:04:54"))
     return req;
   }
 
+  
  @Get('uploads/:img')
  getImage(@Param('img') image, @Res() res){
   return res.sendFile(image, {root: './uploads'})
@@ -78,13 +78,19 @@ export class UserController {
   @Post('isFirstLog')
   async setIsFirstLog(@GetUser() user, @Req() req){
     const off = await this.userService.setFirstLogOff(user.id)
-
   }
 
   @UseGuards(AtGuard)
   @Post('delete_user')
   async deleteUser(@GetUser() me){
-    
+    const userId = me.id
+    await this.userService.deleteUserFromDb(userId)
+  }
+
+  @Get('Status/:userID')
+  // @UseGuards(AtGuard)
+  async getPlayerStatus(@Param("userID") userID){
+      return await this.userService.getStatus(+userID)
   }
  //TODO change avatar 
  //TODO change username

@@ -58,10 +58,10 @@ import { ChatService } from 'src/chat/chat.service';
   @Get('list')
   @UseGuards(AtGuard)
   async getFriendrequests(@GetUser() user){
-
     return await this.friendService.getAllFriendRequests(user.id)
   }
 
+  
 
   @Post('accept')
   @UseGuards(AtGuard)

@@ -3,6 +3,7 @@ export class GrpDto{
     grpName: string;
     grpImg: string;
     code? : string
+    type: any
 }
 
 export class JoinDto{

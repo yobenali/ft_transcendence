@@ -15,54 +15,50 @@ function ListPop({ ClosePop, SelectedGroup }) {
     const [selects, setSelects] = useState('');
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const fetchCurrentUser = () => {
-            axios.get('http://localhost:3003/user/me', { withCredentials: true })
-                .then((res) => {
-                    setCurrUser(res.data);
-                })
-                .catch(error => {
-                    console.error("Error fetching user:", error);
-                });
-            }
-            
-            const fetchGroupInfo = () => {
-                axios.get('http://localhost:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
-                .then((res) => {
-                    setGroupInfo(res.data);
-                })
-                .catch(error => {
-                    console.error("Error fetching group info:", error);
-                });
-            }
-            
-            if (SelectedGroup) {
-                fetchCurrentUser();
-                fetchGroupInfo();
-                axios.get('http://localhost:3003/chat/getGrpUsers/' + SelectedGroup.id, { withCredentials: true })
-                .then((res) => {
-                    setUserList(res.data);
-                })
-                .catch(error => {
-                    console.error("Error fetching user list:", error);
-                });
-            }
-        }, [SelectedGroup]);
-        
-        useEffect(() => {
-            if (currUser && groupInfo) {
-                if (currUser.id === groupInfo.ownerId) {
+    const fetchData = async () => {
+        try {
+            const [currentUserRes, groupInfoRes, groupUsersRes] = await Promise.all([
+                axios.get('http://192.168.8.114:3003/user/me', { withCredentials: true }),
+                axios.get(`http://192.168.8.114:3003/chat/getGrpInfo/${SelectedGroup.id}`, { withCredentials: true }),
+                axios.get(`http://192.168.8.114:3003/chat/getGrpUsers/${SelectedGroup.id}`, { withCredentials: true })
+            ]);
+    
+            setCurrUser(currentUserRes.data);
+            console.log("currUser : ", currentUserRes.data);
+            setGroupInfo(groupInfoRes.data);
+            console.log("group info : ", groupInfoRes.data);
+
+            setUserList(groupUsersRes.data);
+    
+            // Set userRole after fetching data
+            if (currentUserRes.data && groupInfoRes.data) {
+                console.log("rak dkhlti");
+                if (currentUserRes.data.id === groupInfoRes.data.ownerId) {
                     setUserRole('owner');
-                } else if (groupInfo.admins && groupInfo.admins.includes(currUser.id)) {
+                    console.log("you became an owner");
+                } else if (groupInfoRes.data.admins && groupInfoRes.data.admins.some(admin => admin.id === currentUserRes.data.id)) {
                     setUserRole('admin');
+                    console.log("you became an admin");
                 } else {
                     setUserRole('member');
+                    console.log("you became a member");
+
                 }
-                // console.log("group admins : ", groupInfo.admins);
+                // console.log("userRole : ", userRole);
             }
-            // console.log(.Role);
-            console.log("user data : ", groupInfo);
-    }, [currUser, groupInfo, selectedUser, selects]);
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        }
+    };
+    useEffect(() => {
+        fetchData();        
+    }, [SelectedGroup]);
+    
+    //     useEffect(() => {
+    //         console.log("currUser : ", currUser);
+    //         console.log("groupInfo : ", groupInfo);
+    //         console.log("user data : ", groupInfo);
+    // }, []);
 
 
     const toggleDropdown = (userId) => {
@@ -86,28 +82,28 @@ function ListPop({ ClosePop, SelectedGroup }) {
             setSelects(selectedValue);
         }
         if (selectedValue === 'kick') {
-            axios.post('http://localhost:3003/chat/kick', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
+            axios.post('http://192.168.8.114:3003/chat/kick', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("kick resp : ",resp);
             });
         } 
         else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
-            axios.post('http://localhost:3003/chat/mute', {grpName: groupInfo?.id , bannedID: user?.id, banTime:selectedValue}, {withCredentials:true}).then((resp)=>{
+            axios.post('http://192.168.8.114:3003/chat/mute', {grpName: groupInfo?.id , bannedID: user?.id, banTime:selectedValue}, {withCredentials:true}).then((resp)=>{
                 console.log(resp);
             })
         }
         else if (selectedValue === 'ban') {
-            axios.post('http://localhost:3003/chat/ban', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
+            axios.post('http://192.168.8.114:3003/chat/ban', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("ban resp : ",resp);
             });
         }
         else if (selectedValue === 'unban') {
-            axios.post('http://localhost:3003/chat/unban', { grpName: groupInfo?.id, unbanned: user?.id }, { withCredentials: true }).then((resp)=>{
+            axios.post('http://192.168.8.114:3003/chat/unban', { grpName: groupInfo?.id, unbanned: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("unban resp : ",resp);
             }
             );
         }
         else if (selectedValue === 'Make admin') {
-            axios.post('http://localhost:3003/chat/admins/add', { grpName: groupInfo?.id, joininID: user?.id }, { withCredentials: true }).then((resp)=>{
+            axios.post('http://192.168.8.114:3003/chat/admins/add', { grpName: groupInfo?.id, joininID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("Make_Admin resp : ",resp);
                 toast.success("User is now an admin")
             });
@@ -139,19 +135,19 @@ function ListPop({ ClosePop, SelectedGroup }) {
                             {dropdownOpen[user.id] && (
                                 <select className="selection" defaultValue={"Default"} onChange={(event) => handleOptionChange(event, user)}>
                                     <option value={"Default"} disabled>Select an option</option>
-                                    {userRole === 'admin' || userRole === 'owner' && (
+                                    {(userRole == 'admin' || userRole == 'owner') && (user.id != groupInfo.ownerId) && (
                                         <>
                                             <optgroup label="mute" style={{color: "black"}}>
                                                 <option value="5" className="5min">5 Minutes</option>
                                                 <option value="10" className="10min">10 Minutes</option>
                                                 <option value="30" className="30min">30 Minutes</option>
                                             </optgroup>
-                                            {userRole === 'owner' && groupInfo.admins && groupInfo.admins.some(admin => admin.id === user.id) && (
-                                                <option value="Remove from admin list" className="Remove_Admin">Remove from Admin List</option>
-                                            )}
-                                            {userRole === 'admin' || (userRole === 'owner' && groupInfo.admins && !groupInfo.admins.includes(user.id)) && (
+                                            {userRole && userRole === 'admin' || (userRole === 'owner' && groupInfo.admins && !groupInfo.admins.includes(user.id)) && (
                                                 <option value="Make admin" className="Make_Admin">Make Admin</option>
                                             )}
+                                            {/* {userRole === 'owner' && groupInfo.admins && groupInfo.admins.some(admin => admin.id === user.id) && (
+                                                <option value="Remove from admin list" className="Remove_Admin">Remove from Admin List</option>
+                                            )} */}
 
                                             {user.ismute && <option value="unmute">Unmute</option>}
                                             <option value="kick">Kick</option>
