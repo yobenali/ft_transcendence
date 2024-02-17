@@ -31,6 +31,7 @@ function Home(): JSX.Element {
         fetchUser.then((response) => {
             if (response.status === 200) {
                 const fetchedUser = response.data;
+                console.log(response.data);
                 const user: User = {
                     id: fetchedUser.id,
                     name: fetchedUser.name,

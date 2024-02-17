@@ -3,7 +3,7 @@ import './Settings.css';
 
 interface SwitchButtonProps {
   onToggle: (isToggled: boolean) => void;
-  enabled?: boolean; // Make the enabled prop optional
+  enabled?: boolean;
 }
 
 function SwitchButton({ onToggle, enabled = false }: SwitchButtonProps) {

@@ -19,7 +19,7 @@
     height: 95vh;
     overflow-y: auto; 
   }
-  .nickname {
+  .nickname, .userimg {
     position: relative;
     width: 70px;
     border-radius: 10px;
@@ -52,7 +52,7 @@
     width: 90vw;
     height: 94vh;
   }
-  .nickname {
+  .nickname, .userimg {
     position: relative;
     width: 8vw;
     height: 40px;
@@ -84,15 +84,8 @@
   margin-top: 5%;
 }
 
-.delete-account {
-  content: url("./assets/Settings/Delete\ Account.png");
-  width: 60%;
-  margin-top: 5%;
-  margin-left: 2%;
-}
-
 h2 {
-margin: 0 0 0 2%; 
+margin: 2% 0 0 2%; 
 }
 
 .switch {

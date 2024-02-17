@@ -5,12 +5,12 @@ import "./Profile.css";
 import History from './History';
 import Statistics from './Statistics';
 
-
 const Profile = ({ user }) => {
   const [curruser, setCurrUser] = useState<null | User>(null);
   const [incomingUser, setIncomingUser] = useState<null | User>(null);
-  const [friendRequestSent, setFriendRequestSent] = useState(false);
+  const [friendRequestStatus, setFriendRequestStatus] = useState<string | null>(null);
   const [friendBlocked, setFriendBlocked] = useState(false);
+  const [isFriend, setIsFriend] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -21,6 +21,10 @@ const Profile = ({ user }) => {
     fetchUser();
   }, []);
 
+  useEffect(() => {
+    checkFriendStatus();
+  }, [incomingUser]);
+
   const fetchUser = async () => {
     try {
       const response = await axios.get("http://localhost:3003/user/me", { withCredentials: true });
@@ -30,22 +34,43 @@ const Profile = ({ user }) => {
     }
   }
 
-  const handleFriendRequest = () => {
+  const checkFriendStatus = async () => {
+    if (!incomingUser || !incomingUser.id) return;
+
+    try {
+      const response = await axios.get(`http://localhost:3003/friend/request/status`);
+      setFriendRequestStatus(response.data.status);
+      setIsFriend(response.data.status === 'accepted');
+    } catch (error) {
+      console.error("Error fetching friend request status:", error);
+    }
+  };
+
+  const handleFriendRequest = async () => {
     if (!incomingUser || !incomingUser.login) {
       console.error("Incoming user object or login property is undefined");
       return;
     }
 
-    const baseURL = "http://localhost:3003/friend";
+    try {
+      const friendRequestsResponse = await axios.get("http://localhost:3003/friend/list", { withCredentials: true });
+      const friendRequests = friendRequestsResponse.data;
+      console.log("Friend requests:", friendRequestsResponse.data);
+      const isFriendRequestSent = friendRequests.some(request => request.id === incomingUser.id);
+      
+      if (isFriendRequestSent) {
+        console.log("Friend request already sent to this user");
+        return;
+      }
 
-    axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true })
-      .then((response) => {
-        setFriendRequestSent(true);
-        console.log("Friend request sent:", response.data);
-      })
-      .catch((error) => {
-        console.error("Error sending friend request:", error.message);
-      });
+      const baseURL = "http://localhost:3003/friend";
+      const inviteResponse = await axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true });
+      setFriendRequestStatus("sent");
+      setIsFriend(false);
+      console.log("Friend request sent:", inviteResponse.data);
+    } catch (error) {
+      console.error("Error sending friend request:", error.message);
+    }
   };
 
   const handleBlock = () => {
@@ -53,28 +78,79 @@ const Profile = ({ user }) => {
       console.error("Incoming user object or login property is undefined");
       return;
     }
-
+  
     const baseURL = "http://localhost:3003/user";
     axios
       .post(`${baseURL}/block`, { blocked: incomingUser.login }, { withCredentials: true })
       .then((response) => {
         setFriendBlocked(true);
+        console.log("User blocked successfully");
       })
       .catch((error) => {
         console.error("Error blocking user:", error.message);
       });
   };
+  // const handleAccept = () => {
+  //   if (!incomingUser || !incomingUser.login) {
+  //     console.error("Incoming user object or login property is undefined");
+  //     return;
+  //   }
+  
+  //   const baseURL = "http://localhost:3003/friend/accept";
+  //   axios
+  //     .post(baseURL, { accepted: incomingUser.login }, { withCredentials: true })
+  //     .then((response) => {
+  //       console.log("Friend request accepted successfully");
+  //     })
+  //     .catch((error) => {
+  //       console.error("Error accepting friend request:", error.message);
+  //     });
+  // };
 
+  // const handleRefuse = () => {
+  //   if (!incomingUser || !incomingUser.login) {
+  //     console.error("Incoming user object or login property is undefined");
+  //     return;
+  //   }
+  
+  //   const baseURL = "http://localhost:3003/friend/refuse";
+  //   axios
+  //     .post(baseURL, { refused: incomingUser.login }, { withCredentials: true })
+  //     .then((response) => {
+  //       console.log("Friend request refused successfully");
+  //     })
+  //     .catch((error) => {
+  //       console.error("Error refusing friend request:", error.message);
+  //     });
+  // };
+
+  const handleRemove = () => {
+    if (!incomingUser || !incomingUser.login) {
+      console.error("Incoming user object or login property is undefined");
+      return;
+    }
+  
+    const baseURL = "http://localhost:3003/friend/remove";
+    axios
+      .post(baseURL, { removed: incomingUser.login }, { withCredentials: true })
+      .then((response) => {
+        console.log("Friend removed successfully");
+      })
+      .catch((error) => {
+        console.error("Error removing friend:", error.message);
+      });
+  };
+  
   return (
     <div className="Profile">
       {incomingUser && (
         <div
-        className="overview"
-        style={{
-          backgroundSize: "cover",
-          filter: "blur(50%)",
-          backgroundImage: `url(${incomingUser.image})`,
-        }}
+          className="overview"
+          style={{
+            backgroundSize: "cover",
+            filter: "blur(50%)",
+            backgroundImage: `url(${incomingUser.image})`,
+          }}
         >
           <img
             src={incomingUser.image}
@@ -82,23 +158,31 @@ const Profile = ({ user }) => {
             className="UserImg"
             style={{ width: "100px" }}
           />
-         <p className="Name">{incomingUser?.id}</p>
+          <p className="Name">{incomingUser?.id}</p>
           {incomingUser && incomingUser.id !== curruser?.id && (
             <div className="status">
               <button
                 className={`block ${friendBlocked ? "disabled" : ""}`}
                 onClick={handleBlock}
                 disabled={friendBlocked}
-              >block
+              >
                 {friendBlocked ? "Friend blocked" : "Block this person"}
               </button>
-              <button
-                className={`invite ${friendRequestSent ? "disabled" : ""}`}
-                onClick={handleFriendRequest}
-                disabled={friendRequestSent}
-              >invite
-                {friendRequestSent ? "Friend Request Sent" : "Send a friend request"}
-              </button>
+              {friendRequestStatus === "pending" && (
+                <button className="pending">Friend Request Pending</button>
+              )}
+              {friendRequestStatus === "sent" && (
+                <button className="sent">Friend Request Sent</button>
+              )}
+              {friendRequestStatus === "accepted" && (
+                <button className="remove" onClick={handleRemove}>Remove User</button>
+              )}
+              {friendRequestStatus === "refused" && (
+                <button className="refused" onClick={handleFriendRequest}>Send Friend Request</button>
+              )}
+              {!isFriend && !friendRequestStatus && (
+                <button className="invite" onClick={handleFriendRequest}>Send Friend Request</button>
+              )}
             </div>
           )}
         </div>
