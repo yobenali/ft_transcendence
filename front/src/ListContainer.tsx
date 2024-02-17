@@ -43,7 +43,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
   // const [groups, setGroups] = useState([]);
   
   // const ListGroups = () => {
-  //   axios.get("http://172.18.117.43:3003/chat/groups", { withCredentials: true })
+  //   axios.get("http://10.14.57.132:3003/chat/groups", { withCredentials: true })
   //     .then((response) => {
   //       setGroups(response.data);
   //       console.log(response);
@@ -70,7 +70,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
         handleFriendClick(user);
         setActiveGroup(null); // Reset activeGroup state
         setActiveFriend(user.channelID);
-        axios.get('http://172.18.117.43:3003/chat/' + channelID , { withCredentials: true }).then((response) => {
+        axios.get('http://10.14.57.132:3003/chat/' + channelID , { withCredentials: true }).then((response) => {
           setMsg(response);
         }
       );
@@ -89,7 +89,7 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
           onClick={() => setGroupAndHandleClick(data.id, data)}
           className={`friend ${activeGroup === data.id ? 'active' : ''}`}
           key={index}>
-            {data.id}
+            <img className='img' src={data.image} style={{ width: 35, height: 35 }} alt={data.id} />
           </button>
         ))}
         </div>

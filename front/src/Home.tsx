@@ -8,7 +8,7 @@ import FirstPop from "./Popup/firstLoginPop";
 import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
 
-const socket = io('http://172.18.117.43:3003/game', {transports: ['websocket']})
+const socket = io('http://10.14.57.132:3003/game', {transports: ['websocket']})
 
 interface User {
     id: number,
@@ -30,7 +30,7 @@ function Home(): JSX.Element {
             socket.emit('quitGame')
         }
         const fetchUser = () => {
-        const fetchUser = axios.get("http://172.18.117.43:3003/user/me", {withCredentials: true})
+        const fetchUser = axios.get("http://10.14.57.132:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
                 const fetchedUser = responce.data;
@@ -51,7 +51,7 @@ function Home(): JSX.Element {
         localStorage.setItem('show', value ? 'true' : 'false');
     }
     const handleLogout =() => {
-        const req = axios.get('http://172.18.117.43:3003/user/logout', {withCredentials: true})
+        const req = axios.get('http://10.14.57.132:3003/user/logout', {withCredentials: true})
         req.then((responce)=>{
             if (responce.status===200){
                 localStorage.setItem('Logged', 'false')

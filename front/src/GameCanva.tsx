@@ -9,7 +9,7 @@ interface socketRsp {
     ballX: number
     ballY: number
 }
-// const socket = io('http://172.18.117.43:3003', {transports: ['websocket']})
+// const socket = io('http://10.14.57.132:3003', {transports: ['websocket']})
 
 function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.Element {
     const [minutes, setMinutes] = useState<number>(-1)

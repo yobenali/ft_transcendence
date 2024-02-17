@@ -25,7 +25,7 @@ const Settings = ({close}:PopupProps) => {
 
 
   const fetchUser = () => {
-    const fetchUser = axios.get("http://172.18.117.43:3003/user/me", {withCredentials: true})
+    const fetchUser = axios.get("http://10.14.57.132:3003/user/me", {withCredentials: true})
     fetchUser.then((responce)=>{
         if (responce.status === 200){
             const fetchedUser = responce.data;
@@ -52,7 +52,7 @@ const Settings = ({close}:PopupProps) => {
   };
   const handleTfaStatus = async () => {
     try {
-      const response = await axios.get('http://172.18.117.43:3003/2fa/status', {
+      const response = await axios.get('http://10.14.57.132:3003/2fa/status', {
         withCredentials: true,
       });
       setTfaEnabled(response.data.enabled);
@@ -62,7 +62,7 @@ const Settings = ({close}:PopupProps) => {
     }
   };
   const handleLogout =() => {
-    const req = axios.get('http://172.18.117.43:3003/user/logout', {withCredentials: true})
+    const req = axios.get('http://10.14.57.132:3003/user/logout', {withCredentials: true})
     req.then((responce)=>{
         if (responce.status===200){
             localStorage.setItem('Logged', 'false')
@@ -80,7 +80,7 @@ const Settings = ({close}:PopupProps) => {
 }
 const handleDeleteAccount = async () => {
   try {
-    await axios.post('http://172.18.117.43:3003/user/delete_user', null, {
+    await axios.post('http://10.14.57.132:3003/user/delete_user', null, {
       withCredentials: true,
     });
     console.log('Account deleted successfully');
@@ -91,7 +91,7 @@ const handleDeleteAccount = async () => {
 };
     const post2faData = async () => {
       try {
-        const response = await axios.post('http://172.18.117.43:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
+        const response = await axios.post('http://10.14.57.132:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
         console.log('2fa rsp :> ', response.data);
         if (response.data) {
           close();
@@ -106,7 +106,7 @@ const handleDeleteAccount = async () => {
     const handleNameUpdate = async () => {
       if (newUserName) {
         try {
-          const response = await axios.post('http://172.18.117.43:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
+          const response = await axios.post('http://10.14.57.132:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
           console.log(response);
           alert('Name updated successfully');
           SetNewUserName('');
@@ -120,7 +120,7 @@ const handleDeleteAccount = async () => {
     };
       useEffect(()=>{            
         const checkis2FA = () =>{
-            axios.get('http://172.18.117.43:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
+            axios.get('http://10.14.57.132:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
                 Set2Fa(rsp.data)
             })
         }
@@ -141,7 +141,7 @@ const handleDeleteAccount = async () => {
           <div className="popup-content">
             <button onClick={handleClosePopup}>Close</button>
             <h2>Scan with Google Authenticator</h2>
-            <img className="qr_code" src="http://172.18.117.43:3003/2fa/generate" alt="QR Code" />
+            <img className="qr_code" src="http://10.14.57.132:3003/2fa/generate" alt="QR Code" />
             <label htmlFor="code" className="SFAL"></label>
             <input
               className="SFA"
