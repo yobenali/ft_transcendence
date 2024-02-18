@@ -19,10 +19,10 @@ type PopupProps = {
 }
 // const FirstPop:React.FC<PopupProps> = ({close})=>{
 //      OR
-function FirstPop({ close }: PopupProps){
+function FirstPop({ close, isFirstLogin }: PopupProps){
     const [newUserName, SetNewUserName] = useState<string>("");
     const [newUserbio, SetNewUserBio] = useState<string>("");
-    const [isFirstLogin, SetisFirstLogin] = useState<boolean>();
+    // const [isFirstLogin, SetisFirstLogin] = useState<boolean>();
     const [dfa, Set2Fa] = useState<boolean | null>();
     const [User, SetUSer] = useState<User | null>();
     const [dfaCode, setdfaCode] = useState<string>("")
@@ -78,6 +78,8 @@ function FirstPop({ close }: PopupProps){
             handleNameUpdate();
             handleImageUpdate();
             handleBioUpdate();
+            isFirstLogin = false;
+            // axios.post('http://10.14.57.132:3003/user/isFirstLog', {withCredentials: true})
             close();
         }
 
@@ -118,11 +120,11 @@ function FirstPop({ close }: PopupProps){
           }
           
     useEffect(()=>{            
-        const checkIsFirstLog = async () =>{
-            const rsp = await axios.get('http://10.14.57.132:3003/user/isFirstLog', 
-            {withCredentials: true})
-            SetisFirstLogin(rsp.data)
-        }
+        // const checkIsFirstLog = async () =>{
+        //     const rsp = await axios.get('http://10.14.57.132:3003/user/isFirstLog', 
+        //     {withCredentials: true})
+        //     SetisFirstLogin(rsp.data)
+        // }
         const checkis2FA = () =>{
             axios.get('http://10.14.57.132:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
                 Set2Fa(rsp.data)
@@ -130,7 +132,7 @@ function FirstPop({ close }: PopupProps){
         }
         fetchUser();
         checkis2FA();
-        checkIsFirstLog();
+        // checkIsFirstLog();
     },[])
 
     useEffect(() => {

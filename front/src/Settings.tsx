@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import axios from "axios";
 import SwitchButton from './SwitchButton';
 import './Settings.css';
+import toast from 'react-hot-toast';
+
 
 interface User {
   id: number,
@@ -108,7 +110,7 @@ const handleDeleteAccount = async () => {
         try {
           const response = await axios.post('http://10.14.57.132:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
           console.log(response);
-          alert('Name updated successfully');
+          toast.success('Name updated successfully');
           SetNewUserName('');
           setIsUsernameValid(true);
           fetchUser();

@@ -64,6 +64,19 @@ function Home(): JSX.Element {
         localStorage.setItem('show', value ? 'true' : 'false');
     }
 
+    const [isFirstLogin, SetisFirstLogin] = useState<boolean>();
+    
+    const fetchFirstLog = () => {
+        axios.get("http://10.14.57.132:3003/user/isFirstLog", {withCredentials: true})
+        .then((responce)=>{
+            if (responce.status === 200){
+                SetisFirstLogin(responce.data)
+                console.log("First log is ",responce.data)
+            }
+        }
+        )
+    }
+
     const handleLogout =() => {
         const req = axios.get('http://10.14.57.132:3003/user/logout', {withCredentials: true})
         req.then((responce)=>{
@@ -98,6 +111,7 @@ function Home(): JSX.Element {
     }, 5000)
 
     useEffect(()=>{
+        fetchFirstLog();
     fetchUser();
 }, []);
 
@@ -112,7 +126,7 @@ return (
     <div className="profile"> </div>
     <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
     
-    {showPopup && <FirstPop close={closePopup}/>}
+    {showPopup && isFirstLogin && <FirstPop close={closePopup} isFirstlog={isFirstLogin}/>}
     {showNotifs && <Notifs setShowNotifs={setShowNotifs} notifs={notifs} notifSocket={notifSock} gameSocket={socket}/> }
     {/* <canvas ref={canvasRef} width={width} height={}/>) */}
     </div>
