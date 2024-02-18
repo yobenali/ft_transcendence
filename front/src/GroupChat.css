@@ -121,6 +121,13 @@ body {
     word-wrap: break-word;
 }
 
+.G_bubbleName{
+  /* padding: 10px; */
+  /* border-radius: 10px; */
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
 .right {
     justify-content: flex-end;
 }

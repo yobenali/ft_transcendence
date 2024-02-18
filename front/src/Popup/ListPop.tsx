@@ -4,6 +4,7 @@ import exitBtn from '../Buttons/exitBtn.png';
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from 'react-hot-toast';
+import { group } from "console";
 
 function ListPop({ ClosePop, SelectedGroup }) {
     const [userList, setUserList] = useState([]);
@@ -59,7 +60,9 @@ function ListPop({ ClosePop, SelectedGroup }) {
     //         console.log("groupInfo : ", groupInfo);
     //         console.log("user data : ", groupInfo);
     // }, []);
-
+    useEffect(() => {
+        toggleDropdown(selectedUser);
+    }, [groupInfo]);
 
     const toggleDropdown = (userId) => {
         setDropdownOpen(prevState => ({
@@ -84,21 +87,25 @@ function ListPop({ ClosePop, SelectedGroup }) {
         if (selectedValue === 'kick') {
             axios.post('http://10.14.57.132:3003/chat/kick', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("kick resp : ",resp);
+                toast.success("User is now kicked")
             });
         } 
         else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
             axios.post('http://10.14.57.132:3003/chat/mute', {grpName: groupInfo?.id , bannedID: user?.id, banTime:selectedValue}, {withCredentials:true}).then((resp)=>{
                 console.log(resp);
+                toast.success("User is now muted")
             })
         }
         else if (selectedValue === 'ban') {
             axios.post('http://10.14.57.132:3003/chat/ban', { grpName: groupInfo?.id, bannedID: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("ban resp : ",resp);
+                toast.success("User is now banned")
             });
         }
         else if (selectedValue === 'unban') {
             axios.post('http://10.14.57.132:3003/chat/unban', { grpName: groupInfo?.id, unbanned: user?.id }, { withCredentials: true }).then((resp)=>{
                 console.log("unban resp : ",resp);
+                toast.success("User is now unbanned")
             }
             );
         }
@@ -119,7 +126,7 @@ function ListPop({ ClosePop, SelectedGroup }) {
 
     return (
         <div className="listbg">
-          <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
+          {/* <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} /> */}
             <div className="ListContainer">
                 <div className="exitBtn" onClick={() => { ClosePop(false) }}> <img className="exitBtn" src={exitBtn} alt="exitBtn" /></div>
                 <div className="users">

@@ -3,6 +3,8 @@ import './EditPop.css';
 import exitBtn from '../Buttons/exitBtn.png';
 import axios from "axios";
 import {FaceIcon} from '@radix-ui/react-icons';
+import toast, { Toaster } from 'react-hot-toast';
+
 // import GroupImg from '../assets/profilePic.jpg';
 
 function ListPop({ ClosePop, SelectedGroup}) {
@@ -71,9 +73,16 @@ function ListPop({ ClosePop, SelectedGroup}) {
   }
 
   const HandleGroupEdit = (e: React.MouseEvent<HTMLButtonElement>) => {
-    handleNameUpdate();
-    handleGstate(e);
-    handleGImage(e);
+    if (!image||!groupName) {
+      toast.error("Please fill in all the fields");
+      return;
+    }
+    else{
+      handleNameUpdate();
+      handleGImage(e);
+      handleGstate(e);
+      ClosePop(false);
+    }
   };
 
   const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -88,9 +97,9 @@ function ListPop({ ClosePop, SelectedGroup}) {
 };
 
 const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
-    if (updatedGroupType === "public" && groupType === "private") {
+    if (updatedGroupType === "public") {
       //remove password
-      console.log(SelectedGroup.id);
+      // console.log(SelectedGroup.id);
       axios.post('http://10.14.57.132:3003/chat/remove_password', {groupName:SelectedGroup.id}, {withCredentials:true}).then((rsp) => {
         console.log("Current status : ",rsp);
       });
@@ -124,13 +133,14 @@ const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
                     style={{ display: "none" }}
                     accept="image/*"
                     onChange={handleGImage}
+                    // src={image}
                 />
                 <label htmlFor="GroupImgInput" className="GroupImgContainer">
                     <i className="GroupImg"></i>
                 </label>
             </div>
             <input required type="text" placeholder="Edit group name" className="GroupName" onChange={(e) => setGroupName(e.target.value)} />
-            <select className="G_State"  onChange={handleSelectChange} name="Mode" id="">
+            <select className="G_State" value={groupType}  onChange={handleSelectChange} name="Mode" id="">
                 <option value="default" disabled>Select Group Type</option>
                 <option value="public">Public</option>
                 <option value="private">Private</option>

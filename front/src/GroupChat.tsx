@@ -202,15 +202,18 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
                     </div>
                   </div>
                 )}
+                {/* <p>wwswgrs</p> */}
                 {!Banned && (
                   <div className="G_Msgs">
                     {filteredMessages && Array.isArray(filteredMessages) && filteredMessages.map((value, index) => (
                       <div className={'G_bubbleContainer' + (currUser?.id == value.sendID ? ' right' : ' left')} key={index}>
                         <div className={'G_bubble' + (currUser?.id == value.sendID ? ' rightBubble' : ' leftBubble')}>
+                          <span className="SenderName">{value.login} </span>{/* Display sender's name */}
                           {value.msg}
                         </div>
                       </div>
                     ))}
+
                   </div>
                 )}
                 {!ismute && !Banned && (
