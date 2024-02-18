@@ -15,7 +15,7 @@ type notif={
 export class NotifsGateway implements OnGatewayConnection, OnGatewayDisconnect{
   constructor(private chat: ChatService,
     private profile: ProfileService){}
-  private userNotifs: Map<string, Set<notif>> = new Map()
+  private userNotifs: Set<notif> = new Set()
   private connected: Map<string, Socket> = new Map()
   @WebSocketServer() server: Server
 
@@ -26,8 +26,6 @@ export class NotifsGateway implements OnGatewayConnection, OnGatewayDisconnect{
     let userID = this.chat.getUserFromSocket(cookie)
     if (!this.connected.has(userID))
       this.connected.set(userID, client)
-    if (!this.userNotifs.has(userID))
-      this.userNotifs.set(userID, new Set())
   }
   handleDisconnect(client: any) {
     let cookie = client.handshake.headers.cookie
@@ -59,25 +57,17 @@ export class NotifsGateway implements OnGatewayConnection, OnGatewayDisconnect{
     // this.userNotifs.get()
     let existing = false
     this.userNotifs.forEach((value)=>{
-      value.forEach((value)=>{
-        if (value = notif){
+        if (value.receiveID == notif.receiveID && value.sendID == notif.sendID){
           existing = true
         }
-      })
     })
-    if (this.userNotifs.has(user.id.toString()) && !existing){
+    if (!existing){
       console.log('dkhel end',user.id)
-      this.userNotifs.get(user.id.toString()).add(notif)
-    }
-    if (this.userNotifs.has(recv.id.toString()) && !existing){
-      
-      console.log('-dkhel end',recv.id)
-      this.userNotifs.get(recv.id.toString()).add(notif)
+      this.userNotifs.add(notif)
     }
 
-
-    this.userNotifs.forEach((value, key)=>{
-      console.log("user :",key, value)
+    this.userNotifs.forEach((value)=>{
+      console.log("user :",value)
     })
   }
 
@@ -92,15 +82,15 @@ export class NotifsGateway implements OnGatewayConnection, OnGatewayDisconnect{
     if (this.userNotifs.has(userID)){
       const notifs = new Array()
       
-      this.userNotifs.get(userID).forEach((notif)=>{
-        console.log('-_-_-_-_-_-.-.-.-.-._.', notif.receiveID, userID)
+      this.userNotifs.forEach((notif)=>{
+        // console.log('-_-_-_-_-_-.-.-.-.-._.', notif.receiveID, userID)
         if (notif.receiveID === +userID)
           notifs.push(notif)
       })
-      console.log('size :', notifs.length)
-      console.log('size :', notifs)
+      this.server.to(client.id).emit('GetNotif', notifs)
+      // console.log('size :', notifs.length)
+      // console.log('size :', notifs)
         // if (notifs.length > 0)
-          this.server.to(client.id).emit('GetNotif', notifs)
         // console.log(this.connected.get(notifs[0].receiveID.toString()).id)
         // this.connected.forEach((value, key)=>{
           // })
@@ -126,23 +116,7 @@ export class NotifsGateway implements OnGatewayConnection, OnGatewayDisconnect{
     if (!cookie)
       return
     const recv = this.chat.getUserFromSocket(cookie)
-    let userNotif: notif;
-    let i :number = 0;
-    let sendID
-    this.userNotifs.get(recv).forEach((val)=>{
-      if (i == body){
-        sendID = val.sendID
-        userNotif = val
-        this.userNotifs.get(recv).delete(val)
-      }
-      i++;
-    })
-    i=0
-    this.userNotifs.get(sendID).forEach((val)=>{
-      if (val === userNotif)
-        this.userNotifs.get(sendID).delete(val)
-  
-      i++
-    })
+    if (this.userNotifs.has(body))
+      this.userNotifs.delete(body)
   }
 }

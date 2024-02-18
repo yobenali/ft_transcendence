@@ -18,9 +18,9 @@ function ListPop({ ClosePop, SelectedGroup }) {
     const fetchData = async () => {
         try {
             const [currentUserRes, groupInfoRes, groupUsersRes] = await Promise.all([
-                axios.get('http://localhost:3003/user/me', { withCredentials: true }),
-                axios.get(`http://localhost:3003/chat/getGrpInfo/${SelectedGroup.id}`, { withCredentials: true }),
-                axios.get(`http://localhost:3003/chat/getGrpUsers/${SelectedGroup.id}`, { withCredentials: true })
+                axios.get('http://192.168.8.130:3003/user/me', { withCredentials: true }),
+                axios.get(`http://192.168.8.130:3003/chat/getGrpInfo/${SelectedGroup.id}`, { withCredentials: true }),
+                axios.get(`http://192.168.8.130:3003/chat/getGrpUsers/${SelectedGroup.id}`, { withCredentials: true })
             ]);
     
             setCurrUser(currentUserRes.data);

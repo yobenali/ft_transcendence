@@ -26,7 +26,7 @@ function AddPop ({ ClosePop, SelectedGroup }) {
         console.log( "user : ", e.target.value); // Log the selectedUserID instead of userID
 
         // console.log(SelectedGroup);
-        axios.post('http://localhost:3003/chat/addUser', { userID: e.target.value, room: SelectedGroup.id }, { withCredentials: true })
+        axios.post('http://192.168.8.130:3003/chat/addUser', { userID: e.target.value, room: SelectedGroup.id }, { withCredentials: true })
         .then((res) => {
             if (res.data === "Not group owner") {
                 toast.error("You are not the owner of this group");

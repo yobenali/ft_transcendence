@@ -32,7 +32,7 @@ function CreatePop({ ClosePop }) {
 
   const HandleGroupCreation = () => {
     console.log("Group type", GroupType);
-    axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
+    axios.post('http://192.168.8.130:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
       .then((response) => {
         console.log(response);
       })

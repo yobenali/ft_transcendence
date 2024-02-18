@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import './DualChat.css';
 import axios from "axios";
-import { Socket } from "socket.io-client";
+import { io, Socket } from "socket.io-client";
 
 interface User { 
     image: string;
@@ -28,7 +28,7 @@ interface Msg {
     msg: string;
 }
 
-
+const notifSock = io('http://192.168.8.130:3003/notifs',{transports: ['websocket']})
 
 const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessage }: DualChatProps) => {
     const navigate = useNavigate();
@@ -56,7 +56,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         if (selectedValue === 'block') {
             console.log("ana :", currUser.id)
             console.log("howa : ", SelectedUser.id);
-            axios.post('http://19.168.8.130:3003/user/block', { grpName: SelectedUser?.channelID, blocked: SelectedUser?.login }, { withCredentials: true }).then((res) => {
+            axios.post('http://192.168.8.130:3003/user/block', { grpName: SelectedUser?.channelID, blocked: SelectedUser?.login }, { withCredentials: true }).then((res) => {
                 console.log(res.data);
             });
         } else if (selectedValue === 'invite') {
@@ -82,6 +82,13 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
           };
     }, [SelectedUser]);
 
+    const inviteToGame = () =>{
+        console.log("====<<>>====",SelectedUser?.id)
+        notifSock.emit("SetNotif", {
+            'type': 'Game',
+            'receive': SelectedUser?.id
+        })
+    }
     const handleListMsg = () => {
         axios.get('http://192.168.8.130:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
             .then((res) => {
@@ -96,7 +103,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
     };
 
     const isMuted = () => {
-        axios.post('http://localhost:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
+        axios.post('http://192.168.8.130:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
             console.log("IS mute? : ", res.data);
         });
     }
@@ -111,7 +118,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
                         <select defaultValue={"Default"} className="UserOpt" onChange={handleSelectChange}>
                             <option value="Default" disabled>Select an option</option>
                             <option value="block" className="block">Block</option>
-                            <option value="invite" className="invite">Invite for a game</option>
+                            <option value="invite" onClick={inviteToGame} className="invite">Invite for a game</option>
                             {/* <optgroup label="Mute" style={{color: "black"}}>
                                 <option value="5" className="5min">5 Minutes</option>
                                 <option value="10" className="10min">10 Minutes</option>

@@ -399,6 +399,26 @@ export class GameGateway implements OnGatewayConnection{
     })  
   }
 
+  @SubscribeMessage('StartGameInvit')
+  async startGameFromInvite(@ConnectedSocket() client, @MessageBody() msg){
+    let game: Game = {
+      matchId : this.Game.size,
+      P1ID: msg.sendID,
+      P2ID: msg.receiveID,
+      P1score: 0,
+      P2score: 0,
+      ballX: this.ballX,
+      ballY: this.ballY,
+      play1Y: this.play1Y,
+      play2Y: this.play2Y,
+      moveXball: this.moveXball,
+      moveYball: this.moveYball
+    }
+    this.Game.add(game)
+    this.server.to([this.connected.get(game.P1ID).id,
+      this.connected.get(game.P2ID).id]).emit('isgame', true)
+  }
+
   @SubscribeMessage('UpdatePlayersY')
   async updatePlayers(@ConnectedSocket() playerSocket: Socket, @MessageBody() msg){
     let cookie = playerSocket.handshake.headers.cookie

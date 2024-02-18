@@ -154,7 +154,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
             });
           }
           const isBanned = () => {
-            axios.post('http://localhost:3003/chat/isBanned', { grpName: selectedGroup?.id , userID:currUser?.id}, { withCredentials: true }).then((res) => {
+            axios.post('http://192.168.8.130:3003/chat/isBanned', { grpName: selectedGroup?.id , userID:currUser?.id}, { withCredentials: true }).then((res) => {
               setIsBanned(res.data);
               console.log (">>>>>>>>>>>>>>>>",res.data)
               if (Banned == true)
