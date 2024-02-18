@@ -148,9 +148,20 @@ export class ChatController {
       const data = new GrpModifDto();
       data.grpName = body.groupName
       data.ownerID = me.id
+      data.newState = body.newState
       return await this.chat.removePassword(data)
     }
 
+    @Post("changeState")
+    @UseGuards(AtGuard)
+    async changeState(@Body()body){
+      //body.newState body.room body.code?
+      let code : string = ''
+      if (body.code !== undefined)
+        code = body.code
+      return await this.chat.changeGrpState(body.room, body.newState, code)
+      
+    }
     @Post("updateGrpImg/:grp")
     @UseInterceptors(FileInterceptor('photo', {dest:"./uploads"}))
     @UseGuards(AtGuard)

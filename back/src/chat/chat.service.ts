@@ -260,7 +260,39 @@ export class ChatService {
       }
 
     }
-
+    async changeGrpState(room:string,newState:string,code:string){
+        if (newState === 'PROTECTED' && code.length == 0)
+            return 'PROTECTED WITH NO PASSWORD'
+        const grp = await this.prisma.channel.findFirst({
+            where: {
+                id: room
+            }
+        })
+        if (!grp)
+            return 'GRP NOT FOUND'
+        if (grp.type === newState)
+            return
+        if (newState === 'PROTECTED'){
+            await this.prisma.channel.update({
+                where:{
+                    id: room
+                },data:{
+                    type: 'PROTECTED',
+                    code: code
+                }
+            })
+        }else{
+            await this.prisma.channel.update({
+                where:{
+                    id: room
+                },data:{
+                    code: '',
+                    type: newState === 'PUBLIC'? 'PUBLIC' : 'PRIVATE'
+                }
+            })
+        }
+        return 'DONE'
+    }
     //TODO to test
     async addUserAsAdmin(usr: GrpModifDto){
       try{

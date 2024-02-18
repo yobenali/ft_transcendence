@@ -57,7 +57,7 @@ export class NotifsGateway implements OnGatewayConnection, OnGatewayDisconnect{
     // this.userNotifs.get()
     let existing = false
     this.userNotifs.forEach((value)=>{
-        if (value.receiveID == notif.receiveID && value.sendID == notif.sendID){
+        if (value.receiveID == notif.receiveID && value.sendID == notif.sendID && value.type == notif.type){
           existing = true
         }
     })
@@ -79,7 +79,6 @@ export class NotifsGateway implements OnGatewayConnection, OnGatewayDisconnect{
     if (!cookie)
       return
     const userID = this.chat.getUserFromSocket(cookie)
-    if (this.userNotifs.has(userID)){
       const notifs = new Array()
       
       this.userNotifs.forEach((notif)=>{
@@ -87,36 +86,27 @@ export class NotifsGateway implements OnGatewayConnection, OnGatewayDisconnect{
         if (notif.receiveID === +userID)
           notifs.push(notif)
       })
+      // console.log('=>>>>',notifs, userID)
       this.server.to(client.id).emit('GetNotif', notifs)
       // console.log('size :', notifs.length)
       // console.log('size :', notifs)
-        // if (notifs.length > 0)
-        // console.log(this.connected.get(notifs[0].receiveID.toString()).id)
-        // this.connected.forEach((value, key)=>{
-          // })
-
-          // this.userNotifs.get(userID).forEach((val)=>{
-          //   console.log(userID, val)
-          //   if (userID == val.receiveID){
-          //   }
-          //   else
-          //   console.log('=>>>>')
-          // })
-          // if (userID === notifs[0].receiveID){
-          //   console.log('notifs==>', notifs)
-          // }
-          // console.log('=>>>>',notifs)
-    }
   }
 
   
   @SubscribeMessage('deleteNotif')
   async deleteNotif(@ConnectedSocket() client : Socket, @MessageBody() body){
+    // console.log('=====deletion started here=====')
     const cookie = client.handshake.headers.cookie
     if (!cookie)
       return
     const recv = this.chat.getUserFromSocket(cookie)
-    if (this.userNotifs.has(body))
-      this.userNotifs.delete(body)
+    this.userNotifs.forEach((value)=>{
+      if (value.receiveID == body.receiveID && value.sendID == body.sendID 
+          && value.type == body.type){
+        // console.log('deleting :',value)
+        this.userNotifs.delete(value)
+      }
+    })
+    // console.log('=====deletion ended here=====')
   }
 }

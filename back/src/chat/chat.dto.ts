@@ -18,7 +18,7 @@ export class GrpModifDto{
     grpImg?: string;
     code?:  string;
     joininID?: number
-    
+    newState?: string
 }
 
 export class BanDto{
