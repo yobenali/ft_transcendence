@@ -8,8 +8,12 @@ import Statistics from './Statistics';
 const Profile = ({ user }) => {
   const [curruser, setCurrUser] = useState<null | User>(null);
   const [incomingUser, setIncomingUser] = useState<null | User>(null);
-  const [friendRequestSent, setFriendRequestSent] = useState(false);
-  const [friendBlocked, setFriendBlocked] = useState(false);
+  const [friendRequestSent, setFriendRequestSent] = useState(() => {
+    return localStorage.getItem("friendRequestSent") === "true" ? true : false;
+  });
+  const [friendBlocked, setFriendBlocked] = useState(() => {
+    return localStorage.getItem("friendBlocked") === "true" ? true : false;
+  });
   const [isFriend, setIsFriend] = useState(false); // New state to track if the incoming user is a friend
   const location = useLocation();
 
@@ -27,6 +31,14 @@ const Profile = ({ user }) => {
     }
   }, [curruser, incomingUser]);
 
+  useEffect(() => {
+    localStorage.setItem("friendRequestSent", friendRequestSent);
+  }, [friendRequestSent]);
+
+  useEffect(() => {
+    localStorage.setItem("friendBlocked", friendBlocked);
+  }, [friendBlocked]);
+
   const fetchUser = async () => {
     try {
       const response = await axios.get("http://192.168.8.114:3003/user/me", { withCredentials: true });
@@ -42,6 +54,10 @@ const Profile = ({ user }) => {
       const friends = response.data;
       const isFriend = friends.some(friend => friend.id === incomingUser.id);
       setIsFriend(isFriend);
+      if (isFriend) {
+        // If the incoming user is a friend, set friendRequestSent to false
+        setFriendRequestSent(false);
+      }
     } catch (error) {
       console.error("Error checking friendship status:", error);
     }
@@ -84,12 +100,13 @@ const Profile = ({ user }) => {
       console.error("Incoming user object or login property is undefined");
       return;
     }
-
+  
     const baseURL = "http://192.168.8.114:3003/friend/remove";
     axios.post(baseURL, { removed: incomingUser.login }, { withCredentials: true })
       .then((response) => {
         console.log("Friend removed successfully");
-        setFriendRequestSent(false); // Reset the friend request status
+        setIsFriend(false);
+        setFriendRequestSent(false);
       })
       .catch((error) => {
         console.error("Error removing friend:", error.message);
@@ -128,7 +145,7 @@ const Profile = ({ user }) => {
               <button
                 className={`invite ${friendRequestSent ? "disabled" : ""}`}
                 onClick={isFriend ? handleRemove : handleFriendRequest}
-                disabled={friendRequestSent || friendBlocked}
+                disabled={friendRequestSent}
               >
                 {buttonText}
               </button>
@@ -143,4 +160,3 @@ const Profile = ({ user }) => {
 };
 
 export default Profile;
-
