@@ -118,7 +118,7 @@ export class GameGateway implements OnGatewayConnection{
       // const matchCopy = match
       if (userId == match.P1ID && this.getMatch(userId) !== undefined){
         console.log("===> ", userId)
-        this.server.to([p1sock, p2sock]).emit('isgame', false)
+        // this.server.to([p1sock, p2sock]).emit('isgame', false)
         await this.gameService.updateMatchData(match)
         this.quitGame(socket)
       }
@@ -379,9 +379,17 @@ export class GameGateway implements OnGatewayConnection{
       return 
     let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
     this.Game.forEach((value)=>{
-      if (userId === value.P1ID || userId === value.P2ID){
-        // this.server.to([this.connected.get(value.P1ID).id,
-          // this.connected.get(value.P2ID).id]).emit('isgame', false)
+      if (userId == value.P1ID || userId == value.P2ID){
+        let p1sock
+        let p2sock
+        this.connected.forEach((sock , key)=>{
+          // console.log('key', key, 'socket id:', value.id)
+          if (key == value.P1ID)
+            p1sock = sock.id
+          if (key == value.P2ID)
+            p2sock = sock.id
+        })
+        this.server.to([p1sock, p2sock]).emit('isgame', false)
           //ADD MATCH DATA AND STUFF...
           this.customs.delete(value.matchId)
           this.gameService.setInGame(value, false)
