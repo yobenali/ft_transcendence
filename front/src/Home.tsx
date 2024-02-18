@@ -7,13 +7,22 @@ import { faGamepad } from '@fortawesome/free-solid-svg-icons'
 import FirstPop from "./Popup/firstLoginPop";
 import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
+import Notifs from "./Notifs";
 
 const socket = io('http://10.14.57.132:3003/game', {transports: ['websocket']})
+const notifSock = io('http://10.14.57.132:3003/notifs', {transports: ['websocket']})
 
 interface User {
     id: number,
     username: string,
     image:string
+}
+
+export interface notif{
+    type: string,
+    sendID: number,
+    receiveID: number,
+    content: string
 }
 
 function Home(): JSX.Element {
@@ -23,7 +32,10 @@ function Home(): JSX.Element {
         localStorage.getItem('show') !== 'false'
         )
   const canvasRef = useRef<HTMLCanvasElement|null>(null)
-    const handleJoinQ = () => {
+  const [notifs, setNotifs] = useState<notif[]>([])
+  const [showNotifs, setShowNotifs] = useState<boolean>(false)
+
+  const handleJoinQ = () => {
         socket.emit('JoinQueue')}
 
         const handleQuit= () =>{
@@ -46,10 +58,12 @@ function Home(): JSX.Element {
             console.log(err);
         })
     }
+
     const closePopup = (value: boolean) => {
         setPop(value);
         localStorage.setItem('show', value ? 'true' : 'false');
     }
+
     const handleLogout =() => {
         const req = axios.get('http://10.14.57.132:3003/user/logout', {withCredentials: true})
         req.then((responce)=>{
@@ -65,19 +79,31 @@ function Home(): JSX.Element {
                 window.location.reload()
             }
             console.log(err)
-        })
-        
+        })        
     }
-    
+
+    notifSock.on('GetNotif', (data:notif[])=>{
+        // console.log('notifs are',data)
+        // if (notifs.find((value)=>{
+        //     if ( value === data)
+        //         return true
+        //     return false
+        // }) == undefined)
+        if (notifs !== data)
+            setNotifs(data)
+    })
+    setInterval(()=>{
+        console.log("=>>>>")
+        notifSock.emit('GetNotif')
+    }, 5000)
+
     useEffect(()=>{
-        const canvas = canvasRef.current
-        if (!canvas) return 
-        const context = canvas.getContext('2d')
-        if (!context) return
     fetchUser();
 }, []);
+
 return (
     <div className="parent">
+        <button onClick={()=>{setShowNotifs(true)}}>See notifs</button>
     <div className="home">
         {/* <p>Welcome to our cutting-edge web project! Experience real-time multiplayer Pong, a sleek user interface, and interactive chat. Our NestJS backend and React frontend ensure a secure, seamless experience. With stringent security measures, OAuth login, two-factor authentication, and comprehensive user profiles, we prioritize user safety. Our chat feature allows channel creation, direct messaging, and seamless player interaction. The game offers live Pong matches, a matchmaking system, and customizable gameplay options, all within a responsive environment. Join us as we redefine online gaming with innovation and excitement.</p> */}
         <button className="gameBtn" onClick={handleJoinQ}><FontAwesomeIcon icon={faGamepad}/>Play</button>    
@@ -87,6 +113,7 @@ return (
     <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
     
     {showPopup && <FirstPop close={closePopup}/>}
+    {showNotifs && <Notifs setShowNotifs={setShowNotifs} notifs={notifs} notifSocket={notifSock} gameSocket={socket}/> }
     {/* <canvas ref={canvasRef} width={width} height={}/>) */}
     </div>
     );

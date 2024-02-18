@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import './DualChat.css';
 import axios from "axios";
-import { Socket } from "socket.io-client";
+import { io, Socket } from "socket.io-client";
 
 interface User { 
     image: string;
@@ -28,7 +28,7 @@ interface Msg {
     msg: string;
 }
 
-
+const notifSock = io('http://192.168.8.130:3003/notifs',{transports: ['websocket']})
 
 const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessage }: DualChatProps) => {
     const navigate = useNavigate();
@@ -84,6 +84,13 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
           };
     }, []);
 
+    const inviteToGame = () =>{
+        console.log("====<<>>====",SelectedUser?.id)
+        notifSock.emit("SetNotif", {
+            'type': 'Game',
+            'receive': SelectedUser?.id
+        })
+    }
     const handleListMsg = () => {
         axios.get('http://10.14.57.132:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
             .then((res) => {
