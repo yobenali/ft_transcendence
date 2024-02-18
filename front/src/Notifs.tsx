@@ -8,6 +8,7 @@ function Notifs({setShowNotifs,notifs,notifSocket, gameSocket} : {setShowNotifs 
         notifSocket.emit('deleteNotif', notif)
     }
     const handleAccGameInvite = (notif: notif) =>{
+    console.log('=p=o=p=')
         gameSocket.emit('StartGameInvit', notif)
     }
 
@@ -22,7 +23,7 @@ function Notifs({setShowNotifs,notifs,notifSocket, gameSocket} : {setShowNotifs 
                 <div className='notif' key={index}>
                     <p>{notif.content}</p>
                     <button onClick={()=>{
-                        if (notif.type === 'game')
+                        if (notif.type === 'Game')
                             handleAccGameInvite(notif)
                         deleteNotif(notif)
                     }}>ACC</button>
