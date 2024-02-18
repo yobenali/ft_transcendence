@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Match } from '@prisma/client';
+import { match } from 'assert';
 import { PrismaService } from 'prisma/prisma.service';
 import { Game } from './game.gateway';
 
@@ -10,6 +11,19 @@ export class GameService {
     constructor(private prisma: PrismaService){}
 
     async updateMatchData(match: Game){
+        const grp = await this.prisma.match.findFirst({
+            where:{
+                P1ID: +match.P1ID,
+                P2ID: +match.P2ID,
+                P1score: match.P1score,
+                P2score: match.P2score,
+            }
+        })
+        console.log('=>>>', grp)
+        if (grp){
+            console.log("found")
+            return
+        }
         await this.prisma.match.create({
             data:{
                 P1ID: +match.P1ID,
@@ -28,6 +42,8 @@ export class GameService {
                 xp: { increment: 10}
             }
         })
+        console.log('P1 :',match.P1ID)
+        console.log('P2 :',match.P2ID)
         await this.prisma.user.update({
             where:{
                 id: +match.P1ID

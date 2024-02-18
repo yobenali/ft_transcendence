@@ -5,6 +5,7 @@ import { copyFileSync } from 'fs';
 import { connect } from 'http2';
 import { PrismaService } from 'prisma/prisma.service';
 import { BanDto, GrpDto, GrpModifDto, JoinDto, MembersDto } from './chat.dto';
+import * as argon from 'argon2';
 
 @Injectable()
 export class ChatService {
@@ -133,6 +134,7 @@ export class ChatService {
         })
         if (grp_exist)
             return 'grp exists'
+        let hashed: string = await argon.hash(grp.code)
         const group = await this.prisma.channel.create({
             data:{
                 id : grp.grpName,
@@ -146,7 +148,7 @@ export class ChatService {
                 },
                 // TODO change
                 type: grp.type,
-                code : grp.code ? grp.code : ''
+                code : grp.code ? hashed : ''
             }
         })
     }
@@ -185,7 +187,9 @@ export class ChatService {
                 if (value == joinData.joininID)
                     throw new Error("banned from this grp")
             })
-            if (grp.type === 'PROTECTED' && joinData.code !== grp.code){
+            const matchinPWD = await argon.verify(grp.code, joinData.code)
+            console.log('====>',matchinPWD)
+            if (grp.type === 'PROTECTED' && !matchinPWD){
                 throw new Error("Error in code")
             }
             if (grp.type === 'PRIVATE')
@@ -221,13 +225,15 @@ export class ChatService {
         if (grp.ownerId != data.ownerID){
             throw new Error('NOT OWNER OF GROUP')
         }
-        if (grp.code === data.code)
+        const isMatchin = await argon.verify(grp.code, data.code)
+        if (isMatchin)
             return 
+        const newHashed = await argon.hash(data.code)
         const modif = await this.prisma.channel.update({
             where: {
                 id: data.grpName
             },data:{
-                code: data.code
+                code: newHashed
             }
         })
       }catch(e){
@@ -273,12 +279,13 @@ export class ChatService {
         if (grp.type === newState)
             return
         if (newState === 'PROTECTED'){
+            const hashed = await argon.hash(code)
             await this.prisma.channel.update({
                 where:{
                     id: room
                 },data:{
                     type: 'PROTECTED',
-                    code: code
+                    code: hashed
                 }
             })
         }else{
