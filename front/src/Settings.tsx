@@ -7,137 +7,138 @@ import toast from 'react-hot-toast';
 
 interface User {
   id: number,
-  username: string,
-  image:string
+  name: string,
+  image: string
+  login: string;
 }
 
-type PopupProps = {
-  close:()=>void;
-}
 
-const Settings = ({close}:PopupProps) => {
-  const [newUserName, SetNewUserName] = useState<string>("");
-  const [User, SetUSer] = useState<User | null>();
+const Settings = () => {
+  const [newUserName, setNewUserName] = useState<string>("");
+  const [user, setUser] = useState<User | null>(null);
   const [showPopup, setShowPopup] = useState(false);
   const [dfaCode, setDfaCode] = useState<string>("");
-  const [tfaEnabled, setTfaEnabled] = useState(false);
-  const [tempFA, setTemp] = useState<boolean>(true);
+  const [tfaEnabled, setTfaEnabled] = useState<boolean>(false);
   const [isUsernameValid, setIsUsernameValid] = useState<boolean>(true);
-  const [dfa, Set2Fa] = useState<boolean | null>();
-
+  const [avatar, setAvatar] = useState<FormData | null>(null);
 
   const fetchUser = () => {
-    const fetchUser = axios.get("http://10.14.57.132:3003/user/me", {withCredentials: true})
-    fetchUser.then((responce)=>{
-        if (responce.status === 200){
-            const fetchedUser = responce.data;
-            const user: User = {
-                id: fetchedUser.id,
-                username: fetchedUser.name,
-                image: fetchedUser.image
-            } 
-            SetUSer(user);
-            console.log(User?.username)
+    axios.get("http://10.14.57.132:3003/user/me", { withCredentials: true })
+      .then((response) => {
+        if (response.status === 200) {
+          const fetchedUser = response.data;
+          setUser(fetchedUser);
+          if (fetchedUser.is2FA) {
+            setTfaEnabled(true);
+          }
         }
-    })
-    .catch((err)=>{
-        console.log(err);
-    })
-}
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   const handleToggle = (isToggled: boolean) => {
     setShowPopup(isToggled);
+    if (!isToggled) {
+      disableTwoFactorAuth();
+    }
   };
 
   const handleClosePopup = () => {
     setShowPopup(false);
   };
+
   const handleTfaStatus = async () => {
     try {
       const response = await axios.get('http://10.14.57.132:3003/2fa/status', {
         withCredentials: true,
       });
-      setTfaEnabled(response.data.enabled);
-      console.log('2FA Status:', response.data.enabled);
+      const is2FA = response.data;
+      setTfaEnabled(is2FA);
     } catch (error) {
       console.error('Failed to retrieve TFA status:', error);
     }
   };
-  const handleLogout =() => {
-    const req = axios.get('http://10.14.57.132:3003/user/logout', {withCredentials: true})
-    req.then((responce)=>{
-        if (responce.status===200){
-            localStorage.setItem('Logged', 'false')
-            localStorage.setItem('show', 'true')
-            window.location.reload()
-        }
-    }).catch((err)=>{
-        if (err.code === "ERR_BAD_REQUEST"){
-            localStorage.setItem('Logged', 'false')
-            localStorage.setItem('show', 'true')
-            window.location.reload()
-        }
-        console.log(err)
-    })    
-}
-const handleDeleteAccount = async () => {
-  try {
-    await axios.post('http://10.14.57.132:3003/user/delete_user', null, {
-      withCredentials: true,
-    });
-    console.log('Account deleted successfully');
-    handleLogout();
-  } catch (error) {
-    console.error('Failed to delete account:', error);
-  }
-};
-    const post2faData = async () => {
+
+  const enableTwoFactorAuth = async () => {
+    try {
+      await axios.post('http://10.14.57.132:3003/2fa/status', { is2FA: true }, { withCredentials: true });
+      setTfaEnabled(true);
+      handleClosePopup();
+    } catch (error) {
+      console.error('Error enabling 2FA:', error);
+    }
+  };
+
+  const disableTwoFactorAuth = async () => {
+    try {
+      await axios.post('http://10.14.57.132:3003/2fa/status', { is2FA: false }, { withCredentials: true });
+      setTfaEnabled(false);
+    } catch (error) {
+      console.error('Error disabling 2FA:', error);
+    }
+  };
+
+  const post2faData = async () => {
+    try {
+      const response = await axios.post('http://10.14.57.132:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
+      if (response.data) {
+        enableTwoFactorAuth();
+      } else {
+        alert('Invalid 2FA code');
+      }
+    } catch (error) {
+      console.error('Error during 2FA validation:', error);
+    }
+  };
+
+  const handleNameUpdate = async () => {
+    if (newUserName) {
       try {
-        const response = await axios.post('http://10.14.57.132:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
-        console.log('2fa rsp :> ', response.data);
-        if (response.data) {
-          close();
-        } else {
-          console.log('Invalid 2FA code');
-        }
-        setTemp(!tempFA);
-      } catch (error) {
-        console.error('Error during 2FA validation:', error);
-      }
-    };
-    const handleNameUpdate = async () => {
-      if (newUserName) {
-        try {
-          const response = await axios.post('http://10.14.57.132:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
-          console.log(response);
-          toast.success('Name updated successfully');
-          SetNewUserName('');
-          setIsUsernameValid(true);
-          fetchUser();
-        } catch (error) {
-          console.error(error);
-          setIsUsernameValid(false);
-        }
-      }
-    };
-      useEffect(()=>{            
-        const checkis2FA = () =>{
-            axios.get('http://10.14.57.132:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
-                Set2Fa(rsp.data)
-            })
-        }
+        const response = await axios.post('http://10.14.57.132:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
+        console.log(response);
+        alert('Name updated successfully');
+        setNewUserName('');
+        setIsUsernameValid(true);
         fetchUser();
-        checkis2FA();
-    },[])
-        useEffect(() => {
-          handleTfaStatus();
+      } catch (error) {
+        console.error(error);
+        setIsUsernameValid(false);
+      }
+    }
+  };
+  const handleImage = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files){
+      let data = new FormData()
+      data.append('photo', e.target.files[0], e.target.files[0].name)
+      setAvatar(data);
+    }
+  };
+
+  const handleImageUpdate = () => {
+    if (avatar){
+      axios.post('hhttp://10.14.57.132:3003/user/modify_avatar', avatar, { withCredentials: true })
+        .then((rsp) => {
+          console.log(rsp);
+          // Handle success, update user data or UI accordingly
+        })
+        .catch((error) => {
+          console.error('Error updating image:', error);
+        });
+    }
+  };
+
+  useEffect(() => {
+    fetchUser();
+    handleTfaStatus();
   }, []);
 
   return (
     <div className="Settings-Container">
       <div className="tfa" />
       <h2>When enabled, Two-Factor Authentication adds an extra layer of security to your online account.</h2>
-      <SwitchButton onToggle={handleToggle} />
+      <SwitchButton onToggle={handleToggle} enabled={tfaEnabled} />
       {showPopup && (
         <div className="popup-overlay">
           <div className="popup-content">
@@ -149,7 +150,7 @@ const handleDeleteAccount = async () => {
               className="SFA"
               type="input"
               name="code"
-              placeholder={isUsernameValid ? "Entre the code" : "Invalid Username"}
+              placeholder={isUsernameValid ? "Enter the code" : "Invalid Username"}
               required
               value={dfaCode}
               onChange={(e) => {
@@ -166,19 +167,18 @@ const handleDeleteAccount = async () => {
         type="text"
         id="usernameInput"
         placeholder={isUsernameValid ? "Change Username" : ""}
-        value={newUserName} 
+        value={newUserName}
         required
         onChange={(e) => {
-          SetNewUserName(e.target.value);
+          setNewUserName(e.target.value);
           setIsUsernameValid(true);
         }}
       />
       <button className='nickname' onClick={handleNameUpdate}>Validate</button>
-      <div className="change-background" onClick={() => handleNameUpdate()}/>
-      <h2>Choose your own unique background and make your Profile with a new look!</h2>
-      <div className="delete-account"></div>
-      <h2>Are you sure you want to delete your account?</h2>
-      <SwitchButton onToggle={handleDeleteAccount}/>
+      <div className="change-img"/>
+      <h2>Choose your own unique profile image and make your Profile with a new look!</h2>
+      <input  type="file" accept="image/*" onChange={handleImage} />
+      <button className='userimg' onClick={handleImageUpdate}>Upload</button>
     </div>
   );
 };

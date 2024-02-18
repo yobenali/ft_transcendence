@@ -60,6 +60,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
                 console.log(res.data);
             });
         } else if (selectedValue === 'invite') {
+            inviteToGame();
             console.log("invite triggered");
         } else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
             console.log('mute triggered');
