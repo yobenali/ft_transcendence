@@ -71,10 +71,13 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
           });
   }
 
+  useEffect(() => {
+    handleListMsg();
+  },[setMsg, selectedGroup]);
+
     useEffect(() => {
 
       // if (selectedGroup)
-      handleListMsg();
       // console.log("Selected Group in GroupChat", selectedGroup?.admins.);
       getCurrentUser();
       fetchBlockedUsers();
@@ -86,6 +89,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     },[selectedGroup]);
     
     const handleListMsg = () => {
+      console.log("Selected Group in GroupChat", selectedGroup);
       if (selectedGroup) {
         axios.get('http://10.14.57.132:3003/chat/' + selectedGroup.id, { withCredentials: true })
           .then((res) => {

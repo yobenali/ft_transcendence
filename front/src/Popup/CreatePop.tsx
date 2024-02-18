@@ -3,6 +3,7 @@ import './CreatePop.css';
 import exitBtn from '../Buttons/exitBtn.png';
 import axios from "axios";
 import {FaceIcon} from '@radix-ui/react-icons';
+import toast from "react-hot-toast";
 // import GroupImg from '../assets/profilePic.jpg';
 
 function CreatePop({ ClosePop }) {
@@ -31,6 +32,11 @@ function CreatePop({ ClosePop }) {
 
 
   const HandleGroupCreation = () => {
+    if (!groupName 
+      || !image) {
+      toast.error("Group name/image is required");;
+    }
+    else {
     console.log("Group type", GroupType);
     axios.post('http://10.14.57.132:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
       .then((response) => {
@@ -46,6 +52,8 @@ function CreatePop({ ClosePop }) {
           console.log(rsp);
         });
       }
+      ClosePop(false);
+    }
   };
   const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
     const selectedValue = e.target.value;
@@ -102,7 +110,7 @@ function CreatePop({ ClosePop }) {
           {isProtected && (
             <input required type="password" placeholder="Set your Group password" className="GroupPass" onChange={(e) => setGroupPass(e.target.value)} />
           )}
-          <button className="Create-Confirm" onClick={() => { HandleGroupCreation(); ClosePop(false); }}>Create Group</button>
+          <button className="Create-Confirm" onClick={() => { HandleGroupCreation(); }}>Create Group</button>
         </div>
       {/* </div> */}
     </div>

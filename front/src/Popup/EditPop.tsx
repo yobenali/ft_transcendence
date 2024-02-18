@@ -47,12 +47,18 @@ function ListPop({ ClosePop, SelectedGroup}) {
   const handleGImage = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       let data = new FormData();
-      data.append('grpName', groupName);
       data.append('photo', e.target.files[0], e.target.files[0].name);
       setImage(data);
-      console.log(image);
+      console.log("=> ",e.target.files[0]);
+    }
+    if (image) {
+      console.log('gfdvsqhbkj  =>', groupName);
+      axios.post('http://10.14.57.132:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
+        console.log(rsp);
+      });
     }
   };
+
 
   const handleNameUpdate = () => {
     console.log("groupName : ",groupName);
@@ -67,6 +73,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
   const HandleGroupEdit = (e: React.MouseEvent<HTMLButtonElement>) => {
     handleNameUpdate();
     handleGstate(e);
+    handleGImage(e);
   };
 
   const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -123,7 +130,7 @@ const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
                 </label>
             </div>
             <input required type="text" placeholder="Edit group name" className="GroupName" onChange={(e) => setGroupName(e.target.value)} />
-            <select className="G_State" value={groupType} onChange={handleSelectChange} name="Mode" id="">
+            <select className="G_State"  onChange={handleSelectChange} name="Mode" id="">
                 <option value="default" disabled>Select Group Type</option>
                 <option value="public">Public</option>
                 <option value="private">Private</option>

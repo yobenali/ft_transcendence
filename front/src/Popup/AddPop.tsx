@@ -13,6 +13,7 @@ function AddPop ({ ClosePop, SelectedGroup }) {
     const GetFriends = () => {
         axios.get('http://10.14.57.132:3003/friend/list', { withCredentials: true })
         .then((res) => {
+            console.log("GET--->",res.data);
             setUserList(res.data);
         })
         .catch(error => {
@@ -50,7 +51,7 @@ function AddPop ({ ClosePop, SelectedGroup }) {
             <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
             <div className="AddContainer">
             <div onClick={() => { ClosePop(false) }}>
-                <i className="fa-regular fa-circle-xmark" style={{ backgroundColor: 'transparent', border: 'none' }}></i>
+                <i className="fa-regular fa-circle-xmark" style={{ backgroundColor: 'transparent', border: 'none', marginRight:'auto' }}></i>
                 </div>
                 <div className="PotUsers">
                     {userList.map((user, index) => (

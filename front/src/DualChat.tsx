@@ -56,7 +56,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         if (selectedValue === 'block') {
             console.log("ana :", currUser.id)
             console.log("howa : ", SelectedUser.id);
-            axios.post('http://19.168.8.130:3003/user/block', { grpName: SelectedUser?.channelID, blocked: SelectedUser?.login }, { withCredentials: true }).then((res) => {
+            axios.post('http://10.14.57.132:3003/user/block', { grpName: SelectedUser?.channelID, blocked: SelectedUser?.login }, { withCredentials: true }).then((res) => {
                 console.log(res.data);
             });
         } else if (selectedValue === 'invite') {
@@ -71,8 +71,10 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
     };
 
     useEffect(() => {
-        // if (SelectedUser) {
         handleListMsg();
+    },[setMsg]);
+    useEffect(() => {
+        // if (SelectedUser) {
         // }
         getCurrentUser();
         console.log("Selected User : ", SelectedUser)
@@ -80,23 +82,24 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         return () => {
             console.log("DualChat component unmounted.");
           };
-    }, [SelectedUser]);
+    }, []);
 
     const handleListMsg = () => {
         axios.get('http://10.14.57.132:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
             .then((res) => {
                 console.log("DATA")
                 console.log(res.data);
+                setMsg(Array.isArray(res.data) ? res.data : []); // Update messages state directly
                 setNewMsg(''); // Reset the newMsg state when fetching messages
-                setMsg(Array.isArray(res.data) ? res.data : []); // Ensure messages is always an array
             })
             .catch((error) => {
                 console.error("Error fetching messages:", error);
             });
     };
+    
 
     const isMuted = () => {
-        axios.post('http://10.14.57.132:300:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
+        axios.post('http://10.14.57.132:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
             console.log("IS mute? : ", res.data);
         });
     }
@@ -112,11 +115,6 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
                             <option value="Default" disabled>Select an option</option>
                             <option value="block" className="block">Block</option>
                             <option value="invite" className="invite">Invite for a game</option>
-                            {/* <optgroup label="Mute" style={{color: "black"}}>
-                                <option value="5" className="5min">5 Minutes</option>
-                                <option value="10" className="10min">10 Minutes</option>
-                                <option value="30" className="30min">30 Minutes</option>
-                            </optgroup> */}
                             <option value="viewProfile" className="viewProfile">View Profile</option>
                         </select>
                     </div>

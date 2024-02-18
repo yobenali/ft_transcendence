@@ -16,8 +16,9 @@ import './Chat.css'
 import { SocketAddress } from 'net';
 
 
-
-const socket = io('http://10.14.57.132:3003', {transports: ['websocket']})
+const socket = io('http://10.14.57.132:3003', {
+  transports: ['websocket']
+});
 
 interface Msg{
   login: string,
