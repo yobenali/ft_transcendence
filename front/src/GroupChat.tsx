@@ -175,7 +175,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
 
           return (
             <>
-              <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
+              {/* <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} /> */}
               
               <div className="GroupChat_Container">
                 {!Banned && (
@@ -193,8 +193,10 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
                             <>
                             {/* groupInfoRes.data.admins.some(admin => admin.id === currentUserRes.data.id) */}
                               <option value="add" className="add">Add user</option>
-                              <option value="edit" className="edit">Edit Group</option>
                             </>
+                          )}
+                          {currUser && (currUser.id === selectedGroup?.ownerId) && (
+                          <option value="edit" className="edit">Edit Group</option>
                           )}
                           {/* <option value="list" className="list">list users</option> */}
                         </select>

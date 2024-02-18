@@ -121,7 +121,7 @@ import History from './History';
 import Statistics from './Statistics';
 import { io } from "socket.io-client";
 
-const socket = io("http://192.168.8.130:3003/notifs", {transports: ['websocket']})
+const socket = io("http://10.14.57.132:3003/notifs", {transports: ['websocket']})
 
 const Profile = ({ user }) => {
   const [curruser, setCurrUser] = useState<null | User>(null);

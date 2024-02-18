@@ -28,7 +28,7 @@ interface Msg {
     msg: string;
 }
 
-const notifSock = io('http://192.168.8.130:3003/notifs',{transports: ['websocket']})
+const notifSock = io('http://10.14.57.132:3003/notifs',{transports: ['websocket']})
 
 const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessage }: DualChatProps) => {
     const navigate = useNavigate();
