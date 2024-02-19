@@ -26,6 +26,9 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     if (minutes === -1 && seconds === -1){
       socket.emit('getTime')
     }
+    const handleQuit= () =>{
+      socket.emit('quitGame')
+  }
     socket.on('getTime', (msg)=>{
       setDeadline(msg)})
       
@@ -48,14 +51,25 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     useEffect(()=>{
         socket.emit("game", 'init')
         console.log(Customs)
+        console.log('player', socketRsp.Player1);
     },[])
     return (
+      <div className="gameoverlay">
       <div className="game-container">
-                 <h1>{minutes}:{seconds}</h1>
+        <h1 className="TIME" > {minutes}:{seconds}</h1>
       <div className="cadre">
         {/* <ResponsiveCanvas /> */}
       <Canvas obj={socketRsp} socket={socket} customs={Customs}/>
-        <div className="player-info">
+      <div className="game-info">
+        <div className="pl-home">Player 1
+          <div className="pl-home-score">{P1score}</div>
+        </div>
+        
+        <div className="pl-away">Player 2
+        <div className="pl-home-score">{P2score}</div></div>
+        {/* <div className="pl-home">Player 1</div> */}
+      </div>
+        {/* <div className="player-info">
           <p className="player-name">Player Name</p>
         </div>
         <div className="score">
@@ -65,8 +79,10 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
         </div>
         <div className="opponent-info">
           <p className="opponent-name">Opponent Name</p>
-        </div>
+        </div> */}
       </div>
+        <div onClick={handleQuit} className="quit-game">Quit Game</div>
+    </div>
     </div>
     )
 }

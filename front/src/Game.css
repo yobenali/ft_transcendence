@@ -1,19 +1,61 @@
+.gameoverlay{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 10px;
+  border-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px); /* Apply blur effect to the entire background */
+  /* z-index: 9999; */
+
+}
+
 .game-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  flex-direction: column;
+  /* width: 100%; */
+  /* height: 80vh; */
+  /* position: fixed; */
+
+  
+  /* filter: blur(10px); */
+}
+.TIME{
+  border: 1px solid rgb(83, 149, 207);
+  border-radius: 10px;
+  background: linear-gradient(
+    50deg,
+    rgba(2, 8, 39, 0.4) 12%,
+    rgba(255, 255, 255, 0.1) 77%
+  );
+  box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(100px);
+  padding: 5px;
+  display: flex;
+  color: rgb(83, 149, 207) ;
+  font-size: 25px;
+
 }
 
 .cadre {
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 15px;
+  border: 1px solid rgb(83, 149, 207);
+  border-radius: 10px;
+  background: linear-gradient(
+    50deg,
+    rgba(2, 8, 39, 0.4) 12%,
+    rgba(255, 255, 255, 0.1) 77%
+  );
+  box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(100px);
   padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
+
 
 .blurred-canvas {
   filter: blur(5px);
@@ -72,4 +114,41 @@
   color: white;
   font-size: 20px;
   margin: 0 10px;
+}
+
+
+.game-info{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 20px;
+}
+
+
+
+.pl-home, .pl-away, .quit-game{
+    border: 1px solid rgb(83, 149, 207);
+    border-radius: 10px;
+    background: linear-gradient(
+      50deg,
+      rgba(2, 8, 39, 0.4) 12%,
+      rgba(255, 255, 255, 0.1) 77%
+    );
+    box-shadow: 0px 4px 24px 1px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(100px);
+    padding: 10px;
+    width: 20%;
+    display: flex;
+}
+
+.quit-game{
+  color: white;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  justify-content: center;  /* padding-left: 10px; */
 }

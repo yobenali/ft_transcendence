@@ -133,7 +133,7 @@ const handleLogout = () => {
         })
 
         setInterval(()=>{
-            console.log("=>>>>")
+            // console.log("=>>>>")
             notifSock.emit('GetNotif')
         }, 5000)
         

@@ -70,9 +70,15 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
             navigate(`/profile/${SelectedUser?.name}`, { state: { user: SelectedUser } });
         }
     };
-
+    const el = document.getElementById('chitty');
+    useEffect(() => {
+        if (el) {
+            el.scrollTop = el.scrollHeight;
+        }
+    });
     useEffect(() => {
         handleListMsg();
+
     },[setMsg]);
     useEffect(() => {
         // if (SelectedUser) {
@@ -128,7 +134,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
                     </div>
                 </div>
             </div>
-            <div className="Msgs">
+            <div className="Msgs" id="chitty">
                 {messages && Array.isArray(messages) && messages.map((value, index) => (
                     <div className={'bubbleContainer' + (currUser.id == value.sendID ? ' right' : ' left')} key={index}>
                         <div className={'bubble' + (currUser.id == value.sendID ? ' rightBubble' : ' leftBubble')}>
