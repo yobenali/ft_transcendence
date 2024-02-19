@@ -73,12 +73,12 @@ export class UserController {
     const state = await this.userService.getIs1stLog(user.id)
     res.json(state)
   }
-  
   @UseGuards(AtGuard)
   @Post('isFirstLog')
   async setIsFirstLog(@GetUser() user, @Req() req){
     const off = await this.userService.setFirstLogOff(user.id)
   }
+  
 
   @UseGuards(AtGuard)
   @Post('delete_user')

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  front:
+    build: ./front
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./front:/app
+    networks:
+      - SpaceNet
+    container_name: front
+    depends_on:
+      - back
+    restart: always
+
+  back:
+    build: ./back
+    ports:
+      - "3003:3003"
+    volumes:
+      - ./back:/app
+    networks:
+      - SpaceNet
+    container_name: back
+    depends_on:
+      - database
+    restart: always
+
+    db

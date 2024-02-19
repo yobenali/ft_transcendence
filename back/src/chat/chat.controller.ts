@@ -167,7 +167,7 @@ export class ChatController {
     @UseGuards(AtGuard)
     async updategrpImage(@Body() body,@UploadedFile() file, @Param('grp') grp){
       console.log("=>", file)
-      console.log("=><=><=>"+grp)
+      // console.log("=><=><=>"+grp)
        return await this.chat.changeGrpImage(file.path, grp)
     }
 

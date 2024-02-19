@@ -345,7 +345,7 @@ export class GameGateway implements OnGatewayConnection{
             })
             // TODO set INGAME
             this.gameService.setInGame(match, true)
-            match.date = new Date(Date.now()+ 60*1000)
+            match.date = new Date(Date.now()+ 6000*1000)
           }
         }
       console.log("======ended here========")

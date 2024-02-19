@@ -267,22 +267,29 @@ export class ChatService {
 
     }
     async changeGrpState(room:string,newState:string,code:string){
-        if (newState === 'PROTECTED' && code.length == 0)
+        console.log('=>', room, '=>', newState, '=>', code)
+        const hashed = await argon.hash(code)
+            if (newState === 'PROTECTED' && code.length == 0)
             return 'PROTECTED WITH NO PASSWORD'
+        console.log(':'+room)
         const grp = await this.prisma.channel.findFirst({
             where: {
                 id: room
             }
         })
-        if (!grp)
+        if (!grp){
+            console.log('grp not found-0-0-0-0-0-0-0-0-0-0-')
             return 'GRP NOT FOUND'
+        }
         if (grp.type === newState)
             return
         if (newState === 'PROTECTED'){
-            const hashed = await argon.hash(code)
-            await this.prisma.channel.update({
+
+            console.log("====>dekhl hna", )
+            await this.prisma.channel.updateMany({
                 where:{
-                    id: room
+                    id: room,
+                    
                 },data:{
                     type: 'PROTECTED',
                     code: hashed
