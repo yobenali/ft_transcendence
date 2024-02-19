@@ -11,7 +11,7 @@ interface socketRsp {
     ballX: number
     ballY: number
 }
-// const socket = io('http://192.168.8.130:3003', {transports: ['websocket']})
+// const socket = io('http://10.14.2.1:3003', {transports: ['websocket']})
 
 function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.Element {
     const [minutes, setMinutes] = useState<number>(-1)
@@ -51,7 +51,13 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     socket.on('Players', (msg)=>{
         setSocketRsp(msg)
     })
-    socket.emit("Players_ids")
+
+
+    
+    if (P1 === undefined && P2 === undefined){
+      socket.emit("Players_ids")
+      console.log('emiting from game')
+    }
     socket.on('Players_ids', (obj)=>{
       console.log('ids are :', obj)
       setP1ID(obj.P1ID)
@@ -60,10 +66,10 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     })
     const fetchUsers = async () => {
       try{
-        const response = await axios.get("http://192.168.8.130:3003/profile/id/"+P1ID, { withCredentials: true });
+        const response = await axios.get("http://10.14.2.1:3003/profile/id/"+P1ID, { withCredentials: true });
         console.log('=>', response.data)
         setP1(response.data)
-        const rsp = await axios.get("http://192.168.8.130:3003/profile/id/"+P2ID, { withCredentials: true });
+        const rsp = await axios.get("http://10.14.2.1:3003/profile/id/"+P2ID, { withCredentials: true });
         console.log('=>', rsp.data)
         setP2(rsp.data)
       }catch(e){

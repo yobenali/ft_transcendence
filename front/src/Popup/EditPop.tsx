@@ -23,7 +23,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
   };
 
   const fetchGroupInfo = () => {
-    axios.get('http://192.168.8.130:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
+    axios.get('http://10.14.2.1:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
     .then((res) => {
         setGroupInfo(res.data);
         fetchGroupType(res.data);
@@ -55,7 +55,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
     }
     if (image) {
       console.log('gfdvsqhbkj  =>', groupName);
-      axios.post('http://192.168.8.130:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
+      axios.post('http://10.14.2.1:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
         console.log(rsp);
       });
     }
@@ -65,7 +65,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
   const handleNameUpdate = () => {
     console.log("groupName : ",groupName);
     if (groupName) {
-      axios.post('http://192.168.8.130:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
+      axios.post('http://10.14.2.1:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
         console.log("Current status : ",rsp);
       }
       );
@@ -100,7 +100,7 @@ const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
     // if (updatedGroupType === "public") {
     //   //remove password
     //   // console.log(SelectedGroup.id);
-    //   axios.post('http://192.168.8.130:3003/chat/remove_password', {groupName:SelectedGroup.id}, {withCredentials:true}).then((rsp) => {
+    //   axios.post('http://10.14.2.1:3003/chat/remove_password', {groupName:SelectedGroup.id}, {withCredentials:true}).then((rsp) => {
     //     console.log("Current status : ",rsp);
     //   });
     // }
@@ -111,14 +111,14 @@ const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
     // console.log("groupType : ",groupType);
     // if (updatedGroupType === "protected" && groupType === "public" || updatedGroupType === "protected" && groupType === "private" || updatedGroupType === "protected" && groupType === "public") {
     //   console.log("Current status : ",SelectedGroup.id, GroupPass);
-    //   axios.post('http://192.168.8.130:3003/chat/change_password', {grpName:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
+    //   axios.post('http://10.14.2.1:3003/chat/change_password', {grpName:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
     //     console.log("Current status : ",rsp);
     //   });
     
     //   //add password
     // }
     console.log("Current status : ",SelectedGroup.id, GroupPass);
-    axios.post('http://192.168.8.130:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
+    axios.post('http://10.14.2.1:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
       console.log("Current status : ",rsp);
     });
   };

@@ -2,6 +2,7 @@ import { Socket } from 'socket.io-client';
 import exitBtn from './Buttons/exitBtn.png';
 import { notif } from './Home';
 import './Notifs.css'
+import axios from 'axios';
 
 function Notifs({setShowNotifs,notifs,notifSocket, gameSocket} : {setShowNotifs :React.Dispatch<React.SetStateAction<boolean>>, notifs: notif[], notifSocket: Socket, gameSocket: Socket}){
     const deleteNotif = (notif: notif) => {
@@ -14,6 +15,20 @@ function Notifs({setShowNotifs,notifs,notifSocket, gameSocket} : {setShowNotifs 
     const handleAccFriendRequest = (notif: notif)=>{
         
     }
+    const handleAccFriendReq = async (notif: notif) =>{
+        let fetchedUser
+        try{
+            const user = await axios.get("http://10.14.2.1:3003/profile/id/"+notif.sendID, { withCredentials: true })
+            if(user.status === 200){
+                fetchedUser = user.data    
+                console.log("u r user : ",fetchedUser)
+            }
+            const response = await axios.post('http://10.14.2.1:3003/friend/accept', {accepted: fetchedUser.login}, { withCredentials: true })
+        }catch{
+            console.log("Error accepting friend")
+        }
+    }
+
     return (
         <div className="notifsBG">
             <div className="notifsContainer">
@@ -28,6 +43,7 @@ function Notifs({setShowNotifs,notifs,notifSocket, gameSocket} : {setShowNotifs 
                         if (notif.type === 'Game')
                             handleAccGameInvite(notif)
                         else if (notif.type === 'Friend')
+                            handleAccFriendReq(notif)
 
                         deleteNotif(notif)
                     }}>ACC</button>

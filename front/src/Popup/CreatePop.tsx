@@ -38,7 +38,7 @@ function CreatePop({ ClosePop }) {
     }
     else {
     console.log("Group type", GroupType);
-    axios.post('http://192.168.8.130:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
+    axios.post('http://10.14.2.1:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
       .then((response) => {
         console.log(response);
       })
@@ -48,7 +48,7 @@ function CreatePop({ ClosePop }) {
       
       if (image) {
         console.log('gfdvsqhbkj  =>', groupName);
-        axios.post('http://192.168.8.130:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
+        axios.post('http://10.14.2.1:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
           console.log(rsp);
         });
       }

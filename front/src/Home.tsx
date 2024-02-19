@@ -9,8 +9,8 @@ import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
 import Notifs from "./Notifs";
 
-const socket = io('http://192.168.8.130:3003/game', {transports: ['websocket']})
-const notifSock = io('http://192.168.8.130:3003/notifs', {transports: ['websocket']})
+const socket = io('http://10.14.2.1:3003/game', {transports: ['websocket']})
+const notifSock = io('http://10.14.2.1:3003/notifs', {transports: ['websocket']})
 
 interface User {
     id: number,
@@ -49,25 +49,27 @@ function Home(): JSX.Element {
         const handleQuit= () =>{
             socket.emit('quitGame')
         }
-        const fetchUser = () => {
-        const fetchUser = axios.get("http://192.168.8.130:3003/user/me", {withCredentials: true})
-        fetchUser.then((responce)=>{
-            if (responce.status === 200){
-                const fetchedUser = responce.data;
-                const user: User = {
-                    id: fetchedUser.id,
-                    name: fetchedUser.name,
-                    image: fetchedUser.image
-                }
-                SetUSer(user);
+        const fetchUser = async () => {
+            try{
+
+                const fetchUser = await axios.get("http://10.14.2.1:3003/user/me", {withCredentials: true})
+                    if (fetchUser.status === 200){
+                        const fetchedUser = fetchUser.data;
+                        const user: User = {
+                            id: fetchedUser.id,
+                            name: fetchedUser.name,
+                            image: fetchedUser.image
+                        }
+                        SetUSer(user);
+                    }
             }
-        }).catch((error) => {
-            console.error("Error fetching user:", error);
-        })
+                catch(error){
+                        console.error("Error fetching user:", error);
+                }
     }
 
-    const fetchFriends = () => {
-        axios.get("http://192.168.8.130:3003/friend", { withCredentials: true })
+    const fetchFriends = async () => {
+        await axios.get("http://10.14.2.1:3003/friend", { withCredentials: true })
             .then((response) => {
                 if (response.status === 200) {
                     setFriends(response.data);
@@ -87,24 +89,26 @@ function Home(): JSX.Element {
 
     const [isFirstLogin, SetisFirstLogin] = useState<boolean>();
     
-    const fetchFirstLog = () => {
-        axios.get("http://192.168.8.130:3003/user/isFirstLog", {withCredentials: true})
+    const fetchFirstLog = async () => {
+        await axios.get("http://10.14.2.1:3003/user/isFirstLog", {withCredentials: true})
         .then((responce)=>{
             if (responce.status === 200){
                 SetisFirstLogin(responce.data)
                 console.log("First log is ",responce.data)
             }
         }
-        )
+        ).catch((error)=>{
+            console.log("error in first log")
+        })
     }
 
     // const handleLogout =() => {
-    //     const req = axios.get('http://192.168.8.130:3003/user/logout', {withCredentials: true})
+    //     const req = axios.get('http://10.14.2.1:3003/user/logout', {withCredentials: true})
     //     req.then((responce)=>{
     //         if (responce.status===200){
 
 const handleLogout = () => {
-    const req = axios.get('http://192.168.8.130:3003/user/logout', { withCredentials: true })
+    const req = axios.get('http://10.14.2.1:3003/user/logout', { withCredentials: true })
     req.then((response) => {
         if (response.status === 200) {
             localStorage.setItem('Logged', 'false')

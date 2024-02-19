@@ -5,7 +5,7 @@ import "./Profile.css";
 import History from './History';
 import Statistics from './Statistics';
 import { io } from "socket.io-client";
-const socket = io("http://192.168.8.130:3003/notifs", {transports: ['websocket']})
+const socket = io("http://10.14.2.1:3003/notifs", {transports: ['websocket']})
 
 const Profile = ({ user }) => {
   const [curruser, setCurrUser] = useState<null | User>(null);
@@ -43,7 +43,7 @@ const Profile = ({ user }) => {
 
   const fetchUser = async () => {
     try {
-      const response = await axios.get("http://192.168.8.130:3003/user/me", { withCredentials: true });
+      const response = await axios.get("http://10.14.2.1:3003/user/me", { withCredentials: true });
       setCurrUser(response.data);
     } catch (error) {
       console.error("Error fetching user:", error);
@@ -61,7 +61,7 @@ const Profile = ({ user }) => {
 
   const checkFriendshipStatus = async () => {
     try {
-      const response = await axios.get("http://192.168.8.130:3003/friend", { withCredentials: true });
+      const response = await axios.get("http://10.14.2.1:3003/friend", { withCredentials: true });
       const friends = response.data;
       const isFriend = friends.some(friend => friend.id === incomingUser.id);
       setIsFriend(isFriend);
@@ -80,7 +80,7 @@ const Profile = ({ user }) => {
       console.error("Incoming user object or login property is undefined");
       return;
     }
-    const baseURL = "http://192.168.8.130:3003/friend";
+    const baseURL = "http://10.14.2.1:3003/friend";
     axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true })
       .then((response) => {
         setFriendRequestSent(true);
@@ -97,7 +97,7 @@ const Profile = ({ user }) => {
       return;
     }
 
-    const baseURL = "http://192.168.8.130:3003/user";
+    const baseURL = "http://10.14.2.1:3003/user";
     axios.post(`${baseURL}/block`, { blocked: incomingUser.login }, { withCredentials: true })
     .then((response) => {
       setFriendBlocked(true);
@@ -113,7 +113,7 @@ const Profile = ({ user }) => {
       return;
     }
   
-    const baseURL = "http://192.168.8.130:3003/friend/remove";
+    const baseURL = "http://10.14.2.1:3003/friend/remove";
     axios.post(baseURL, { removed: incomingUser.login }, { withCredentials: true })
       .then((response) => {
         console.log("Friend removed successfully");

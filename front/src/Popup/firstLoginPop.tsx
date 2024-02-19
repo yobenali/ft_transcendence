@@ -30,7 +30,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
     const [tempFA, setTemp] = useState<boolean>(true);
 
     const fetchUser = () => {
-        const fetchUser = axios.get("http://192.168.8.1300:3003/user/me", {withCredentials: true})
+        const fetchUser = axios.get("http://10.14.2.10:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
                 const fetchedUser = responce.data;
@@ -50,22 +50,22 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
 
         // const submit = async () => {
         //     // console.log('**',isFirstLogin)
-        //     const rsp = await axios.post('http://192.168.8.130:3003/user/isFirstLog', {},
+        //     const rsp = await axios.post('http://10.14.2.1:3003/user/isFirstLog', {},
         //     {withCredentials: true})
         //     SetisFirstLogin(false)
         //     if (newUserName !== ""){
-        //         axios.post('http://192.168.8.130:3003/user/modify_name', {data:newUserName}, {withCredentials: true}).then((rsp)=>{
+        //         axios.post('http://10.14.2.1:3003/user/modify_name', {data:newUserName}, {withCredentials: true}).then((rsp)=>{
         //             console.log(rsp)
         //         })
         //     }
         // }
         // const change2faState = () => {
-        //     axios.post('http://192.168.8.130:3003/2fa/status', { is2FA: !dfa}, {withCredentials: true})
+        //     axios.post('http://10.14.2.1:3003/2fa/status', { is2FA: !dfa}, {withCredentials: true})
         //     Set2Fa(!dfa);
         //     setTemp(!tempFA);
         // }
         // const post2faData = async () => {
-        //     await axios.post('http://192.168.8.130:3003/2fa/validate', {code :dfaCode}, {withCredentials: true})
+        //     await axios.post('http://10.14.2.1:3003/2fa/validate', {code :dfaCode}, {withCredentials: true})
         //     .then((rsp)=>{
         //         console.log('2fa rsp :> ', rsp.data)
         //         if (rsp.data === true)
@@ -79,12 +79,13 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
             handleImageUpdate();
             handleBioUpdate();
             isFirstLogin = false;
-            // axios.post('http://192.168.8.1300:3003/user/isFirstLog', {withCredentials: true})
+            //TODO POST to change isFirstLogin state
+            // axios.post('http://10.14.2.10:3003/user/isFirstLog', {withCredentials: true})
             close();
         }
 
         const handleBioUpdate = () => {
-            axios.post('http://192.168.8.130:3003/user/bio', { bio : newUserbio }, { withCredentials: true })
+            axios.post('http://10.14.2.1:3003/user/bio', { bio : newUserbio }, { withCredentials: true })
             .then((rsp) => {
                 console.log(rsp);
             })
@@ -102,14 +103,14 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
             if (avatar){
                 console.log('-*-*-0',avatar)
 
-                axios.post('http://192.168.8.130:3003/user/modify_avatar', avatar, {withCredentials: true}).then((rsp)=>{
+                axios.post('http://10.14.2.1:3003/user/modify_avatar', avatar, {withCredentials: true}).then((rsp)=>{
                     console.log(rsp)
                 })
             }
         }
         const handleNameUpdate = () => {
             if (newUserName) {
-              axios.post('http://192.168.8.130:3003/user/modify_name', { data: newUserName }, { withCredentials: true }).then((rsp) => {
+              axios.post('http://10.14.2.1:3003/user/modify_name', { data: newUserName }, { withCredentials: true }).then((rsp) => {
                 console.log(rsp);
                 fetchUser();
               })
@@ -121,12 +122,12 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
           
     useEffect(()=>{            
         const checkIsFirstLog = async () =>{
-            const rsp = await axios.get('http://192.168.8.130:3003/user/isFirstLog', 
+            const rsp = await axios.get('http://10.14.2.1:3003/user/isFirstLog', 
             {withCredentials: true})
             SetisFirstLogin(rsp.data)
         }
         const checkis2FA = () =>{
-            axios.get('http://192.168.8.130:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
+            axios.get('http://10.14.2.1:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
                 Set2Fa(rsp.data)
             })
         }
@@ -142,6 +143,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
     return (
         <div className="FirstLogBg">
           <div className="FL-Container">
+            {/* when close isFirstLog should change state*/}
             <div className="Log_exit" onClick={() => close()}>
             <img src={exitBtn} alt="" className="Log_exit" />
             </div>
@@ -216,7 +218,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
     //                 <div className="">
     //                     <img className="greetfa"/>
     //                     {/* <p>Scan the QR code below:</p> */}
-    //                     <img className="qr_code" src="http://192.168.8.130:3003/2fa/generate" alt="QR Code" />
+    //                     <img className="qr_code" src="http://10.14.2.1:3003/2fa/generate" alt="QR Code" />
     //                     <label htmlFor="code" className="SFAL"></label>
     //                     <input className="SFA"
     //                     type="input"

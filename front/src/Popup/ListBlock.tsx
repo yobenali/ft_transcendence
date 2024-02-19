@@ -8,7 +8,7 @@ const ListBlock = ({ ClosePop }) => {
     const [blockList, setBlockList] = useState([]);
 
     const fetchBlockedUsers = () => {
-        axios.get("http://192.168.8.130:3003/user/blocked_list", { withCredentials: true })
+        axios.get("http://10.14.2.1:3003/user/blocked_list", { withCredentials: true })
             .then((resp) => {
                 console.log("resp: ", resp.data);
                 setBlockList(resp.data);
@@ -24,7 +24,7 @@ const ListBlock = ({ ClosePop }) => {
     
     const unblockUser = (userId) => {
         console.log("User : ",userId);
-        axios.post("http://192.168.8.1300:3003/user/unblock", { unblocked:userId }, { withCredentials: true })
+        axios.post("http://10.14.2.10:3003/user/unblock", { unblocked:userId }, { withCredentials: true })
         .then((resp) => {
             // After successful unblocking, refetch the list of blocked users
             console.log(resp.data)

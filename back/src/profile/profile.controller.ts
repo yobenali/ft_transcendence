@@ -23,7 +23,7 @@ export class ProfileController {
       await this.profileService.getUserById(parseInt(param.id), parseInt(user.id), true).then((data)=>{
         res.status(200).json(data) 
       }).catch((e)=>{
-        console.log('==>', e.message)
+        console.log('.==>', e.message)
         if (e.message === 'blocked')
           res.status(403).json({code: 'blocked'})
         else

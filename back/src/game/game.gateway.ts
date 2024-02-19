@@ -1,4 +1,4 @@
-import { ConnectedSocket, MessageBody, OnGatewayConnection, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
+import { ConnectedSocket, MessageBody, OnGatewayConnection, OnGatewayDisconnect, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import { Match } from '@prisma/client';
 import { match } from 'assert';
 import { resolve } from 'path';
@@ -30,7 +30,7 @@ type Customs={
   P2map?: number
 }
 @WebSocketGateway({namespace: 'game'})
-export class GameGateway implements OnGatewayConnection{
+export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
   constructor(
     private readonly chat: ChatService,
     private readonly gameService: GameService
@@ -51,6 +51,7 @@ export class GameGateway implements OnGatewayConnection{
   private Game: Set<Game> = new Set();
   private inGame: Set<number> = new Set()
   private customs: Map<number,Customs> = new Map()
+  private disconected: Map<number, Date> = new Map()
   @WebSocketServer() server: Server
 
   async handleConnection(client: any, ...args: any[]) {
@@ -60,6 +61,7 @@ export class GameGateway implements OnGatewayConnection{
       this.connected.set(userID, client)
       if (this.isUserGame(userID))
         this.server.to(this.connected.get(userID).id).emit('isgame', true)
+      
     }
 
     this.connected.forEach((value, key)=>{
@@ -67,6 +69,17 @@ export class GameGateway implements OnGatewayConnection{
     })
   }
 
+  async handleDisconnect(client:any){
+    const cookie = client.handshake.headers.cookie
+    if(!cookie)
+      return
+    let userID = this.chat.getUserFromSocket(cookie)
+    if (!this.disconected.has(userID)){
+      this.disconected.set(+userID, new Date())
+    }
+    console.log("=====> user", userID, " disconected")
+  }
+  
   getMatch(userID:number):Game{
     let t: Game 
     this.Game.forEach((value)=>{
@@ -113,6 +126,14 @@ export class GameGateway implements OnGatewayConnection{
         if (key == match.P2ID)
           p2sock = value.id
       })
+    this.disconected.forEach((value, key)=>{
+      if (key === match.P1ID && value.getTime()+2000 < new Date().getTime()){
+        match.P1score = 0
+        match.P2score = 5
+      }
+      this.server.to([p1sock, p2sock]).emit('isgame', false)
+      this.quitGame(socket)
+    })
     if (match.date <= new Date())
     {
       // console.log("===> ", match.P1ID,' ', match.P1score)

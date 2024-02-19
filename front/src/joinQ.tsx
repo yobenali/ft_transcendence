@@ -3,7 +3,7 @@ import { io } from "socket.io-client";
 import GameCustoms from "./GameCustoms";
 import GameCanva from "./GameCustoms";
 
-const socket = io('http://192.168.8.13000:3003/game', {transports: ['websocket'],withCredentials: true})
+const socket = io('http://10.14.2.1:3003/game', {transports: ['websocket'],withCredentials: true})
 
 const JoinQ: React.FC = () => {
 
