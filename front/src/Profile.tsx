@@ -75,6 +75,7 @@ const Profile = ({ user }) => {
   }
 
   const handleFriendRequest = () => {
+    notifyFriendInvite()
     if (!incomingUser || !incomingUser.login) {
       console.error("Incoming user object or login property is undefined");
       return;
@@ -155,10 +156,8 @@ const Profile = ({ user }) => {
               </button>
               <button
                 className={`invite ${friendRequestSent ? "disabled" : ""}`}
-                onClick={isFriend ? handleRemove : {
-                  handleFriendRequest,
-                  notifyFriendInvite
-                }}
+                onClick={isFriend ? handleRemove : handleFriendRequest 
+                }
                 disabled={friendRequestSent}
               >
                 {buttonText}

@@ -76,7 +76,9 @@ const ListContainer = ({groups, users, setConv, handleFriendClick, handleGroupCl
       );
     }
   }
-
+  useEffect(() => {
+    console.log("=>", users);
+  },[])
   // useEffect(() => {
   // }, [users, groups]);
 

@@ -40,7 +40,7 @@ function App (){
           
           setInGame(true)
         }
-        // window.location.assign("http://10.14.57.132:3000/settings")
+        // window.location.assign("http://10.14.2.100:3000/settings")
         })
 
    const check = ()=>{

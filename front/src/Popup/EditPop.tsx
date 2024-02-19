@@ -27,11 +27,11 @@ function ListPop({ ClosePop, SelectedGroup}) {
   
   const fetchGroupInfo = () => {
     axios.get('http://10.14.57.132:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
-      .then((res) => {
-        setGroupInfo(res.data); // Set the group information
-        fetchGroupType(res.data); // Call fetchGroupType after setting groupInfo
-      })
-      .catch(error => {
+    .then((res) => {
+        setGroupInfo(res.data);
+        fetchGroupType(res.data);
+    })
+    .catch(error => {
         console.error("Error fetching group info:", error);
       });
   }
@@ -60,8 +60,8 @@ function ListPop({ ClosePop, SelectedGroup}) {
       console.log("=> ",e.target.files[0]);
     }
     if (image) {
-      // console.log('gfdvsqhbkj  =>', groupName);
-      await axios.post('http://10.14.57.132:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
+      console.log('gfdvsqhbkj  =>', groupName);
+      axios.post('http://10.14.57.132:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
         console.log(rsp);
       });
     }
@@ -71,8 +71,8 @@ function ListPop({ ClosePop, SelectedGroup}) {
   const handleNameUpdate = async () => {
     console.log("groupName : ",groupName);
     if (groupName) {
-      await axios.post('http://10.14.57.132:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
-        console.log("Current Name status : ",rsp);
+      axios.post('http://10.14.57.132:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
+        console.log("Current status : ",rsp);
       }
       );
     }
@@ -116,10 +116,30 @@ function ListPop({ ClosePop, SelectedGroup}) {
     }
 };
 
-const handleGstate = async (e: ChangeEvent<HTMLSelectElement>) => {
-    // console.log("Current status : ",SelectedGroup.id, GroupPass, updatedGroupType);
-    await axios.post('http://10.14.57.132:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
-      console.log("Current state status : ",rsp);
+const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
+    // if (updatedGroupType === "public") {
+    //   //remove password
+    //   // console.log(SelectedGroup.id);
+    //   axios.post('http://10.14.57.132:3003:3003/chat/remove_password', {groupName:SelectedGroup.id}, {withCredentials:true}).then((rsp) => {
+    //     console.log("Current status : ",rsp);
+    //   });
+    // }
+    // if (updatedGroupType === "private" && groupType === "public") {
+    //   //give link
+    // }
+    // console.log("updatedGroupType : ",updatedGroupType);
+    // console.log("groupType : ",groupType);
+    // if (updatedGroupType === "protected" && groupType === "public" || updatedGroupType === "protected" && groupType === "private" || updatedGroupType === "protected" && groupType === "public") {
+    //   console.log("Current status : ",SelectedGroup.id, GroupPass);
+    //   axios.post('http://10.14.57.132:3003:3003/chat/change_password', {grpName:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
+    //     console.log("Current status : ",rsp);
+    //   });
+    
+    //   //add password
+    // }
+    console.log("Current status : ",SelectedGroup.id, GroupPass);
+    axios.post('http://10.14.57.132:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
+      console.log("Current status : ",rsp);
     });
     handleGImage(e);
     handleNameUpdate();

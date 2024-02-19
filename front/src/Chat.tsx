@@ -109,13 +109,13 @@ const Chat = () => {
     
     useEffect(() => {
       // if (SelectedUser){
-      //   axios.get("http://10.14.57.132:3003/chat/" + SelectedUser?.channelID  , { withCredentials: true })
+      //   axios.get("http://192.168.8.130:3003/chat/" + SelectedUser?.channelID  , { withCredentials: true })
       //   .then((response) => {
       //     setMsg(response.data);
       //   })
       // }
       // else if (selectedGroup){
-      //   axios.get("http://10.14.57.132:3003/chat/" + selectedGroup?.id, { withCredentials: true })
+      //   axios.get("http://192.168.8.1300:3003/chat/" + selectedGroup?.id, { withCredentials: true })
       //   .then((response) => {
       //     setMsg(response.data);
       //   })

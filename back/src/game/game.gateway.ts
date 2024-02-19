@@ -1,9 +1,11 @@
-import { ConnectedSocket, MessageBody, OnGatewayConnection, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
+import { ConnectedSocket, MessageBody, OnGatewayConnection, OnGatewayDisconnect, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
+import { Match } from '@prisma/client';
 import { match } from 'assert';
 import { resolve } from 'path';
 import { Server, Socket } from 'socket.io';
 import { ChatService } from 'src/chat/chat.service';
 import { GameService } from './game.service';
+import { threadId } from 'worker_threads';
 
 export type Game={
   matchId: number
@@ -29,7 +31,7 @@ type Customs={
   P2map?: number
 }
 @WebSocketGateway({namespace: 'game'})
-export class GameGateway implements OnGatewayConnection{
+export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
   constructor(
     private readonly chat: ChatService,
     private readonly gameService: GameService
@@ -50,6 +52,7 @@ export class GameGateway implements OnGatewayConnection{
   private Game: Set<Game> = new Set();
   private inGame: Set<number> = new Set()
   private customs: Map<number,Customs> = new Map()
+  private disconected: Map<number, Date> = new Map()
   @WebSocketServer() server: Server
 
   async handleConnection(client: any, ...args: any[]) {
@@ -57,6 +60,8 @@ export class GameGateway implements OnGatewayConnection{
     if (client.handshake.headers.cookie){
       let userID = this.chat.getUserFromSocket(client.handshake.headers.cookie)
       this.connected.set(userID, client)
+      // if (this.disconected.has(userID))
+        this.disconected.delete(userID)
       if (this.isUserGame(userID))
         this.server.to(this.connected.get(userID).id).emit('isgame', true)
     }
@@ -66,6 +71,25 @@ export class GameGateway implements OnGatewayConnection{
     })
   }
 
+  handleDisconnect(client:Socket){
+    const cookie = client.handshake.headers.cookie
+    if(!cookie)
+      return
+    let userID = this.chat.getUserFromSocket(cookie)
+    
+    // if (!this.disconected.has(+userID)){
+      // console.log("user is:" , +userID)
+      this.disconected.set(userID, new Date())
+
+    // }
+
+    // console.log("all disconected:")
+    // this.disconected.forEach((val, key)=>{
+    //   console.log(">>>>", key)
+    // })
+
+  }
+  
   getMatch(userID:number):Game{
     let t: Game 
     this.Game.forEach((value)=>{
@@ -112,13 +136,50 @@ export class GameGateway implements OnGatewayConnection{
         if (key == match.P2ID)
           p2sock = value.id
       })
+      this.disconected.forEach((value, key)=>{
+        console.log("key:", key, "value :", value)
+        // if (key == match.P1ID && this.disconected.get(match.P1ID).getTime() +5000 < new Date().getTime()){
+          if (key == match.P1ID){
+            if (this.disconected.get(match.P1ID).getTime() +5000 < new Date().getTime()){
+              match.P1score = 0
+              match.P2score = 5
+              this.server.to([p1sock, p2sock]).emit('isgame', false)
+              this.quitGame(socket)
+              return
+            }else{
+                this.server.to(p2sock).emit("Players", {
+                'Player1Y': match.play1Y,
+                'Player2Y': match.play2Y,
+                "ballX": this.ballX,
+                "ballY": this.ballY})
+                  return 
+            }
+          }else if (key == match.P2ID){ 
+            if(this.disconected.get(match.P2ID).getTime() + 5000 < new Date().getTime()){
+              console.log("key:", key, "value :", value, "time now :",new Date())
+              console.log("match sala 2")
+              match.P1score = 5
+              match.P2score = 0
+              this.server.to([p1sock, p2sock]).emit('isgame', false)
+              this.quitGame(socket)
+              return
+            }else{
+              this.server.to(p1sock).emit("Players", {
+                'Player1Y': match.play1Y,
+                'Player2Y': match.play2Y,
+                "ballX": this.ballX,
+                "ballY": this.ballY})
+                return 
+            }}
+          })
+          // console.log("==-=-=-=-=-=-=-=")
     if (match.date <= new Date())
     {
       // console.log("===> ", match.P1ID,' ', match.P1score)
       // const matchCopy = match
       if (userId == match.P1ID && this.getMatch(userId) !== undefined){
         console.log("===> ", userId)
-        // this.server.to([p1sock, p2sock]).emit('isgame', false)
+        this.server.to([p1sock, p2sock]).emit('isgame', false)
         await this.gameService.updateMatchData(match)
         this.quitGame(socket)
       }
@@ -167,15 +228,44 @@ export class GameGateway implements OnGatewayConnection{
       
   }
 
+  @SubscribeMessage("Players_ids")
+  async getPlayers(@ConnectedSocket() client :Socket){
+    let cookie = client.handshake.headers.cookie
+    if (!cookie)
+      return
+    let userID = this.chat.getUserFromSocket(cookie)
+    let game : Game = this.getMatch(userID)
+    if (game === undefined)
+      return
+    let P1sock, P2sock
+    this.connected.forEach((value, key)=>{
+      if (key == game.P1ID)
+        P1sock = value.id
+      if (key == game.P2ID)
+        P2sock = value.id
+    })
+
+    this.server.to([P1sock, P2sock]).emit("Players_ids", {'P1ID':game.P1ID, 'P2ID': game.P2ID})
+     
+  }
+
   @SubscribeMessage('game')
   async mmm(@ConnectedSocket() socket: Socket, @MessageBody() msg){
     let cookie = socket.handshake.headers.cookie
     if (cookie){
       let userID = this.chat.getUserFromSocket(cookie)
       if (this.isUserGame(userID) === true){
+      // console.log('=)=)==)=)=)=)=)=)=)=')
+
         let match = this.getMatch(userID)
-        this.server.to([this.connected.get(match.P1ID).id,
-          this.connected.get(match.P2ID).id]).emit("Players",{
+        let P1sock, P2sock
+        this.connected.forEach((value, key)=>{
+          if (key == match.P1ID)
+            P1sock = value.id
+          if (key == match.P2ID)
+            P2sock = value.id
+        })
+        this.server.to([P1sock, P2sock]).emit("Players",{
             "Player1Y": this.play1Y,
             "Player2Y": this.play2Y,
             'ballX': this.ballX,
@@ -357,9 +447,9 @@ export class GameGateway implements OnGatewayConnection{
     if (cookie){
       let userId = this.chat.getUserFromSocket(cookie)
       let Game : Game = this.getMatch(userId)
-      console.log('game instance in getTime:', Game.P1ID, typeof Game.P1ID, Game.P2ID, typeof Game.P2ID)
       if (Game === undefined || Game.P1ID === undefined || Game.P2ID === undefined)
-        return
+      return
+      // console.log('game instance in getTime:', Game.P1ID, typeof Game.P1ID, Game.P2ID, typeof Game.P2ID)
       let p1sock
       let p2sock
       this.connected.forEach((value, key)=>{
@@ -369,7 +459,7 @@ export class GameGateway implements OnGatewayConnection{
           p2sock = value.id
         })
       this.server.to([p1sock,p2sock]).emit('getTime', Game.date)
-      console.log('======')
+      // console.log('======')
     }
   }
 
@@ -389,7 +479,7 @@ export class GameGateway implements OnGatewayConnection{
           if (key == value.P2ID)
             p2sock = sock.id
         })
-        this.server.to([p1sock, p2sock]).emit('isgame', false)
+        // this.server.to([p1sock, p2sock]).emit('isgame', false)
           //ADD MATCH DATA AND STUFF...
           this.customs.delete(value.matchId)
           this.gameService.setInGame(value, false)
@@ -408,7 +498,7 @@ export class GameGateway implements OnGatewayConnection{
       if (userId == value.P1ID || userId == value.P2ID)
         find = true
     })
-    console.log("isGame result :", find)
+    // console.log("isGame result :", find)
     this.server.to(client.id).emit('isgame', find)
   }
 

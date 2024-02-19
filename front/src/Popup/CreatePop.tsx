@@ -24,10 +24,20 @@ function CreatePop({ ClosePop }) {
     if (e.target.files) {
       let data = new FormData();
       data.append('photo', e.target.files[0], e.target.files[0].name);
-      setImage(data);
+      if(e.target.files[0].size > 10000000){
+        toast.error("Image size should be less than 10MB");
+        return;}
+      else if (e.target.files[0].type !== "image/jpeg" && e.target.files[0].type !== "image/png") {
+        toast.error("Image should be in .jpeg or .png format");
+        return;
+      }
+      else
+        setImage(data);
       console.log("=> ",e.target.files[0]);
-    }
-
+      
+      //check the leght
+      }
+    
   };
 
 
@@ -105,6 +115,7 @@ function CreatePop({ ClosePop }) {
           style={{ display: "none" }}
           accept="image/*"
           onChange={handleGImage}
+          
         />
         <label htmlFor="GroupImgInput" className="GroupImgContainer">
           <i className="GroupImg"></i>

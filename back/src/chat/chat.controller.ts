@@ -162,6 +162,7 @@ export class ChatController {
       return await this.chat.changeGrpState(body.room, body.newState, code)
       
     }
+
     @Post("updateGrpImg/:grp")
     @UseInterceptors(FileInterceptor('photo', {dest:"./uploads"}))
     @UseGuards(AtGuard)
@@ -171,7 +172,6 @@ export class ChatController {
        return await this.chat.changeGrpImage(file.path, grp)
     }
 
-    //
     @Get('getGrpUsers/:room')
     async getGrpUsers(@Param("room") room){
       // const data = body.room
