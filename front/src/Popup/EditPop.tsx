@@ -52,7 +52,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
 //     // setGroupType(groupInfo?.type);
 //   }, [SelectedGroup]);
 
-  const handleGImage = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleGImage = async (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       let data = new FormData();
       data.append('photo', e.target.files[0], e.target.files[0].name);
@@ -60,19 +60,19 @@ function ListPop({ ClosePop, SelectedGroup}) {
       console.log("=> ",e.target.files[0]);
     }
     if (image) {
-      console.log('gfdvsqhbkj  =>', groupName);
-      axios.post('http://10.14.57.132:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
+      // console.log('gfdvsqhbkj  =>', groupName);
+      await axios.post('http://10.14.57.132:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
         console.log(rsp);
       });
     }
   };
 
 
-  const handleNameUpdate = () => {
+  const handleNameUpdate = async () => {
     console.log("groupName : ",groupName);
     if (groupName) {
-      axios.post('http://10.14.57.132:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
-        console.log("Current status : ",rsp);
+      await axios.post('http://10.14.57.132:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
+        console.log("Current Name status : ",rsp);
       }
       );
     }
@@ -97,9 +97,8 @@ function ListPop({ ClosePop, SelectedGroup}) {
         toast.error("Group name should contain only letters and numbers!");
         return;
       }
-      handleGstate(e);
-      handleGImage(e);
-      handleNameUpdate();
+      handleGstate(e)
+
       toast.success("Group edited successfully");
       ClosePop(false);
     }
@@ -107,7 +106,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
 
   const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setUpdatedGroupType(e.target.value);
-    setGroupType(e.target.value);
+    // setGroupType(e.target.value);
     console.log("updatedGroupType : ",updatedGroupType);
     // Update UI based on the selected option
     if (e.target.value === "PROTECTED") {
@@ -117,11 +116,13 @@ function ListPop({ ClosePop, SelectedGroup}) {
     }
 };
 
-const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
-    console.log("Current status : ",SelectedGroup.id, GroupPass, updatedGroupType);
-    axios.post('http://10.14.57.132:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
-      console.log("Current status : ",rsp);
+const handleGstate = async (e: ChangeEvent<HTMLSelectElement>) => {
+    // console.log("Current status : ",SelectedGroup.id, GroupPass, updatedGroupType);
+    await axios.post('http://10.14.57.132:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
+      console.log("Current state status : ",rsp);
     });
+    handleGImage(e);
+    handleNameUpdate();
   };
   
   return (
