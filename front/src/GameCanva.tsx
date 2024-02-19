@@ -1,5 +1,7 @@
+import axios from "axios";
 import React, { useEffect, useRef, useState } from "react"
 import { io, Socket } from 'socket.io-client';
+import { User } from "./Chat";
 import './Game.css';
 import { Customs } from "./GameCustoms";
 
@@ -9,7 +11,7 @@ interface socketRsp {
     ballX: number
     ballY: number
 }
-// const socket = io('http://10.14.57.132:3003', {transports: ['websocket']})
+// const socket = io('http://192.168.8.130:3003', {transports: ['websocket']})
 
 function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.Element {
     const [minutes, setMinutes] = useState<number>(-1)
@@ -17,6 +19,10 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     const [deadline, setDeadline] = useState(new Date())
     const [P1score, setP1score] = useState<number>(0)
     const [P2score, setP2score] = useState<number>(0)
+    const [P1ID, setP1ID] = useState<number>(0)
+    const [P2ID, setP2ID] = useState<number>(0)
+    const [P1, setP1] = useState<User>()
+    const [P2, setP2] = useState<User>()
     const [socketRsp, setSocketRsp] = useState<socketRsp>({
         "Player1Y":0 ,
         "Player2Y": 0,
@@ -45,9 +51,30 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     socket.on('Players', (msg)=>{
         setSocketRsp(msg)
     })
+    socket.emit("Players_ids")
+    socket.on('Players_ids', (obj)=>{
+      console.log('ids are :', obj)
+      setP1ID(obj.P1ID)
+      setP2ID(obj.P2ID)
+      fetchUsers()
+    })
+    const fetchUsers = async () => {
+      try{
+        const response = await axios.get("http://192.168.8.130:3003/profile/id/"+P1ID, { withCredentials: true });
+        console.log('=>', response.data)
+        setP1(response.data)
+        const rsp = await axios.get("http://192.168.8.130:3003/profile/id/"+P2ID, { withCredentials: true });
+        console.log('=>', rsp.data)
+        setP2(rsp.data)
+      }catch(e){
+        console.log('in game', e)
+      }
+    }
     useEffect(()=>{
         socket.emit("game", 'init')
         console.log(Customs)
+        // if (P1ID !== 0 && P2ID !== 0){
+        // }
     },[])
     return (
       <div className="game-container">
@@ -56,7 +83,8 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
         {/* <ResponsiveCanvas /> */}
       <Canvas obj={socketRsp} socket={socket} customs={Customs}/>
         <div className="player-info">
-          <p className="player-name">Player Name</p>
+          <p className="player-name">{P1?.name}</p>
+          <img src={P1?.image} width={100} height={100} ></img>
         </div>
         <div className="score">
           <div className="player-score">{P1score}</div>
@@ -64,7 +92,8 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
           <div className="opponent-score">{P2score}</div>
         </div>
         <div className="opponent-info">
-          <p className="opponent-name">Opponent Name</p>
+          <p className="opponent-name">{P2?.name}</p>
+          <img src={P2?.image} width={100} height={100}></img>
         </div>
       </div>
     </div>
@@ -172,8 +201,8 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   useEffect(() => {
     setWidth(window.innerWidth*0.75)
     setHeight(window.innerHeight*0.75)
-    console.log('width :', width)
-    console.log('height :', height)
+    // console.log('width :', width)
+    // console.log('height :', height)
     // console.log('P1paddle :',customs.P1PaddleColor)
     // console.log('P2paddle :',customs.P2PaddleColor)
     setBallColor(customs.ballColor)

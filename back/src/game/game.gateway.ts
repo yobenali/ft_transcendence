@@ -1,4 +1,5 @@
 import { ConnectedSocket, MessageBody, OnGatewayConnection, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
+import { Match } from '@prisma/client';
 import { match } from 'assert';
 import { resolve } from 'path';
 import { Server, Socket } from 'socket.io';
@@ -118,7 +119,7 @@ export class GameGateway implements OnGatewayConnection{
       // const matchCopy = match
       if (userId == match.P1ID && this.getMatch(userId) !== undefined){
         console.log("===> ", userId)
-        // this.server.to([p1sock, p2sock]).emit('isgame', false)
+        this.server.to([p1sock, p2sock]).emit('isgame', false)
         await this.gameService.updateMatchData(match)
         this.quitGame(socket)
       }
@@ -167,15 +168,44 @@ export class GameGateway implements OnGatewayConnection{
       
   }
 
+  @SubscribeMessage("Players_ids")
+  async getPlayers(@ConnectedSocket() client :Socket){
+    let cookie = client.handshake.headers.cookie
+    if (!cookie)
+      return
+    let userID = this.chat.getUserFromSocket(cookie)
+    let game : Game = this.getMatch(userID)
+    if (game === undefined)
+      return
+    let P1sock, P2sock
+    this.connected.forEach((value, key)=>{
+      if (key == game.P1ID)
+        P1sock = value.id
+      if (key == game.P2ID)
+        P2sock = value.id
+    })
+
+    this.server.to([P1sock, P2sock]).emit("Players_ids", {'P1ID':game.P1ID, 'P2ID': game.P2ID})
+     
+  }
+
   @SubscribeMessage('game')
   async mmm(@ConnectedSocket() socket: Socket, @MessageBody() msg){
     let cookie = socket.handshake.headers.cookie
     if (cookie){
       let userID = this.chat.getUserFromSocket(cookie)
       if (this.isUserGame(userID) === true){
+      // console.log('=)=)==)=)=)=)=)=)=)=')
+
         let match = this.getMatch(userID)
-        this.server.to([this.connected.get(match.P1ID).id,
-          this.connected.get(match.P2ID).id]).emit("Players",{
+        let P1sock, P2sock
+        this.connected.forEach((value, key)=>{
+          if (key == match.P1ID)
+            P1sock = value.id
+          if (key == match.P2ID)
+            P2sock = value.id
+        })
+        this.server.to([P1sock, P2sock]).emit("Players",{
             "Player1Y": this.play1Y,
             "Player2Y": this.play2Y,
             'ballX': this.ballX,
@@ -389,7 +419,7 @@ export class GameGateway implements OnGatewayConnection{
           if (key == value.P2ID)
             p2sock = sock.id
         })
-        this.server.to([p1sock, p2sock]).emit('isgame', false)
+        // this.server.to([p1sock, p2sock]).emit('isgame', false)
           //ADD MATCH DATA AND STUFF...
           this.customs.delete(value.matchId)
           this.gameService.setInGame(value, false)

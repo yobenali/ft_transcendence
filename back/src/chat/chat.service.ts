@@ -612,7 +612,7 @@ export class ChatService {
             console.log(grp)
             if (!grp)
                 return 
-            let path = 'http://10.14.57.132:3003/user/'+ newImg
+            let path = 'http://192.168.8.130:3003/user/'+ newImg
             console.log("=>", room)
             console.log("=>", path)
             await this.prisma.channel.update({

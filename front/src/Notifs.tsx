@@ -11,7 +11,9 @@ function Notifs({setShowNotifs,notifs,notifSocket, gameSocket} : {setShowNotifs 
     console.log('=p=o=p=')
         gameSocket.emit('StartGameInvit', notif)
     }
-
+    const handleAccFriendRequest = (notif: notif)=>{
+        
+    }
     return (
         <div className="notifsBG">
             <div className="notifsContainer">
@@ -25,6 +27,8 @@ function Notifs({setShowNotifs,notifs,notifSocket, gameSocket} : {setShowNotifs 
                     <button onClick={()=>{
                         if (notif.type === 'Game')
                             handleAccGameInvite(notif)
+                        else if (notif.type === 'Friend')
+
                         deleteNotif(notif)
                     }}>ACC</button>
                     <button onClick={()=>{

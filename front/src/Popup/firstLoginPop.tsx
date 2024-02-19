@@ -30,7 +30,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
     const [tempFA, setTemp] = useState<boolean>(true);
 
     const fetchUser = () => {
-        const fetchUser = axios.get("http://10.14.57.132:3003/user/me", {withCredentials: true})
+        const fetchUser = axios.get("http://192.168.8.1300:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
                 const fetchedUser = responce.data;
@@ -79,7 +79,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
             handleImageUpdate();
             handleBioUpdate();
             isFirstLogin = false;
-            // axios.post('http://10.14.57.132:3003/user/isFirstLog', {withCredentials: true})
+            // axios.post('http://192.168.8.1300:3003/user/isFirstLog', {withCredentials: true})
             close();
         }
 
