@@ -32,6 +32,20 @@ function CreatePop({ ClosePop }) {
 
 
   const HandleGroupCreation = () => {
+    if (groupName.trim() === "") {
+      toast.error("Group name is cannot be empty!");
+      return;
+    }
+    if (groupName.length < 4) {
+      toast.error("Group name is too short!");
+      return;
+    }
+    let strRegex = new RegExp(/^[a-z0-9]+$/i);
+    if (!strRegex.test(groupName)) {
+      toast.error("Group name should contain only letters and numbers!");
+      return;
+    }
+    console.log("Group name :", groupName);
     if (!groupName 
       || !image) {
       toast.error("Group name/image is required");;
@@ -47,7 +61,7 @@ function CreatePop({ ClosePop }) {
       });
       
       if (image) {
-        console.log('gfdvsqhbkj  =>', groupName);
+        // console.log('gfdvsqhbkj  =>', groupName);
         axios.post('http://10.14.57.132:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
           console.log(rsp);
         });
@@ -96,7 +110,7 @@ function CreatePop({ ClosePop }) {
           <i className="GroupImg"></i>
         </label>
       </div>
-          <input required type="text" placeholder="Name your group" className="GroupName" onChange={(e) => {
+          <input required={true} maxLength={25} type="text" placeholder="Name your group" className="GroupName" onChange={(e) => {
             setGroupName(e.target.value)}} />
           <select className="G_State" onChange={handleGstate} name="Mode" id="">
             <option value="public">Public</option>

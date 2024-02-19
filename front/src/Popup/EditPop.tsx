@@ -21,30 +21,36 @@ function ListPop({ ClosePop, SelectedGroup}) {
   const handleCheckBoxChange = () => {
     setisPrv((prev) => !prev);
   };
-
-  const fetchGroupInfo = () => {
-    axios.get('http://10.14.57.132:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
-    .then((res) => {
-        setGroupInfo(res.data);
-        fetchGroupType(res.data);
-    })
-    .catch(error => {
-        console.error("Error fetching group info:", error);
-    });
-  }
-
-  const fetchGroupType = (groupData) => {
-    if (groupData.type === "PRIVATE")
-        setGroupType("private");
-    else if (groupData.type === "PROTECTED")
-        setGroupType("protected");
-    else if (groupData.type === "PUBLIC")
-        setGroupType("public");
-  }
-
   useEffect(() => {
     fetchGroupInfo();
-  }, [SelectedGroup]);
+  }, []);
+  
+  const fetchGroupInfo = () => {
+    axios.get('http://10.14.57.132:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
+      .then((res) => {
+        setGroupInfo(res.data); // Set the group information
+        fetchGroupType(res.data); // Call fetchGroupType after setting groupInfo
+      })
+      .catch(error => {
+        console.error("Error fetching group info:", error);
+      });
+  }
+  
+  const fetchGroupType = (groupData) => {
+    if (groupData.type === "PRIVATE") {
+      setGroupType("PRIVATE"); // Set groupType state to "PRIVATE"
+    } else if (groupData.type === "PROTECTED") {
+      setGroupType("PROTECTED"); // Set groupType state to "PROTECTED"
+    } else if (groupData.type === "PUBLIC") {
+      setGroupType("PUBLIC"); // Set groupType state to "PUBLIC"
+    }
+  }
+  
+
+// useEffect(() => {
+//     // console.log("SelectedGroup : ",groupInfo);
+//     // setGroupType(groupInfo?.type);
+//   }, [SelectedGroup]);
 
   const handleGImage = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -78,18 +84,33 @@ function ListPop({ ClosePop, SelectedGroup}) {
       return;
     }
     else{
-      handleNameUpdate();
-      handleGImage(e);
+      if (groupName.trim() === "") {
+        toast.error("Group name is cannot be empty!");
+        return;
+      }
+      if (groupName.length < 4) {
+        toast.error("Group name is too short!");
+        return;
+      }
+      let strRegex = new RegExp(/^[a-z0-9]+$/i);
+      if (!strRegex.test(groupName)) {
+        toast.error("Group name should contain only letters and numbers!");
+        return;
+      }
       handleGstate(e);
+      handleGImage(e);
+      handleNameUpdate();
+      toast.success("Group edited successfully");
       ClosePop(false);
     }
   };
 
   const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setUpdatedGroupType(e.target.value);
+    setGroupType(e.target.value);
     console.log("updatedGroupType : ",updatedGroupType);
     // Update UI based on the selected option
-    if (e.target.value === "protected") {
+    if (e.target.value === "PROTECTED") {
         setisProtected(true);
     } else {
         setisProtected(false);
@@ -97,27 +118,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
 };
 
 const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
-    // if (updatedGroupType === "public") {
-    //   //remove password
-    //   // console.log(SelectedGroup.id);
-    //   axios.post('http://10.14.57.132:3003/chat/remove_password', {groupName:SelectedGroup.id}, {withCredentials:true}).then((rsp) => {
-    //     console.log("Current status : ",rsp);
-    //   });
-    // }
-    // if (updatedGroupType === "private" && groupType === "public") {
-    //   //give link
-    // }
-    // console.log("updatedGroupType : ",updatedGroupType);
-    // console.log("groupType : ",groupType);
-    // if (updatedGroupType === "protected" && groupType === "public" || updatedGroupType === "protected" && groupType === "private" || updatedGroupType === "protected" && groupType === "public") {
-    //   console.log("Current status : ",SelectedGroup.id, GroupPass);
-    //   axios.post('http://10.14.57.132:3003/chat/change_password', {grpName:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
-    //     console.log("Current status : ",rsp);
-    //   });
-    
-    //   //add password
-    // }
-    console.log("Current status : ",SelectedGroup.id, GroupPass);
+    console.log("Current status : ",SelectedGroup.id, GroupPass, updatedGroupType);
     axios.post('http://10.14.57.132:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
       console.log("Current status : ",rsp);
     });
@@ -144,11 +145,11 @@ const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
                 </label>
             </div>
             <input required type="text" placeholder="Edit group name" className="GroupName" onChange={(e) => setGroupName(e.target.value)} />
-            <select className="G_State" onChange={handleSelectChange} name="Mode" id="">
-                <option value={groupType} disabled>Select Group Type</option>
-                <option value="public">Public</option>
-                <option value="private">Private</option>
-                <option value="protected">Protected</option>
+            <select className="G_State" onChange={handleSelectChange} name="Mode" id="" value={groupType}>
+                {/* <option value={groupType} disabled>Select Group Type</option> */}
+                <option value="PUBLIC">Public</option>
+                <option value="PRIVATE">Private</option>
+                <option value="PROTECTED">Protected</option>
             </select>
             {isProtected && (
                 <input required type="password" placeholder="Set your Group password" className="GroupPass" onChange={(e) => setGroupPass(e.target.value)} />
