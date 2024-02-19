@@ -122,6 +122,20 @@ const Profile = ({ user }) => {
     }
   };
 
+  useEffect(() => {
+    const baseURL = "http://localhost:3003/user";
+
+    axios.get(`${baseURL}/blocked_list`, {
+      withCredentials: true
+    }).then((res) => {
+      console.log("blocked list: ", res);
+      console.log("incoming user id: ", incomingUser?.id);
+      setShowInviteButton(res.data.find((user) => user.id === incomingUser?.id) ? false: true);
+    }).catch((err) => {
+      console.log("error in blocked list: " ,err);
+    })
+  }, [incomingUser]);
+
   const handleRemove = async () => {
     if (!incomingUser || !incomingUser.login) {
       console.error("Incoming user object or login property is undefined");
@@ -149,8 +163,8 @@ const Profile = ({ user }) => {
     });
   };
 
-  const buttonText = isFriend ? "Remove User" : (friendRequestSent ? "Friend Request Sent" : "Send a friend request");
-  const blockButtonText = friendBlocked ? "Unblock" : "Block";
+  // const buttonText = ;
+  // const blockButtonText = friendBlocked ? "Unblock" : "Block";
 
   return (
     <div className="Profile">
@@ -176,7 +190,7 @@ const Profile = ({ user }) => {
                 className={`block ${friendBlocked ? "disabled" : ""}`}
                 onClick={handleBlock}
               >
-                {blockButtonText}
+                {friendBlocked ? "Unblock" : "Block"}
               </button>
               {showInviteButton && (
                 <button
@@ -184,7 +198,7 @@ const Profile = ({ user }) => {
                   onClick={isFriend ? handleRemove : handleFriendRequest}
                   disabled={friendRequestSent}
                 >
-                  {buttonText}
+                  {isFriend ? "Remove User" : (friendRequestSent ? "Friend Request Sent" : "Send a friend request")}
                 </button>
               )}
             </div>
