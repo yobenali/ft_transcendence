@@ -41,7 +41,7 @@ const handleQuit= () =>{
 
 socket.on('getCustoms', (msg)=>{
     setStartGame(msg)
-    console.log("=====> ", msg)
+    console.log("=====game customs ====> ", msg)
 })
 const handleBallColorChange = (color: string) => {
     setSelectedBallColor(color);

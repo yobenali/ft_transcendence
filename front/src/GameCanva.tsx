@@ -187,8 +187,9 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
       drawMap(context)
       drawBall(ballX, ballY, context)
       drawPaddle(context)
-      socket.emit('Update', 'game info')
-
+      setTimeout(()=>{
+        socket.emit('Update', 'game info')
+        }, 300)
       }
         
     const handlePress = (e: KeyboardEvent) =>{
@@ -205,8 +206,8 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   useEffect(()=>{
   }, [])
   useEffect(() => {
-    setWidth(window.innerWidth*0.75)
-    setHeight(window.innerHeight*0.75)
+    setWidth(window.innerWidth*0.75 > 1080 ? 1080: window.innerWidth*0.75)
+    setHeight(window.innerHeight*0.75 > 720? 720 : window.innerHeight*0.75)
     // console.log('width :', width)
     // console.log('height :', height)
     // console.log('P1paddle :',customs.P1PaddleColor)
