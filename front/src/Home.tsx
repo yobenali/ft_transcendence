@@ -9,8 +9,8 @@ import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
 import Notifs from "./Notifs";
 
-const socket = io('http://10.14.57.132:3003/game', {transports: ['websocket']})
-const notifSock = io('http://10.14.57.132:3003/notifs', {transports: ['websocket']})
+const socket = io('http://localhost:3003/game', {transports: ['websocket']})
+const notifSock = io('http://localhost:3003/notifs', {transports: ['websocket']})
 
 interface User {
     id: number,
@@ -23,6 +23,7 @@ interface Friend {
     name: string;
     image: string;
     login: string;
+    status: string;
 }
 
 export interface notif{
@@ -50,7 +51,7 @@ function Home(): JSX.Element {
             socket.emit('quitGame')
         }
         const fetchUser = () => {
-        const fetchUser = axios.get("http://10.14.57.132:3003/user/me", {withCredentials: true})
+        const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
                 const fetchedUser = responce.data;
@@ -67,10 +68,24 @@ function Home(): JSX.Element {
     }
 
     const fetchFriends = () => {
-        axios.get("http://10.14.57.132:3003/friend", { withCredentials: true })
-            .then((response) => {
+        axios.get("http://localhost:3003/friend", { withCredentials: true })
+            .then(async (response) => {
                 if (response.status === 200) {
-                    setFriends(response.data);
+                    const friendsData: Friend[] = response.data;
+                    // Fetch status for each friend
+                    const friendsWithStatus = await Promise.all(
+                        friendsData.map(async (friend) => {
+                            try {
+                                const statusResponse = await axios.get(`http://localhost:3003/user/Status/${friend.id}`, { withCredentials: true });
+                                const status = statusResponse.data;
+                                return { ...friend, status };
+                            } catch (error) {
+                                console.error(`Error fetching status for friend with ID ${friend.id}:`, error);
+                                return { ...friend, status: 'offline' };
+                            }
+                        })
+                    );
+                    setFriends(friendsWithStatus);
                 } else {
                     console.error("Failed to fetch friends data:", response.statusText);
                 }
@@ -88,7 +103,7 @@ function Home(): JSX.Element {
     const [isFirstLogin, SetisFirstLogin] = useState<boolean>();
     
     const fetchFirstLog = () => {
-        axios.get("http://10.14.57.132:3003/user/isFirstLog", {withCredentials: true})
+        axios.get("http://localhost:3003/user/isFirstLog", {withCredentials: true})
         .then((responce)=>{
             if (responce.status === 200){
                 SetisFirstLogin(responce.data)
@@ -97,29 +112,6 @@ function Home(): JSX.Element {
         }
         )
     }
-
-    // const handleLogout =() => {
-    //     const req = axios.get('http://10.14.57.132:3003/user/logout', {withCredentials: true})
-    //     req.then((responce)=>{
-    //         if (responce.status===200){
-
-const handleLogout = () => {
-    const req = axios.get('http://10.14.57.132:3003/user/logout', { withCredentials: true })
-    req.then((response) => {
-        if (response.status === 200) {
-            localStorage.setItem('Logged', 'false')
-            localStorage.setItem('show', 'true')
-            window.location.reload()
-        }
-        }).catch((error) => {
-            if (error.code === "ERR_BAD_REQUEST") {
-                localStorage.setItem('Logged', 'false')
-                localStorage.setItem('show', 'true')
-                window.location.reload()
-                    }
-        console.error("Logout error:", error)
-        })
-        }
             
         notifSock.on('GetNotif', (data:notif[])=>{
             // console.log('notifs are',data)
@@ -155,9 +147,14 @@ const handleLogout = () => {
                 <ul className="friends-list">
                     {friends.map((friend) => (
                         <li key={friend.id}>
-                        <img src={friend.image} alt={friend.name} style={{ width: "50px", borderRadius: "50%" }} />
+                        <div className="friend-container">
+                            <img src={friend.image} alt={friend.name} style={{ width: "50px", borderRadius: "50%" }} />
+                            <span className={`status-indicator ${friend.status && friend.status.userState.toLowerCase()}`}></span>
+                        </div>
                         <span>{friend.name} </span>
                         <span>({friend.login})</span>
+                        <span className="fStat">Status: {friend.status && friend.status.userState}</span>
+
                     </li>
                     ))}
                 </ul>

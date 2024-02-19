@@ -45,7 +45,7 @@ export class AuthController {
     //   res.redirect('https://10.14.57.132:3000/2fa')
     //   console.log('double auth is on')
     // }
-    res.redirect('http://10.14.57.132:3000/home');
+    res.redirect('http://localhost:3000/home');
 
   }
     
@@ -54,7 +54,7 @@ export class AuthController {
   checkLoggedStatus(@Req() req:Request){
     
     if (req.cookies['Access-Token'] === undefined){
-      // req.res.redirect('http://10.14.57.132:3000/login')
+      // req.res.redirect('http://localhost:3000/login')
       return {status: 404, msg: 'Not Logged'}
     }
     else{

@@ -6,7 +6,7 @@ import './App.css';
 
 function Login({isLogged, setIsLogged}: {isLogged: boolean, setIsLogged: Dispatch<boolean>}): JSX.Element {
   const handleLogin = () => {
-      window.location.href = 'http://10.14.57.132:3003/auth/42';
+      window.location.href = 'http://localhost:3003/auth/42';
       localStorage.setItem('Logged', 'true')
   };
 
@@ -53,7 +53,7 @@ function Login({isLogged, setIsLogged}: {isLogged: boolean, setIsLogged: Dispatc
     };
 
     const getLoggedstatus = async () => {
-      axios.get("http://10.14.57.132:3003/auth/check", {withCredentials: true})
+      axios.get("http://localhost:3003/auth/check", {withCredentials: true})
       .then((responce)=>{
         if (responce.data.status === 200){
           setIsLogged(true)

@@ -38,7 +38,7 @@ h2 {
 }
 
 .friends img{
-  margin-left: 5vw;
+  margin-left: 2vw;
 }
 .friends-title {
   color: inherit;
@@ -279,4 +279,38 @@ h2 {
   100% {
     transform: translateX(-200%);
   }
+}
+
+.upimg {
+  margin-left: 2.3vw;
+}
+.fStat {
+  font-size: small;
+}
+
+.friend-container {
+  position: relative;
+  margin-right: 10px;
+}
+
+
+.status-indicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-indicator.online {
+  background-color: green;
+}
+
+.status-indicator.disconnected {
+  background-color: red;
+}
+
+.status-indicator.ingame {
+  background-color: blue;
 }

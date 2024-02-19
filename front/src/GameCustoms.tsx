@@ -70,83 +70,83 @@ const handleBallColorChange = (color: string) => {
               />
             </div>
             <div className="ball-section">
-              <h3>Select Ball Color:</h3>
-              <div className="color-options">
-                <div
-                  className="ball"
-                  style={{ backgroundColor: selectedBallColor }}
-                ></div>
-                <label>
-                  <input
-                    type="radio"
-                    name="ballColor"
-                    value="white"
-                    checked={selectedBallColor === '#FFFFFF'}
-                    onChange={() => handleBallColorChange('#FFFFFF')}
-                  />
-                  White
-                </label>
-                <label>
-                  <input
-                    type="radio"
-                    name="ballColor"
-                    value="blue"
-                    checked={selectedBallColor === '#0000FF'}
-                    onChange={() => handleBallColorChange('#0000FF')}
-                  />
-                  Blue
-                </label>
-                <label>
-                  <input
-                    type="radio"
-                    name="ballColor"
-                    value="red"
-                    checked={selectedBallColor === '#FF0000'}
-                    onChange={() => handleBallColorChange('#FF0000')}
-                  />
-                  Red
-                </label>
-              </div>
-            </div>
-            <div className="paddle-section">
-              <h3>Select Paddle Color:</h3>
-              <div className="color-options">
-                <div
-                  className="paddle"
-                  style={{ backgroundColor: selectedPaddleColor }}
-                ></div>
-                <label>
-                  <input
-                    type="radio"
-                    name="paddleColor"
-                    value="white"
-                    checked={selectedPaddleColor === '#FFFFFF'}
-                    onChange={() => handlePaddleColorChange('#FFFFFF')}
-                  />
-                  White
-                </label>
-                <label>
-                  <input
-                    type="radio"
-                    name="paddleColor"
-                    value="blue"
-                    checked={selectedPaddleColor === '#0000FF'}
-                    onChange={() => handlePaddleColorChange('#0000FF')}
-                  />
-                  Blue
-                </label>
-                <label>
-                  <input
-                    type="radio"
-                    name="paddleColor"
-                    value="red"
-                    checked={selectedPaddleColor === '#FF0000'}
-                    onChange={() => handlePaddleColorChange('#FF0000')}
-                  />
-                  Red
-                </label>
-              </div>
-            </div>
+          <h3>Select Ball Color:</h3>
+            <div
+              className="ball"
+              style={{ backgroundColor: selectedBallColor }}
+            ></div>
+          <div className="color-options">
+            <label>
+              <input
+                type="radio"
+                name="ballColor"
+                value="yellow"
+                checked={selectedBallColor === 'yellow'}
+                onChange={() => handleBallColorChange('yellow')}
+              />
+              Yellow
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="ballColor"
+                value="green"
+                checked={selectedBallColor === 'green'}
+                onChange={() => handleBallColorChange('green')}
+              />
+              Green
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="ballColor"
+                value="purple"
+                checked={selectedBallColor === 'purple'}
+                onChange={() => handleBallColorChange('purple')}
+              />
+              Purple
+            </label>
+          </div>
+        </div>
+        <div className="paddle-section">
+          <h3>Select Paddle Color:</h3>
+          <div className="color-options">
+            <div
+              className="paddle"
+              style={{ backgroundColor: selectedPaddleColor }}
+            ></div>
+            <label>
+              <input
+                type="radio"
+                name="paddleColor"
+                value="yellow"
+                checked={selectedPaddleColor === 'yellow'}
+                onChange={() => handlePaddleColorChange('yellow')}
+              />
+              Yellow
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="paddleColor"
+                value="green"
+                checked={selectedPaddleColor === 'green'}
+                onChange={() => handlePaddleColorChange('green')}
+              />
+              Green
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="paddleColor"
+                value="purple"
+                checked={selectedPaddleColor === 'purple'}
+                onChange={() => handlePaddleColorChange('purple')}
+              />
+              Purple
+            </label>
+          </div>
+        </div>
             <div className="buttons-section">
               <button className='save' onClick={handleReady}>Save</button>
               <button className='cancel' onClick={handleQuit}>Cancel</button>

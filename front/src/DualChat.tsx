@@ -28,7 +28,7 @@ interface Msg {
     msg: string;
 }
 
-const notifSock = io('http://10.14.57.132:3003/notifs',{transports: ['websocket']})
+const notifSock = io('http://localhost:3003/notifs',{transports: ['websocket']})
 
 const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessage }: DualChatProps) => {
     const navigate = useNavigate();
@@ -37,7 +37,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
 
 
     const getCurrentUser = () => {
-        axios.get('http://10.14.57.132:3003/user/me', { withCredentials: true })
+        axios.get('http://localhost:3003/user/me', { withCredentials: true })
             .then((res) => {
                 // console.log(res.data);
                 setCurrUser(res.data);
@@ -56,7 +56,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         if (selectedValue === 'block') {
             console.log("ana :", currUser.id)
             console.log("howa : ", SelectedUser.id);
-            axios.post('http://10.14.57.132:3003/user/block', { grpName: SelectedUser?.channelID, blocked: SelectedUser?.login }, { withCredentials: true }).then((res) => {
+            axios.post('http://localhost:3003/user/block', { grpName: SelectedUser?.channelID, blocked: SelectedUser?.login }, { withCredentials: true }).then((res) => {
                 console.log(res.data);
             });
         } else if (selectedValue === 'invite') {
@@ -64,7 +64,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
             console.log("invite triggered");
         } else if (selectedValue === '5' || selectedValue === '10' || selectedValue === '30') {
             console.log('mute triggered');
-            axios.post('http://10.14.57.132:3003/chat/mute', { bannedID: SelectedUser?.id }, { withCredentials: true });
+            axios.post('http://localhost:3003/chat/mute', { bannedID: SelectedUser?.id }, { withCredentials: true });
         } else if (selectedValue === 'viewProfile') {
             console.log("profile triggered");
             navigate(`/profile/${SelectedUser?.name}`, { state: { user: SelectedUser } });
@@ -99,7 +99,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
         })
     }
     const handleListMsg = () => {
-        axios.get('http://10.14.57.132:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
+        axios.get('http://localhost:3003/chat/' + SelectedUser?.channelID, { withCredentials: true })
             .then((res) => {
                 console.log("DATA")
                 console.log(res.data);
@@ -113,7 +113,7 @@ const DualChat = ({ SelectedUser, messages, setMsg, newMsg, setNewMsg, sendMessa
     
 
     const isMuted = () => {
-        axios.post('http://10.14.57.132:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
+        axios.post('http://localhost:3003/chat/isMuted', { room: SelectedUser?.channelID }, { withCredentials: true }).then((res) => {
             console.log("IS mute? : ", res.data);
         });
     }

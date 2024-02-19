@@ -26,7 +26,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
   }, []);
   
   const fetchGroupInfo = () => {
-    axios.get('http://10.14.57.132:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
+    axios.get('http://localhost:3003/chat/getGrpInfo/' + SelectedGroup.id, { withCredentials: true })
       .then((res) => {
         setGroupInfo(res.data); // Set the group information
         fetchGroupType(res.data); // Call fetchGroupType after setting groupInfo
@@ -61,7 +61,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
     }
     if (image) {
       console.log('gfdvsqhbkj  =>', groupName);
-      axios.post('http://10.14.57.132:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
+      axios.post('http://localhost:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
         console.log(rsp);
       });
     }
@@ -71,7 +71,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
   const handleNameUpdate = () => {
     console.log("groupName : ",groupName);
     if (groupName) {
-      axios.post('http://10.14.57.132:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
+      axios.post('http://localhost:3003/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
         console.log("Current status : ",rsp);
       }
       );
@@ -119,7 +119,7 @@ function ListPop({ ClosePop, SelectedGroup}) {
 
 const handleGstate = (e: ChangeEvent<HTMLSelectElement>) => {
     console.log("Current status : ",SelectedGroup.id, GroupPass, updatedGroupType);
-    axios.post('http://10.14.57.132:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
+    axios.post('http://localhost:3003/chat/changeState', {newState:updatedGroupType, room:SelectedGroup.id, code:GroupPass}, {withCredentials:true}).then((rsp) => {
       console.log("Current status : ",rsp);
     });
   };

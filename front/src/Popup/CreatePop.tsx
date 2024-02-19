@@ -52,7 +52,7 @@ function CreatePop({ ClosePop }) {
     }
     else {
     console.log("Group type", GroupType);
-    axios.post('http://10.14.57.132:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
+    axios.post('http://localhost:3003/chat/create_group', {grpName:groupName, code:GroupPass, type:GroupType }, { withCredentials: true })
       .then((response) => {
         console.log(response);
       })
@@ -62,7 +62,7 @@ function CreatePop({ ClosePop }) {
       
       if (image) {
         // console.log('gfdvsqhbkj  =>', groupName);
-        axios.post('http://10.14.57.132:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
+        axios.post('http://localhost:3003/chat/updateGrpImg/'+groupName, image, { withCredentials: true }).then((rsp) => {
           console.log(rsp);
         });
       }

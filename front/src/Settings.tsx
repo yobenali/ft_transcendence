@@ -23,7 +23,7 @@ const Settings = () => {
   const [avatar, setAvatar] = useState<FormData | null>(null);
 
   const fetchUser = () => {
-    axios.get("http://10.14.57.132:3003/user/me", { withCredentials: true })
+    axios.get("http://localhost:3003/user/me", { withCredentials: true })
       .then((response) => {
         if (response.status === 200) {
           const fetchedUser = response.data;
@@ -51,7 +51,7 @@ const Settings = () => {
 
   const handleTfaStatus = async () => {
     try {
-      const response = await axios.get('http://10.14.57.132:3003/2fa/status', {
+      const response = await axios.get('http://localhost:3003/2fa/status', {
         withCredentials: true,
       });
       const is2FA = response.data;
@@ -63,7 +63,7 @@ const Settings = () => {
 
   const enableTwoFactorAuth = async () => {
     try {
-      await axios.post('http://10.14.57.132:3003/2fa/status', { is2FA: true }, { withCredentials: true });
+      await axios.post('http://localhost:3003/2fa/status', { is2FA: true }, { withCredentials: true });
       setTfaEnabled(true);
       handleClosePopup();
     } catch (error) {
@@ -73,7 +73,7 @@ const Settings = () => {
 
   const disableTwoFactorAuth = async () => {
     try {
-      await axios.post('http://10.14.57.132:3003/2fa/status', { is2FA: false }, { withCredentials: true });
+      await axios.post('http://localhost:3003/2fa/status', { is2FA: false }, { withCredentials: true });
       setTfaEnabled(false);
     } catch (error) {
       console.error('Error disabling 2FA:', error);
@@ -82,11 +82,11 @@ const Settings = () => {
 
   const post2faData = async () => {
     try {
-      const response = await axios.post('http://10.14.57.132:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
+      const response = await axios.post('http://localhost:3003/2fa/validate', { code: dfaCode }, { withCredentials: true });
       if (response.data) {
         enableTwoFactorAuth();
       } else {
-        alert('Invalid 2FA code');
+        toast.error('Invalid 2FA code');
       }
     } catch (error) {
       console.error('Error during 2FA validation:', error);
@@ -94,20 +94,27 @@ const Settings = () => {
   };
 
   const handleNameUpdate = async () => {
-    if (newUserName) {
-      try {
-        const response = await axios.post('http://10.14.57.132:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
-        console.log(response);
-        alert('Name updated successfully');
-        setNewUserName('');
-        setIsUsernameValid(true);
-        fetchUser();
-      } catch (error) {
-        console.error(error);
-        setIsUsernameValid(false);
+    if (newUserName.trim() !== '') { // Check if the trimmed newUserName is not empty
+      if (!/\s/.test(newUserName)) { // Check if the newUserName contains any white spaces
+        try {
+          const response = await axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true });
+          console.log(response);
+          toast.success('Name updated successfully');
+          setNewUserName('');
+          setIsUsernameValid(true);
+          fetchUser();
+        } catch (error) {
+          console.error(error);
+          setIsUsernameValid(false);
+        }
+      } else {
+        toast.error('Username cannot contain white spaces');
       }
+    } else {
+      toast.error('Username cannot be empty');
     }
   };
+  
   const handleImage = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files){
       let data = new FormData()
@@ -118,13 +125,19 @@ const Settings = () => {
 
   const handleImageUpdate = () => {
     if (avatar){
-      axios.post('hhttp://10.14.57.132:3003/user/modify_avatar', avatar, { withCredentials: true })
+      axios.post('http://localhost:3003/user/modify_avatar', avatar, { withCredentials: true })
         .then((rsp) => {
           console.log(rsp);
-          // Handle success, update user data or UI accordingly
+          toast.success('Profile update succes');
+          const fileInput = document.getElementById('imageInput') as HTMLInputElement;
+          if (fileInput) {
+            fileInput.value = '';
+          }
         })
         .catch((error) => {
           console.error('Error updating image:', error);
+          toast.error('Profile update failed:', error);
+
         });
     }
   };
@@ -144,7 +157,7 @@ const Settings = () => {
           <div className="popup-content">
             <button onClick={handleClosePopup}>Close</button>
             <h2>Scan with Google Authenticator</h2>
-            <img className="qr_code" src="http://10.14.57.132:3003/2fa/generate" alt="QR Code" />
+            <img className="qr_code" src="http://localhost:3003/2fa/generate" alt="QR Code" />
             <label htmlFor="code" className="SFAL"></label>
             <input
               className="SFA"
@@ -162,7 +175,7 @@ const Settings = () => {
         </div>
       )}
       <div className="change-name" />
-      <h2>Choose your own unique name handle and challenge your Friends with a new look!</h2>
+      <h2>Choose your own unique user name !</h2>
       <input
         type="text"
         id="usernameInput"
@@ -177,7 +190,7 @@ const Settings = () => {
       <button className='nickname' onClick={handleNameUpdate}>Validate</button>
       <div className="change-img"/>
       <h2>Choose your own unique profile image and make your Profile with a new look!</h2>
-      <input  type="file" accept="image/*" onChange={handleImage} />
+      <input id="imageInput" className='upimg' type="file" accept="image/*" onChange={handleImage} />
       <button className='userimg' onClick={handleImageUpdate}>Upload</button>
     </div>
   );

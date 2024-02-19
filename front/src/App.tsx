@@ -15,7 +15,7 @@ import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
 import GameCustoms from './GameCustoms';
 
-const socket = io('http://10.14.57.132:3003/game', {transports: ['websocket']})
+const socket = io('http://localhost:3003/game', {transports: ['websocket']})
 
 function App (){
   const [inGame, setInGame] = useState<boolean>()
@@ -40,12 +40,12 @@ function App (){
           
           setInGame(true)
         }
-        // window.location.assign("http://10.14.57.132:3000/settings")
+        // window.location.assign("http://localhost:3000/settings")
         })
 
    const check = ()=>{
      console.log("===")
-    const m = axios.get("http://10.14.57.132:3003/auth/check", {withCredentials: true})
+    const m = axios.get("http://localhost:3003/auth/check", {withCredentials: true})
     m.then((rsp)=>{
       const d = rsp.data
       if (d.status === 404)

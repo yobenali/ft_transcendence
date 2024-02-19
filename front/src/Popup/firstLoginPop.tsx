@@ -30,7 +30,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
     const [tempFA, setTemp] = useState<boolean>(true);
 
     const fetchUser = () => {
-        const fetchUser = axios.get("http://10.14.57.132:3003/user/me", {withCredentials: true})
+        const fetchUser = axios.get("http://localhost:3003/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
                 const fetchedUser = responce.data;
@@ -75,7 +75,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
         // }
         const handlefirststate = async () => {
             try {
-                const rsp = await axios.post('http://10.14.57.132:3003/user/isFirstLog', {}, { withCredentials: true });
+                const rsp = await axios.post('http://localhost:3003/user/isFirstLog', {}, { withCredentials: true });
                 console.log(rsp);
             } catch (error) {
                 console.error('Error:', error);
@@ -93,7 +93,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
         }
 
         const handleBioUpdate = () => {
-            axios.post('http://10.14.57.132:3003/user/bio', { bio : newUserbio }, { withCredentials: true })
+            axios.post('http://localhost:3003/user/bio', { bio : newUserbio }, { withCredentials: true })
             .then((rsp) => {
                 console.log(rsp);
             })
@@ -111,14 +111,14 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
             if (avatar){
                 console.log('-*-*-0',avatar)
 
-                axios.post('http://10.14.57.132:3003/user/modify_avatar', avatar, {withCredentials: true}).then((rsp)=>{
+                axios.post('http://localhost:3003/user/modify_avatar', avatar, {withCredentials: true}).then((rsp)=>{
                     console.log(rsp)
                 })
             }
         }
         const handleNameUpdate = () => {
             if (newUserName) {
-              axios.post('http://10.14.57.132:3003/user/modify_name', { data: newUserName }, { withCredentials: true }).then((rsp) => {
+              axios.post('http://localhost:3003/user/modify_name', { data: newUserName }, { withCredentials: true }).then((rsp) => {
                 console.log(rsp);
                 fetchUser();
               })
@@ -135,7 +135,7 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
         //     SetisFirstLogin(rsp.data)
         // }
         const checkis2FA = () =>{
-            axios.get('http://10.14.57.132:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
+            axios.get('http://localhost:3003/2fa/status', {withCredentials: true}).then((rsp)=>{
                 Set2Fa(rsp.data)
             })
         }

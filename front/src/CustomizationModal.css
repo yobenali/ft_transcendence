@@ -58,7 +58,9 @@
   height: 30vh;
 }
 .paddle-section {
-  width: 24v.6w;
+  margin-left: 24.7vw;
+  margin-top: -30.4vh;
+  width: 24.6vw;
   border: 2px solid #ccc;
   border-radius: 8px;
   height: 30vh;

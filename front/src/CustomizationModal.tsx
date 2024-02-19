@@ -61,7 +61,6 @@ const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
           onClick={() => handleBackgroundChange('black')}
         >Black&White</div>
       </div>
-      <div className='ball-paddle'>
         <div className="ball-section">
           <h3>Select Ball Color:</h3>
             <div
@@ -140,7 +139,6 @@ const CustomizationModal: React.FC<CustomizationModalProps> = ({ onClose }) => {
             </label>
           </div>
         </div>
-    </div>
       <div className="buttons-section">
         <button className='save' onClick={handleSave}>Save</button>
         <button className='cancel' onClick={onClose}>Cancel</button>
