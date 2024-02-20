@@ -184,7 +184,8 @@ const Profile = ({ user }) => {
             className="UserImg"
             style={{ width: "100px" }}
           />
-          <p className="Name">{incomingUser?.id}</p>
+          <p className="Name">{incomingUser?.login}</p>
+          <p className="Bio">{incomingUser?.bio}</p>
           {incomingUser && incomingUser.id !== curruser?.id && (
             <div className="status">
               <button
@@ -199,7 +200,7 @@ const Profile = ({ user }) => {
                   onClick={isFriend ? handleRemove : handleFriendRequest}
                   disabled={friendRequestSent}
                 >
-                  {isFriend ? "Remove User" : (friendRequestSent ? "Friend Request Sent" : "Send a friend request")}
+                  {isFriend ? "RemoveUser" : (friendRequestSent ? "Friend Request Sent" : "Send a friend request")}
                 </button>
               )}
             </div>
