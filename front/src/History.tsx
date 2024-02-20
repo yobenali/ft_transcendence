@@ -32,14 +32,15 @@ const History = ({ user }) => {
             alt="user"
             style={{ width: "50px" }}
           />
+          <span className="Score1">{game.P1score}</span>
           <span className="Score">VS</span>
+          <span className="Score2">{game.P2score}</span>
           <img
             className="PRight"
-            src={game.P2 ? game.P2.image : PlaceHolder}
+            src={game.P2?.image || PlaceHolder}
             alt="opponent"
             style={{ width: "50px" }}
           />
-          <span className="Score">{game.P1score} - {game.P2score}</span>
         </div>
       ))}
     </div>

@@ -94,8 +94,8 @@ const Settings = () => {
   };
 
   const handleNameUpdate = async () => {
-    if (newUserName.trim() !== '') { // Check if the trimmed newUserName is not empty
-      if (!/\s/.test(newUserName)) { // Check if the newUserName contains any white spaces
+    if (newUserName.trim() !== '') {
+      if (newUserName.length >= 5 && /^[a-zA-Z]+$/.test(newUserName) && !/\s/.test(newUserName)) {
         try {
           const response = await axios.post(process.env.REACT_APP_backURL+'/user/modify_name', { data: newUserName }, { withCredentials: true });
           console.log(response);
@@ -108,12 +108,13 @@ const Settings = () => {
           setIsUsernameValid(false);
         }
       } else {
-        toast.error('Username cannot contain white spaces');
+        toast.error('Username should contain only characters, have a length of at least 5 characters, and should not contain white spaces');
       }
     } else {
       toast.error('Username cannot be empty');
     }
   };
+  
   
   const handleImage = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files){

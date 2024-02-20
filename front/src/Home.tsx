@@ -171,8 +171,8 @@ function Home(): JSX.Element {
                             <img src={friend.image} alt={friend.name} style={{ width: "50px", borderRadius: "50%" }} />
                             <span className={`status-indicator ${friend.status && friend.status.userState.toLowerCase()}`}></span>
                         </div>
-                        <span>{friend.name} </span>
-                        <span>({friend.login})</span>
+                        <span>{friend.login} </span>
+                        <span>({friend.name})</span>
                         <span className="fStat">Status: {friend.status && friend.status.userState}</span>
 
                     </li>
@@ -184,7 +184,7 @@ function Home(): JSX.Element {
             <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
 
             {showPopup && isFirstLogin && <FirstPop close={closePopup} isFirstlog={isFirstLogin}/>}
-            {TwoFapop && <TWOFAPop ClosePop={setTwoFAPop} />}
+            {/* {TwoFapop && <TWOFAPop ClosePop={setTwoFAPop} />} */}
             {/* {showNotifs && <Notifs setShowNotifs={setShowNotifs} notifs={notifs} notifSocket={notifSock} gameSocket={socket}/> } */}
         </div>
     );

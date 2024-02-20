@@ -56,6 +56,16 @@
   opacity: 1;
 }
 
+.Score1 {
+  margin-left: 5vw;
+  font-size: x-large;
+}
+
+.Score2 {
+  margin-right: 5vw;
+  font-size: x-large;
+}
+
 .status{
   display: flex;
   justify-content: center;
