@@ -3,6 +3,7 @@ import Chart from 'chart.js/auto';
 
 const Statistics = ({ user }) => {
   const { wins, loses, match } = user || {};
+  console.log("user object", user);
   
   const winRate = match !== 0 ? (wins / match) * 100 : 0;
 

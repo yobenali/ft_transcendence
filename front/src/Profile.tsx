@@ -132,6 +132,7 @@ const Profile = ({ user }) => {
       console.log("blocked list: ", res);
       console.log("incoming user id: ", incomingUser?.id);
       setShowInviteButton(res.data.find((user) => user.id === incomingUser?.id) ? false: true);
+      setFriendBlocked(res.data.find((user) => user.id === incomingUser?.id) ? true: false);
     }).catch((err) => {
       console.log("error in blocked list: " ,err);
     })

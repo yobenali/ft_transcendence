@@ -41,10 +41,16 @@ export class UserController {
 
  @UseGuards(AtGuard)
  @Post('modify_name')
- modifyPlayerName(@GetUser() user ,@Body() body){
+ async modifyPlayerName(@GetUser() user ,@Body() body){
   const username = body.data
   console.log(body.data)
-  return this.userService.changeUsername(username, user)
+  let ret
+  try{
+    ret = await this.userService.changeUsername(username, user)
+    return ret 
+  }catch(e){
+    return e.message
+  }
 }
 
  @UseGuards(AtGuard)

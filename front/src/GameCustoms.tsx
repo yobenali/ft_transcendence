@@ -3,9 +3,13 @@ import { Socket } from "socket.io-client";
 import Game from "./Game";
 import GameSetup from "./GameCanva";
 import './CustomizationModal.css'; // Import CSS file for styling
+import { User } from "./Chat";
+import axios from "axios";
 
 export type Customs={
   matchId: number
+  P1ID: number
+  P2ID: number
   P1BallColor: string
   P1PaddleColor: string
   P1map: number
@@ -23,7 +27,10 @@ function GameCustoms({socket}:{socket: Socket}): JSX.Element {
     const [selectedBackground, setSelectedBackground] = useState<'space' | 'black'>('black'); 
     // fct where map are identified with index ?
     const [startGame, setStartGame] = useState<Customs>()
-    
+    const [P1, setP1] = useState<User>()
+    const [P2, setP2] = useState<User>()    
+    const [P1ID, setP1ID] = useState<number>()
+    const [P2ID, setP2ID] = useState<number>()
     const handleReady = () => {
         console.log('==> data emited', selectedBallColor, selectedBackground, selectedPaddleColor)
         socket.emit("readyForGame", 
@@ -34,15 +41,53 @@ function GameCustoms({socket}:{socket: Socket}): JSX.Element {
 if (startGame === undefined)
     socket.emit('getCustoms')
 
+      
 
-const handleQuit= () =>{
-        socket.emit('quitGame')
-}
+  // if (P1ID === undefined || P2ID === undefined){
+  //   socket.emit("Players_ids")
+  //   console.log('emiting from game')
+  // }
+  // socket.on('Players_ids', (obj)=>{
+  //   console.log('ids are :', obj)
+  //   setP1ID(obj.P1ID)
+  //   setP2ID(obj.P2ID)
+  // })
+  const fetchUsers = async () => {
+    // console.log("fetchiiiin users=========>", P1ID, P2ID)
+    try{
+      if (P1ID !== undefined && P2ID !== undefined){
 
-socket.on('getCustoms', (msg)=>{
+        const response = await axios.get(process.env.REACT_APP_backURL+"/profile/info/"+P1ID, { withCredentials: true });
+        if(response.status === 200){
+          // console.log('=>', response.data)
+          setP1(response.data)
+        }
+        const rsp = await axios.get(process.env.REACT_APP_backURL+"/profile/info/"+P2ID, { withCredentials: true });
+        if (response.status === 200){
+          // console.log('=>', rsp.data)
+          setP2(rsp.data)
+        }
+      }
+    }catch(e){
+      console.log('in game', e)
+    }
+  }
+  const handleQuit= () =>{
+    socket.emit('quitGame')
+  }
+  
+  socket.on('getCustoms', (msg)=>{
+    setP1ID(msg.P1ID)
+    setP2ID(msg.P2ID)
     setStartGame(msg)
+    
     console.log("=====game customs ====> ", msg)
-})
+    // console.log("=====users:====> ", P1)
+    // console.log("=====users:====> ", P2)
+  })
+  useEffect(()=>{
+    fetchUsers()
+},[P1ID, P2ID])
 const handleBallColorChange = (color: string) => {
     setSelectedBallColor(color);
   };
@@ -80,31 +125,31 @@ const handleBallColorChange = (color: string) => {
               <input
                 type="radio"
                 name="ballColor"
-                value="yellow"
-                checked={selectedBallColor === 'yellow'}
-                onChange={() => handleBallColorChange('yellow')}
+                value="white"
+                checked={selectedBallColor === '#FFFFFF'}
+                onChange={() => handleBallColorChange('#FFFFFF')}
               />
-              Yellow
+              White
             </label>
             <label>
               <input
                 type="radio"
                 name="ballColor"
-                value="green"
-                checked={selectedBallColor === 'green'}
-                onChange={() => handleBallColorChange('green')}
+                value="Red"
+                checked={selectedBallColor === '#FF0000'}
+                onChange={() => handleBallColorChange('#FF0000')}
               />
-              Green
+              Red
             </label>
             <label>
               <input
                 type="radio"
                 name="ballColor"
-                value="purple"
-                checked={selectedBallColor === 'purple'}
-                onChange={() => handleBallColorChange('purple')}
+                value="blue"
+                checked={selectedBallColor === '#0000FF'}
+                onChange={() => handleBallColorChange('#0000FF')}
               />
-              Purple
+              Blue
             </label>
           </div>
         </div>
@@ -119,31 +164,31 @@ const handleBallColorChange = (color: string) => {
               <input
                 type="radio"
                 name="paddleColor"
-                value="yellow"
-                checked={selectedPaddleColor === 'yellow'}
-                onChange={() => handlePaddleColorChange('yellow')}
+                value="white"
+                checked={selectedPaddleColor === '#FFFFFF'}
+                onChange={() => handlePaddleColorChange('#FFFFFF')}
               />
-              Yellow
+              White
             </label>
             <label>
               <input
                 type="radio"
                 name="paddleColor"
-                value="green"
-                checked={selectedPaddleColor === 'green'}
-                onChange={() => handlePaddleColorChange('green')}
+                value="red"
+                checked={selectedPaddleColor === '#FF0000'}
+                onChange={() => handlePaddleColorChange('#FF0000')}
               />
-              Green
+              Red
             </label>
             <label>
               <input
                 type="radio"
                 name="paddleColor"
-                value="purple"
-                checked={selectedPaddleColor === 'purple'}
-                onChange={() => handlePaddleColorChange('purple')}
+                value="blue"
+                checked={selectedPaddleColor === '#0000FF'}
+                onChange={() => handlePaddleColorChange('#0000FF')}
               />
-              Purple
+              Blue
             </label>
           </div>
         </div>
@@ -153,7 +198,7 @@ const handleBallColorChange = (color: string) => {
             </div>
           </div>: 
         <div>
-            <GameSetup socket={socket}  Customs={startGame}/>
+            <GameSetup socket={socket}  Customs={startGame} P1={P1} P2={P2}/>
         </div>
         )
     )

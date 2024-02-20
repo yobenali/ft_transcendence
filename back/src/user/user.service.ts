@@ -77,7 +77,14 @@ async getIs1stLog(userID: number){
     })
  }
 
- changeUsername(newName: string, user){
+ async changeUsername(newName: string, user){
+    const userCheck = await this.prisma.user.findFirst({
+        where:{
+            login: newName
+        }
+    })
+    if (userCheck)
+        throw new Error("Username already exists")
     if (newName != user.name)
     {
         const tt = this.prisma.user.update({
@@ -85,7 +92,7 @@ async getIs1stLog(userID: number){
                 id: user.id
             }, 
             data: {
-                name: newName
+                login: newName
             }
         })
         return tt

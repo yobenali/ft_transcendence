@@ -16,7 +16,16 @@ export class ProfileController {
       return 'user not found'
     }
   }
+  @Get("info/:id")
+  async getPlayersInfo(@Param("id") id,@Res() res){
+    await this.profileService.getPlayersInfo(+id).then((data)=>{
+      res.status(200).json(data)
+    }).catch((e)=>{
+      res.status(404).json({code: "User not found"})
+    })
+  }
 
+  
   @Get("/id/:id")
   @UseGuards(AtGuard)
   async getProfile(@GetUser() user,@Param() param, @Res() res){
