@@ -200,4 +200,24 @@ export class FriendService {
         })
             
     }
+    async isFriendReqPending(meID: number, userID:number){
+        const req = await this.prisma.friendReq.findFirst({
+            where:{
+                OR:[
+                    {
+                        receiveID: meID,
+                        sendID: userID
+                    },{
+                        receiveID: userID,
+                        sendID: meID
+                    }
+                ],
+                status: "PENDING"
+            }
+        })
+        if (!req)
+            return false
+        return true
+
+    }
 }

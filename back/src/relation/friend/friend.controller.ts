@@ -104,4 +104,11 @@ import { ChatService } from 'src/chat/chat.service';
       res.status(404).json('User not found')
     }
   }
+
+  @Get('isPendingReq/:id')
+  @UseGuards(AtGuard)
+  async isPendingFriendReq(@GetUser() me, @Param("id") id){
+    return await this.friendService.isFriendReqPending(me.id, +id)
+  }
+
 }

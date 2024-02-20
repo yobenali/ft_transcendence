@@ -20,7 +20,20 @@ export class ProfileService {
         
         return user
     }
-
+    async getPlayersInfo(userId: number){
+        const user = await this.prisma.user.findUnique({
+            where:{
+                id: userId
+            },select:{
+                id: true,
+                login:true,
+                image: true,
+            }
+        })
+        if (!user)
+            throw new Error("user not found")
+        return user
+    }
     async getUserById(userId: number, myid: number, blockException: boolean){
         if (blockException === true){
 

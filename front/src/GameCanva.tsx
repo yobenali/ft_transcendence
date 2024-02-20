@@ -1,10 +1,10 @@
 import axios from "axios";
 import React, { useEffect, useRef, useState } from "react"
 import { io, Socket } from 'socket.io-client';
-import { User } from "./Chat";
 import './Game.css';
 import { Customs } from "./GameCustoms";
 import img from '../src/assets/home/Friends.png'
+import { User } from "./Chat";
 
 interface socketRsp {
     Player1Y: number
@@ -14,28 +14,25 @@ interface socketRsp {
 }
 // const socket = io(process.env.REACT_APP_backURL+'', {transports: ['websocket']})
 
-function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.Element {
+function GameSetup({socket, Customs,P1, P2}: {socket: Socket, Customs: Customs, P1:User, P2:User}):JSX.Element {
     const [minutes, setMinutes] = useState<number>(-1)
     const [seconds, setSeconds] = useState<number>(-1)
     const [deadline, setDeadline] = useState(new Date())
     const [P1score, setP1score] = useState<number>(0)
     const [P2score, setP2score] = useState<number>(0)
-    const [P1ID, setP1ID] = useState<number>(0)
-    const [P2ID, setP2ID] = useState<number>(0)
-    const [P1, setP1] = useState<User>()
-    const [P2, setP2] = useState<User>()
+
     const [socketRsp, setSocketRsp] = useState<socketRsp>({
-        "Player1Y":0 ,
-        "Player2Y": 0,
-        'ballX': 0,
-        'ballY': 0,
+      "Player1Y":0 ,
+      "Player2Y": 0,
+      'ballX': 0,
+      'ballY': 0,
     })
     if (minutes === -1 && seconds === -1){
       socket.emit('getTime')
     }
     const handleQuit= () =>{
       socket.emit('quitGame')
-  }
+    }
     socket.on('getTime', (msg)=>{
       setDeadline(msg)})
       
@@ -52,37 +49,15 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
         setSeconds(Math.abs(Math.floor((diff.getTime() / 1000) % 60)))
       }, 1000)
       
-    socket.on('Players', (msg)=>{
+      socket.on('Players', (msg)=>{
         setSocketRsp(msg)
-    })
+      })
+      
+      
 
-
-    
-    if (P1ID === 0 && P2ID === 0){
-      socket.emit("Players_ids")
-      console.log('emiting from game')
-    }
-    socket.on('Players_ids', (obj)=>{
-      console.log('ids are :', obj)
-      setP1ID(obj.P1ID)
-      setP2ID(obj.P2ID)
-    })
-    const fetchUsers = async () => {
-      try{
-        const response = await axios.get(process.env.REACT_APP_backURL+"/profile/id/"+P1ID, { withCredentials: true });
-        console.log('=>', response.data)
-        setP1(response.data)
-        const rsp = await axios.get(process.env.REACT_APP_backURL+"/profile/id/"+P2ID, { withCredentials: true });
-        console.log('=>', rsp.data)
-        setP2(rsp.data)
-      }catch(e){
-        console.log('in game', e)
-      }
-    }
     useEffect(()=>{
         socket.emit("game", 'init')
-        console.log(Customs)
-        fetchUsers()
+        // console.log(Customs)
 
         // if (P1ID !== 0 && P2ID !== 0){
         // }
@@ -96,11 +71,18 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
         {/* <ResponsiveCanvas /> */}
       <Canvas obj={socketRsp} socket={socket} customs={Customs}/>
       <div className="game-info">
-        <div className="pl-home">Player 1
+        <div className="pl-home">
+          <img src={P1?.image} width={50} height={50}></img>
+        <br></br>
+        <br></br>
+          <p>{P1?.login}</p>
           <div className="pl-home-score">{P1score}</div>
         </div>
         
-        <div className="pl-away">Player 2
+        <div className="pl-away">
+        <img src={P2?.image} width={50} height={50}></img>
+        <br></br>
+          <p>{P2?.login}</p>
         <div className="pl-home-score">{P2score}</div></div>
         {/* <div className="pl-home">Player 1</div> */}
       </div>
@@ -146,27 +128,27 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   // })
 
   const drawMap = (context:CanvasRenderingContext2D) => {
-    const img = document.getElementById('IMAGE') as HTMLImageElement;
-    context.drawImage(img , 0, 0, width+30, height+20);
-    // context.fillStyle = '#000000'
-    // context.fillRect(0, 0, width, height)
-    // context.fillStyle = '#FFFFFF'
-    // context.fillRect(5, 5, width-10, 10)
-    // context.fillRect(5, height-15,width-10, 10)
-    // context.fillStyle = '#FFFFFF'
-    // context.strokeStyle = "#FFFFFF"
-    // context.beginPath()
-    // context.lineWidth = 3
-    // context.setLineDash([])
-    // context.arc(width/2, height/2, 25, 0, 2* Math.PI)
-    // context.stroke()
-    // context.setLineDash([5, 10])
-    // context.moveTo(width/2, 5)
-    // context.lineTo(width/2, height/2-30)
-    // context.moveTo(width/2, height/2+30)
-    // context.lineTo(width/2, height-20)
-    // context.setLineDash([])
-    // context.stroke()
+    // const img = document.getElementById('IMAGE') as HTMLImageElement;
+    // context.drawImage(img , 0, 0, width+30, height+20);
+    context.fillStyle = '#000000'
+    context.fillRect(0, 0, width, height)
+    context.fillStyle = '#FFFFFF'
+    context.fillRect(5, 5, width-10, 10)
+    context.fillRect(5, height-15,width-10, 10)
+    context.fillStyle = '#FFFFFF'
+    context.strokeStyle = "#FFFFFF"
+    context.beginPath()
+    context.lineWidth = 3
+    context.setLineDash([])
+    context.arc(width/2, height/2, 25, 0, 2* Math.PI)
+    context.stroke()
+    context.setLineDash([5, 10])
+    context.moveTo(width/2, 5)
+    context.lineTo(width/2, height/2-30)
+    context.moveTo(width/2, height/2+30)
+    context.lineTo(width/2, height-20)
+    context.setLineDash([])
+    context.stroke()
   }
 
   const drawBall = (x: number, y: number, context:CanvasRenderingContext2D) =>{
@@ -205,15 +187,15 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
 
 
       drawMap(context)
-      // drawBall(ballX, ballY, context)
-      // drawPaddle(context)
-      setTimeout(()=>{
+      drawBall(ballX, ballY, context)
+      drawPaddle(context)
+      // setTimeout(()=>{
         socket.emit('Update', 'game info')
-        }, 300)
+        // }, 300)
       }
         
     const handlePress = (e: KeyboardEvent) =>{
-        if (e.key == "z" ){
+        if (e.key == "w" ){
           socket.emit('UpdatePlayersY', 'moveUp')
 
           }
@@ -221,7 +203,7 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
             // setPlayer1Y((player1Y)=> player1Y+10)
             socket.emit('UpdatePlayersY', 'moveDown')
       }
-      console.log(e.key)  
+      // console.log(e.key)  
     }
   useEffect(()=>{
   }, [])
