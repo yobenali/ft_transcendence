@@ -6,11 +6,13 @@ import { connect } from 'http2';
 import { PrismaService } from 'prisma/prisma.service';
 import { BanDto, GrpDto, GrpModifDto, JoinDto, MembersDto } from './chat.dto';
 import * as argon from 'argon2';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class ChatService {
     constructor(private prisma: PrismaService,
-        private jwt: JwtService){
+        private jwt: JwtService,
+        private configService: ConfigService){
 
     }
     getUserFromSocket(cookies: string){
@@ -19,7 +21,7 @@ export class ChatService {
         
         cookies = cookies.slice(0, cookies.indexOf(";"))
         //TODO ENV
-        const user = this.jwt.verify(cookies, {secret: 'lmodpas'})
+        const user = this.jwt.verify(cookies, {secret: process.env.jwtPWD})
         return user
     }
     //click on friend should create a channel in db and socket room
@@ -175,6 +177,7 @@ export class ChatService {
 
     async joinGrp(joinData: JoinDto){
         try{
+            let matchinPWD 
             if (joinData.code == undefined)
                 joinData.code = ""
             
@@ -187,7 +190,8 @@ export class ChatService {
                 if (value == joinData.joininID)
                     throw new Error("banned from this grp")
             })
-            const matchinPWD = await argon.verify(grp.code, joinData.code)
+            if (grp.code.length > 0)
+                matchinPWD = await argon.verify(grp.code, joinData.code)
             console.log('====>',matchinPWD)
             if (grp.type === 'PROTECTED' && !matchinPWD){
                 throw new Error("Error in code")
@@ -619,7 +623,7 @@ export class ChatService {
             console.log(grp)
             if (!grp)
                 return 
-            let path = 'http://10.14.57.132:3003/user/'+ newImg
+            let path =  this.configService.get<string>("backURL")+'/user/'+ newImg
             console.log("=>", room)
             console.log("=>", path)
             await this.prisma.channel.update({

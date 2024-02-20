@@ -82,9 +82,12 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
         //POST MSG
     await this.chat.createMsg(msg.roomName, user, msg.msg)
     this.server.to(msg.roomName).emit('message', { sendID: user ,msg: msg.msg, roomName: msg.roomName})
+    console.log('=>room', msg.roomName)
+    console.log('=>obj', { sendID: user ,msg: msg.msg, roomName: msg.roomName})
     //TODO should create a socket room == channelID right after choosin user to have a conv with
-      // then send msg to client socket through room(channelID)
+      // then send msg to ckjsdgfgsdfglient socket through room(channelID)
   }
+  
 
   //ON CLICK => emit to server/client join room
         //   => create channel with both users in db

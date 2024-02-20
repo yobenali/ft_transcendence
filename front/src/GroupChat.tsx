@@ -60,7 +60,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     // const [Msg, setMsg] = useState<{ login: string; msg: string; }[]>([]);
     // console.log("Selected Group in GroupChat", selectedGroup);
     const getCurrentUser = () => {
-      axios.get('http://10.14.57.132:3003/user/me', { withCredentials: true })
+      axios.get(process.env.REACT_APP_backURL+'/user/me', { withCredentials: true })
           .then((res) => {
               // console.log(res.data);
               setCurrUser(res.data);
@@ -71,9 +71,11 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
           });
   }
 
+  // useEffect(() => {}
+
   useEffect(() => {
     handleListMsg();
-  },[setMsg, selectedGroup]);
+  },[setMsg,selectedGroup]);
 
     useEffect(() => {
 
@@ -91,7 +93,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     const handleListMsg = () => {
       console.log("Selected Group in GroupChat", selectedGroup);
       if (selectedGroup) {
-        axios.get('http://10.14.57.132:3003/chat/' + selectedGroup.id, { withCredentials: true })
+        axios.get(process.env.REACT_APP_backURL+'/chat/' + selectedGroup.id, { withCredentials: true })
           .then((res) => {
             console.log("Messages response:", res.data);
             setNewMsg(''); // Reset the newMsg state when fetching messages
@@ -121,7 +123,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
         }
         if (selectedValue === 'leave'){
           // console.log(selectedGroup.id);
-          axios.post('http://10.14.57.132:3003/chat/leave', {grpName:selectedGroup.id}, {withCredentials: true})
+          axios.post(process.env.REACT_APP_backURL+'/chat/leave', {grpName:selectedGroup.id}, {withCredentials: true})
         
           console.log("leave triggered");
           //implimentation of blocking a guy
@@ -139,7 +141,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
       };
 
       const fetchBlockedUsers = () => {
-        axios.get("http://10.14.57.132:3003/user/blocked_list", { withCredentials: true })
+        axios.get(process.env.REACT_APP_backURL+"/user/blocked_list", { withCredentials: true })
             .then((resp) => {
                 console.log("resp: ", resp.data);
                 setBlockList(resp.data);
@@ -150,7 +152,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
             }
             
             const isMuted = () => {
-              axios.post('http://10.14.57.132:3003/chat/isMuted', { room: selectedGroup?.id }, { withCredentials: true }).then((res) => {
+              axios.post(process.env.REACT_APP_backURL+'/chat/isMuted', { room: selectedGroup?.id }, { withCredentials: true }).then((res) => {
                 setIsMute(res.data);
                 if (ismute == true)
                   toast.error("You are muted in this group for some time. You can't send messages.");
@@ -158,7 +160,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
             });
           }
           const isBanned = () => {
-            axios.post('http://10.14.57.132:3003/chat/isBanned', { grpName: selectedGroup?.id , userID:currUser?.id}, { withCredentials: true }).then((res) => {
+            axios.post(process.env.REACT_APP_backURL+'/chat/isBanned', { grpName: selectedGroup?.id , userID:currUser?.id}, { withCredentials: true }).then((res) => {
               setIsBanned(res.data);
               console.log (">>>>>>>>>>>>>>>>",res.data)
               if (Banned == true)

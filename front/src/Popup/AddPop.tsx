@@ -11,7 +11,7 @@ function AddPop ({ ClosePop, SelectedGroup }) {
     const [userID, setUserID] = useState();
 
     const GetFriends = () => {
-        axios.get('http://10.14.57.132:3003/friend/list', { withCredentials: true })
+        axios.get(process.env.REACT_APP_backURL+'/friend/list', { withCredentials: true })
         .then((res) => {
             console.log("GET--->",res.data);
             setUserList(res.data);
@@ -27,7 +27,7 @@ function AddPop ({ ClosePop, SelectedGroup }) {
         console.log( "user : ", e.target.value); // Log the selectedUserID instead of userID
 
         // console.log(SelectedGroup);
-        axios.post('http://10.14.57.132:3003/chat/addUser', { userID: e.target.value, room: SelectedGroup.id }, { withCredentials: true })
+        axios.post(process.env.REACT_APP_backURL+'/chat/addUser', { userID: e.target.value, room: SelectedGroup.id }, { withCredentials: true })
         .then((res) => {
             if (res.data === "Not group owner") {
                 toast.error("You are not the owner of this group");

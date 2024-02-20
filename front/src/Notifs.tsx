@@ -18,12 +18,13 @@ function Notifs({setShowNotifs,notifs,notifSocket, gameSocket} : {setShowNotifs 
     const handleAccFriendReq = async (notif: notif) =>{
         let fetchedUser
         try{
-            const user = await axios.get("http://10.14.57.132:3003/profile/id/"+notif.sendID, { withCredentials: true })
+            const user = await axios.get(process.env.REACT_APP_backURL+"/profile/id/"+notif.sendID, { withCredentials: true })
+            console.log("=======>post get request<=======")
             if(user.status === 200){
                 fetchedUser = user.data    
                 console.log("u r user : ",fetchedUser)
             }
-            const response = await axios.post('http://10.14.57.132:3003/friend/accept', {accepted: fetchedUser.login}, { withCredentials: true })
+            const response = await axios.post(process.env.REACT_APP_backURL+'/friend/accept', {accepted: fetchedUser.login}, { withCredentials: true })
         }catch{
             console.log("Error accepting friend")
         }

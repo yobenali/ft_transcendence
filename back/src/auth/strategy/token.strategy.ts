@@ -15,7 +15,7 @@ export class tokenStrat extends PassportStrategy(Strategy, 'jwt'){
                     const cookie = req.cookies['Access-Token']
                         return (cookie)
                         }]),
-                        secretOrKey: 'lmodpas'
+                        secretOrKey: process.env.jwtPWD
                     });
                 }
         async validate(payload: any) {

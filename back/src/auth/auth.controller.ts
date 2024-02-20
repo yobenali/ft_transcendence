@@ -7,10 +7,12 @@ import { Request, Response } from 'express';
 import { PrismaService } from 'prisma/prisma.service';
 import { AuthService } from './auth.service';
 import { AtGuard } from './guards/at.guard';
+import { ConfigService } from '@nestjs/config';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService:AuthService){}
+  constructor(private readonly authService:AuthService,
+    private configServ: ConfigService){}
   
   @UseGuards(AuthGuard('42'))
   @Get('42')
@@ -45,7 +47,7 @@ export class AuthController {
     //   res.redirect('https://10.14.2.1:3000/2fa')
     //   console.log('double auth is on')
     // }
-    res.redirect('http://10.14.57.132:3000/home');
+    res.redirect(this.configServ.get<string>("frontURL") +"/home");
 
   }
     

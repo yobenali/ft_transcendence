@@ -19,7 +19,7 @@ function JoinPOP({ClosePop}){
         // const formData = new FormData();
         formData.append('grpName',grpName);
         formData.append('code', Code);
-       const reso = axios.post('http://10.14.57.132:3003/chat/join_channel', {grpName:grpName , code:Code}, {withCredentials: true})
+       const reso = axios.post(process.env.REACT_APP_backURL+'/chat/join_channel', {grpName:grpName , code:Code}, {withCredentials: true})
        reso.then((resp) => {
         if (resp.status === 201){
             console.log(resp.data);

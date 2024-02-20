@@ -4,6 +4,7 @@ import { io, Socket } from 'socket.io-client';
 import { User } from "./Chat";
 import './Game.css';
 import { Customs } from "./GameCustoms";
+import img from '../src/assets/home/Friends.png'
 
 interface socketRsp {
     Player1Y: number
@@ -11,7 +12,7 @@ interface socketRsp {
     ballX: number
     ballY: number
 }
-// const socket = io('http://10.14.57.132:3003', {transports: ['websocket']})
+// const socket = io(process.env.REACT_APP_backURL+'', {transports: ['websocket']})
 
 function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.Element {
     const [minutes, setMinutes] = useState<number>(-1)
@@ -57,7 +58,7 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
 
 
     
-    if (P1 === undefined && P2 === undefined){
+    if (P1ID === 0 && P2ID === 0){
       socket.emit("Players_ids")
       console.log('emiting from game')
     }
@@ -65,14 +66,13 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
       console.log('ids are :', obj)
       setP1ID(obj.P1ID)
       setP2ID(obj.P2ID)
-      fetchUsers()
     })
     const fetchUsers = async () => {
       try{
-        const response = await axios.get("http://10.14.57.132:3003/profile/id/"+P1ID, { withCredentials: true });
+        const response = await axios.get(process.env.REACT_APP_backURL+"/profile/id/"+P1ID, { withCredentials: true });
         console.log('=>', response.data)
         setP1(response.data)
-        const rsp = await axios.get("http://10.14.57.132:3003/profile/id/"+P2ID, { withCredentials: true });
+        const rsp = await axios.get(process.env.REACT_APP_backURL+"/profile/id/"+P2ID, { withCredentials: true });
         console.log('=>', rsp.data)
         setP2(rsp.data)
       }catch(e){
@@ -82,11 +82,14 @@ function GameSetup({socket, Customs}: {socket: Socket, Customs: Customs}):JSX.El
     useEffect(()=>{
         socket.emit("game", 'init')
         console.log(Customs)
+        fetchUsers()
+
         // if (P1ID !== 0 && P2ID !== 0){
         // }
     },[])
     return (
       <div className="gameoverlay">
+        <img src={img} id="IMAGE" alt="" style={{display:"none"}}/>
       <div className="game-container">
         <h1 className="TIME" > {minutes}:{seconds}</h1>
       <div className="cadre">
@@ -143,25 +146,27 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   // })
 
   const drawMap = (context:CanvasRenderingContext2D) => {
-    context.fillStyle = '#000000'
-    context.fillRect(0, 0, width, height)
-    context.fillStyle = '#FFFFFF'
-    context.fillRect(5, 5, width-10, 10)
-    context.fillRect(5, height-15,width-10, 10)
-    context.fillStyle = '#FFFFFF'
-    context.strokeStyle = "#FFFFFF"
-    context.beginPath()
-    context.lineWidth = 3
-    context.setLineDash([])
-    context.arc(width/2, height/2, 25, 0, 2* Math.PI)
-    context.stroke()
-    context.setLineDash([5, 10])
-    context.moveTo(width/2, 5)
-    context.lineTo(width/2, height/2-30)
-    context.moveTo(width/2, height/2+30)
-    context.lineTo(width/2, height-20)
-    context.setLineDash([])
-    context.stroke()
+    const img = document.getElementById('IMAGE') as HTMLImageElement;
+    context.drawImage(img , 0, 0, width+30, height+20);
+    // context.fillStyle = '#000000'
+    // context.fillRect(0, 0, width, height)
+    // context.fillStyle = '#FFFFFF'
+    // context.fillRect(5, 5, width-10, 10)
+    // context.fillRect(5, height-15,width-10, 10)
+    // context.fillStyle = '#FFFFFF'
+    // context.strokeStyle = "#FFFFFF"
+    // context.beginPath()
+    // context.lineWidth = 3
+    // context.setLineDash([])
+    // context.arc(width/2, height/2, 25, 0, 2* Math.PI)
+    // context.stroke()
+    // context.setLineDash([5, 10])
+    // context.moveTo(width/2, 5)
+    // context.lineTo(width/2, height/2-30)
+    // context.moveTo(width/2, height/2+30)
+    // context.lineTo(width/2, height-20)
+    // context.setLineDash([])
+    // context.stroke()
   }
 
   const drawBall = (x: number, y: number, context:CanvasRenderingContext2D) =>{
@@ -200,8 +205,8 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
 
 
       drawMap(context)
-      drawBall(ballX, ballY, context)
-      drawPaddle(context)
+      // drawBall(ballX, ballY, context)
+      // drawPaddle(context)
       setTimeout(()=>{
         socket.emit('Update', 'game info')
         }, 300)

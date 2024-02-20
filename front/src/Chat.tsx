@@ -16,7 +16,7 @@ import './Chat.css'
 import { SocketAddress } from 'net';
 
 
-const socket = io('http://10.14.57.132:3003', {
+const socket = io(process.env.REACT_APP_backURL, {
   transports: ['websocket']
 });
 
@@ -83,14 +83,14 @@ const Chat = () => {
     };
 
     const ListFriends = () => {
-      const fetFriends = axios.get("http://10.14.57.132:3003/friend", {withCredentials:true})
+      const fetFriends = axios.get(process.env.REACT_APP_backURL+"/friend", {withCredentials:true})
       fetFriends.then((resp)=>{
         if (resp.status === 200){
           setUser(resp.data)
         }})
       }
     const ListGroups = () => {
-      axios.get("http://10.14.57.132:3003/chat/groups", { withCredentials: true })
+      axios.get(process.env.REACT_APP_backURL+"/chat/groups", { withCredentials: true })
         .then((response) => {
           setGroups(response.data);
           console.log("Groups : ",response.data);

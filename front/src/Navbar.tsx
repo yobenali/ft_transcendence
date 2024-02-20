@@ -3,9 +3,23 @@ import { Link } from 'react-router-dom';
 import './Navbar.css';
 import axios from "axios";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHouseUser, faBars, faMagnifyingGlass, faUser, faUserGroup, faGear, faPowerOff} from '@fortawesome/free-solid-svg-icons'
+import { faHouseUser, faBars, faMagnifyingGlass, faUser, faUserGroup, faGear, faPowerOff, faBell} from '@fortawesome/free-solid-svg-icons'
 import SearchPop from "./Popup/SearchPop";
 import { useNavigate } from "react-router-dom";
+import Notifs from "./Notifs";
+import { io } from "socket.io-client";
+
+
+const socket = io(process.env.REACT_APP_backURL+'/game', {transports: ['websocket']})
+const notifSock = io(process.env.REACT_APP_backURL+'/notifs', {transports: ['websocket']})
+
+
+export interface notif{
+  type: string,
+  sendID: number,
+  receiveID: number,
+  content: string
+}
 
 
 interface User {
@@ -19,10 +33,27 @@ const Navbar = () => {
     const [searchTerm, setSearchTerm] = useState("");
     const [isMobile, setIsMobile] = useState(false);
     const navigate = useNavigate();
+    const [notifs, setNotifs] = useState<notif[]>([])
+    const [showNotifs, setShowNotifs] = useState<boolean>(false)
 
-    
+    notifSock.on('GetNotif', (data:notif[])=>{
+      // console.log('notifs are',data)
+      // if (notifs.find((value)=>{
+          //     if ( value === data)
+          //         return true
+          //     return false
+          // }) == undefined)
+          if (notifs !== data)
+          setNotifs(data)
+  })
+
+  setInterval(()=>{
+      // console.log("=>>>>")
+      notifSock.emit('GetNotif')
+  }, 5000)
+
     const fetchUser = () => {
-        const fetchUser = axios.get("http://10.14.57.132:3003/user/me", {withCredentials: true})
+        const fetchUser = axios.get(process.env.REACT_APP_backURL+"/user/me", {withCredentials: true})
         fetchUser.then((responce)=>{
             if (responce.status === 200){
 
@@ -40,7 +71,7 @@ const Navbar = () => {
         })
     }
     const handleLogout =() => {
-        const req = axios.get('http://10.14.57.132:3003/user/logout', {withCredentials: true})
+        const req = axios.get(process.env.REACT_APP_backURL+'/user/logout', {withCredentials: true})
         req.then((responce)=>{
             if (responce.status===200){
                 localStorage.setItem('Logged', 'false')
@@ -77,6 +108,7 @@ const Navbar = () => {
 
 // const[JoinBool, setJoinBool] = useState(false);
 const[SearchBool, setSearchBool] = useState<boolean>(false);
+const[NotifBool, setNotifBool] = useState<boolean>(false);
   
   return (
     <>
@@ -104,14 +136,18 @@ const[SearchBool, setSearchBool] = useState<boolean>(false);
           <Link to="/settings" className="settingIcon"><FontAwesomeIcon icon={faGear} /></Link>
         </li>
         <li>
+          <div className="notifsIcon" onClick={()=>{setShowNotifs(true)}} style={{cursor:"pointer"}} >
+          <FontAwesomeIcon icon={faBell}/>
+             </div>
+        </li>
+        <li>
           <Link to="/" className="logIcon" onClick={handleLogout}><FontAwesomeIcon icon={faPowerOff} /></Link>
         </li>
       </ul>
     </nav>
        {SearchBool && (
-        <SearchPop ClosePop={setSearchBool} />
-          // {/* Additional search functionality or results can be displayed here */}
-      )}
+        <SearchPop ClosePop={setSearchBool} />)}
+      {showNotifs && <Notifs setShowNotifs={setShowNotifs} notifs={notifs} notifSocket={notifSock} gameSocket={socket}/> }
     </>
   );
 };

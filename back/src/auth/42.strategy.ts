@@ -5,15 +5,17 @@ import { Response } from "express";
 import { AuthService } from "./auth.service";
 import { JwtService } from "@nestjs/jwt";
 import * as argon from 'argon2';
+import { ConfigService } from "@nestjs/config";
 @Injectable()
 export class FortyTwoStrategy extends PassportStrategy(Strategy, '42')
 {
   constructor(private readonly authService: AuthService,
-              private readonly jwt: JwtService) {
+              private readonly jwt: JwtService,
+              private readonly configService: ConfigService) {
     super({
-      clientID: 'u-s4t2ud-4d200b1517048fecc777655aa50ced0d27260dd98dca7141804cd1ff52e6b4e6',
-      clientSecret: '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',
-      callbackURL: 'http://10.14.57.132:3003/auth/42/callback',
+      clientID: configService.get<string>("clientID"),
+      clientSecret: configService.get<string>("clientSecret"),
+      callbackURL: configService.get<string>("callbackURL"),
       passReqToCallback: true
     });
   }
@@ -23,10 +25,10 @@ export class FortyTwoStrategy extends PassportStrategy(Strategy, '42')
       const [at, rt] = await Promise.all([
         //TODO ENV
         await this.jwt.signAsync(profile.id, {
-          secret: 'lmodpas',
+          secret: this.configService.get<string>('jwtPWD'),
         }),
           await this.jwt.signAsync(profile.id, {
-            secret: 'lmodpas'
+            secret: this.configService.get<string>('jwtPWD')
           })
       ]);
       const hashed = await argon.hash(rt);

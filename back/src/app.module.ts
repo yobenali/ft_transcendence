@@ -15,9 +15,13 @@ import { ChatModule } from './chat/chat.module';
 import { GameGateway } from './game/game.gateway';
 import { GameModule } from './game/game.module';
 import { NotifsModule } from './notifs/notifs.module';
-
+import { config } from 'process';
+import { ConfigModule } from '@nestjs/config'
 @Module({
-  imports: [AuthModule,
+  imports: [ConfigModule.forRoot({
+    envFilePath: '../../.env',
+    isGlobal: true
+  }),AuthModule,
             UserModule,
             dfaModule,
             ProfileModule,
