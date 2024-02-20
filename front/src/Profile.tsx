@@ -13,9 +13,7 @@ const Profile = ({ user }) => {
   const [friendRequestSent, setFriendRequestSent] = useState(() => {
     return localStorage.getItem("friendRequestSent") === "true" ? true : false;
   });
-  const [friendBlocked, setFriendBlocked] = useState(() => {
-    return localStorage.getItem("friendBlocked") === "true" ? true : false;
-  });
+  const [friendBlocked, setFriendBlocked] = useState(false);
   const [isFriend, setIsFriend] = useState(false);
   const [showInviteButton, setShowInviteButton] = useState(true); // State to manage the visibility of the invite button
   const location = useLocation();
@@ -40,9 +38,6 @@ const Profile = ({ user }) => {
     localStorage.setItem("friendRequestSent", friendRequestSent);
   }, [friendRequestSent]);
 
-  useEffect(() => {
-    localStorage.setItem("friendBlocked", friendBlocked);
-  }, [friendBlocked]);
 
   const fetchUser = async () => {
     try {
@@ -86,7 +81,6 @@ const Profile = ({ user }) => {
     await axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true })
       .then((response) => {
         setFriendRequestSent(true);
-        console.log("Friend request sent:", response.data);
       })
       .catch((error) => {
         console.error("Error sending friend request:", error.message);
@@ -129,9 +123,8 @@ const Profile = ({ user }) => {
     axios.get(`${baseURL}/blocked_list`, {
       withCredentials: true
     }).then((res) => {
-      console.log("blocked list: ", res);
-      console.log("incoming user id: ", incomingUser?.id);
       setShowInviteButton(res.data.find((user) => user.id === incomingUser?.id) ? false: true);
+      setFriendBlocked(res.data.find((user) => user.id === incomingUser?.id) ? true: false);
     }).catch((err) => {
       console.log("error in blocked list: " ,err);
     })
@@ -163,9 +156,6 @@ const Profile = ({ user }) => {
       }
     });
   };
-
-  // const buttonText = ;
-  // const blockButtonText = friendBlocked ? "Unblock" : "Block";
 
   return (
     <div className="Profile">

@@ -11,7 +11,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-
   height: 30vh;
   width: 90vw;
 }
@@ -62,9 +61,7 @@
   justify-content: center;
   flex-direction: row;
   justify-content: flex-end;;
-  /* margin-left: auto; */
-  /* justify-content: space-between; */
-  /* padding: 1px; */
+  margin-top: -5%;
   opacity: 1;
   width: 100%;
   font-size: 0.7rem;
