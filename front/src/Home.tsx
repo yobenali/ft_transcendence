@@ -9,6 +9,7 @@ import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
 import Notifs from "./Notifs";
 import TWOFAPop from "./Popup/TWOFAPop";
+import GamePop from "./GamePop";
 
 const socket = io(process.env.REACT_APP_backURL+'/game', {transports: ['websocket']})
 const notifSock = io(process.env.REACT_APP_backURL+'/notifs', {transports: ['websocket']})
@@ -51,6 +52,7 @@ function Home(): JSX.Element {
         const handleQuit= () =>{
             socket.emit('quitGame')
         }
+
         const fetchUser = async () => {
             try{
 
@@ -103,7 +105,8 @@ function Home(): JSX.Element {
     }
 
     const [isFirstLogin, SetisFirstLogin] = useState<boolean>();
-    
+    // const [gamePop, setGamePop] = useState()
+    // const [showgamePop, setshowGamePop] = useState<boolean>()
     const fetchFirstLog = async () => {
         await axios.get(process.env.REACT_APP_backURL+"/user/isFirstLog", {withCredentials: true})
         .then((responce)=>{
@@ -116,7 +119,11 @@ function Home(): JSX.Element {
             console.log("error in first log")
         })
     }
-            
+        // socket.on("getMatchResult", (msg)=>{
+        //     console.log("===>",msg)
+        //     setGamePop(msg)
+        //     setshowGamePop(true)
+        // })   
         notifSock.on('GetNotif', (data:notif[])=>{
             // console.log('notifs are',data)
             // if (notifs.find((value)=>{
@@ -182,7 +189,7 @@ function Home(): JSX.Element {
             </div>
             <div className="profile"> </div>
             <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
-
+            {/* {showgamePop && <GamePop gamestats={gamePop} setGamePop={setshowGamePop}/>} */}
             {showPopup && isFirstLogin && <FirstPop close={closePopup} isFirstlog={isFirstLogin}/>}
             {TwoFapop && <TWOFAPop ClosePop={setTwoFAPop} />}
             {/* {showNotifs && <Notifs setShowNotifs={setShowNotifs} notifs={notifs} notifSocket={notifSock} gameSocket={socket}/> } */}

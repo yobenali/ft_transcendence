@@ -59,6 +59,7 @@ model Match {
   P2ID     Int
   P1score  Int
   P2score  Int
+  createdAt DateTime @default(now())
 }
 
 model MutedGrp {
