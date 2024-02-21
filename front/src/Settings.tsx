@@ -95,14 +95,18 @@ const Settings = () => {
 
   const handleNameUpdate = async () => {
     if (newUserName.trim() !== '') {
-      if (newUserName.length >= 5 && /^[a-zA-Z]+$/.test(newUserName) && !/\s/.test(newUserName)) {
+      if (newUserName.length >= 5 && /^[a-zA-Z]+$/.test(newUserName) && !/\s/.test(newUserName)) { // Check if the newUserName meets the criteria
         try {
           const response = await axios.post(process.env.REACT_APP_backURL+'/user/modify_name', { data: newUserName }, { withCredentials: true });
           console.log(response);
-          toast.success('Name updated successfully');
-          setNewUserName('');
-          setIsUsernameValid(true);
-          fetchUser();
+          if (response.data === 'Username already exists') {
+            toast.error('Username already exists');
+          } else {
+            toast.success('Name updated successfully');
+            setNewUserName('');
+            setIsUsernameValid(true);
+            fetchUser();
+          }
         } catch (error) {
           console.error(error);
           setIsUsernameValid(false);
@@ -114,6 +118,7 @@ const Settings = () => {
       toast.error('Username cannot be empty');
     }
   };
+  
   
   
   const handleImage = (e: ChangeEvent<HTMLInputElement>) => {

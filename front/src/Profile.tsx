@@ -7,15 +7,25 @@ import Statistics from './Statistics';
 import { io } from "socket.io-client";
 const socket = io(process.env.REACT_APP_backURL+"/notifs", {transports: ['websocket']})
 
-const Profile = ({ user }) => {
+interface User {
+  id: number,
+  name: string,
+  image: string
+  login: string,
+  bio: string
+}
+
+interface Props {
+  user: User;
+}
+
+const Profile: React.FC<Props> = ({ user }) => {
   const [curruser, setCurrUser] = useState<null | User>(null);
   const [incomingUser, setIncomingUser] = useState<null | User>(null);
-  const [friendRequestSent, setFriendRequestSent] = useState(() => {
-    return localStorage.getItem("friendRequestSent") === "true" ? true : false;
-  });
+  const [friendRequestSent, setFriendRequestSent] = useState(false);
   const [friendBlocked, setFriendBlocked] = useState(false);
   const [isFriend, setIsFriend] = useState(false);
-  const [showInviteButton, setShowInviteButton] = useState(true); // State to manage the visibility of the invite button
+  const [showInviteButton, setShowInviteButton] = useState(true);
   const location = useLocation();
 
   useEffect(() => {
@@ -25,19 +35,19 @@ const Profile = ({ user }) => {
   useEffect(() => {
     fetchUser();
     subscribeToBlockStatus();
-  
   }, []);
-
+  
   useEffect(() => {
     if (curruser && incomingUser) {
       checkFriendshipStatus();
     }
   }, [curruser, incomingUser]);
-
-  useEffect(() => {
-    localStorage.setItem("friendRequestSent", friendRequestSent);
-  }, [friendRequestSent]);
-
+  
+    useEffect(() => {
+      if (incomingUser) {
+        checkFriendReqStatus();
+      }
+    }, [incomingUser]);
 
   const fetchUser = async () => {
     try {
@@ -53,7 +63,7 @@ const Profile = ({ user }) => {
     console.log('receinving' ,incomingUser)
     socket.emit('SetNotif', {
       'type': 'Friend',
-      'receive': incomingUser.id
+      'receive': incomingUser?.id
     })
   }
 
@@ -61,7 +71,7 @@ const Profile = ({ user }) => {
     try {
       const response = await axios.get(process.env.REACT_APP_backURL+"/friend", { withCredentials: true });
       const friends = response.data;
-      const isFriend = friends.some(friend => friend.id === incomingUser.id);
+      const isFriend = friends.some(friend => friend.id === incomingUser?.id);
       setIsFriend(isFriend);
       if (isFriend) {
         setFriendRequestSent(false);
@@ -78,15 +88,25 @@ const Profile = ({ user }) => {
       return;
     }
     const baseURL = process.env.REACT_APP_backURL+"/friend";
-    await axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true })
-      .then((response) => {
+    try {
+      const response = await axios.get(`${baseURL}/isPendingReq/${incomingUser.id}`, { withCredentials: true });
+      const isPending = response.data;
+      if (isPending) {
         setFriendRequestSent(true);
-      })
-      .catch((error) => {
-        console.error("Error sending friend request:", error.message);
-      });
+      } else {
+        await axios.post(`${baseURL}/invite`, { invited: incomingUser.login }, { withCredentials: true })
+          .then(() => {
+            setFriendRequestSent(true);
+          })
+          .catch((error) => {
+            console.error("Error sending friend request:", error.message);
+          });
+      }
+    } catch (error) {
+      console.error("Error checking pending friend request:", error.message);
+    }
   };
-
+  
   const handleBlock = async () => {
     if (!incomingUser || !incomingUser.login) {
       console.error("Incoming user object or login property is undefined");
@@ -108,8 +128,8 @@ const Profile = ({ user }) => {
       await axios.post(`${baseURL}/block`, { blocked: incomingUser.login }, { withCredentials: true })
         .then((response) => {
           setFriendBlocked(true);
-          setFriendRequestSent(false); // Unblock also removes the user from friend list
-          setShowInviteButton(false); // Hide invite button after blocking
+          setFriendRequestSent(false);
+          setShowInviteButton(false);
         })
         .catch((error) => {
           console.error("Error blocking user:", error.message);
@@ -117,9 +137,20 @@ const Profile = ({ user }) => {
     }
   };
 
+  const checkFriendReqStatus = async () => {
+    try {
+      const baseURL = process.env.REACT_APP_backURL;
+      const response = await axios.get(`${baseURL}/friend/isPendingReq/${incomingUser?.id}`, {
+        withCredentials: true
+      });
+      setFriendRequestSent(true);
+    } catch (error) {
+      console.log("Error checking friend request status:", error);
+    }
+  };
+
   useEffect(() => {
     const baseURL = process.env.REACT_APP_backURL+"/user";
-
     axios.get(`${baseURL}/blocked_list`, {
       withCredentials: true
     }).then((res) => {
@@ -150,7 +181,7 @@ const Profile = ({ user }) => {
 
   const subscribeToBlockStatus = () => {
     socket.on('blockStatusUpdate', (data) => {
-      if (data.userId === incomingUser.id) {
+      if (data.userId === incomingUser?.id) {
         setFriendBlocked(data.blocked);
         setShowInviteButton(!data.blocked); 
       }

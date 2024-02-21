@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import PlaceHolder from "./assets/mcharouh.jpg";
 
 const History = ({ user }) => {
   const [gameHistory, setGameHistory] = useState([]);
@@ -8,7 +7,7 @@ const History = ({ user }) => {
   useEffect(() => {
     const fetchGameHistory = async () => {
       try {
-        const response = await axios.get(`http://localhost:3003/game/history/${user.id}`);
+        const response = await axios.get(process.env.REACT_APP_backURL+`/game/history/${user.id}`, {withCredentials:true});
         console.log("the history", response.data);
         setGameHistory(response.data);
       } catch (error) {
@@ -28,7 +27,7 @@ const History = ({ user }) => {
         <div key={index} className="playerVsPlayer">
           <img
             className="PLeft"
-            src={user ? user.image : ""}
+            src={game.P1.image }
             alt="user"
             style={{ width: "50px" }}
           />
@@ -37,7 +36,7 @@ const History = ({ user }) => {
           <span className="Score2">{game.P2score}</span>
           <img
             className="PRight"
-            src={game.P2?.image || PlaceHolder}
+            src={game.P2.image}
             alt="opponent"
             style={{ width: "50px" }}
           />
