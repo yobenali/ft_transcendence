@@ -69,7 +69,8 @@ function App (){
     (inGame ? <GameCustoms socket={socket} /> : 
     <Router>
       <Toaster/>
-      {isLogged && <Navbar />} 
+      {isLogged && <Navbar />}
+      {/* {isLogged && is2faCheck && <Navbar />}  */}
       <Routes>
         <Route path="/" element={isLogged?<Navigate to='/home' replace/> : <Login isLogged={isLogged} setIsLogged={setIsLogged} />} />
         <Route path="/home" element={!isLogged? <Navigate to='/' replace/>: <Home/>} />

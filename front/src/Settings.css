@@ -71,6 +71,11 @@
   margin-top: 5%;
 }
 
+.Afont{
+  font-size: 3rem;
+  font-family:Arial, Helvetica, sans-serif;
+  color: #f3eb75;
+}
 .change-name {
   margin-left: 2%;  
   content: url("./assets/Settings/Change\ User\ Name.png");

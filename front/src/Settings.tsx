@@ -195,10 +195,11 @@ const Settings = () => {
       />
       <button className='nickname' onClick={handleNameUpdate}>Validate</button>
       <div className="change-img"/>
-      <h2>Choose your own unique profile image and make your Profile with a new look!</h2>
-      <input id="imageInput" className='upimg' type="file" accept="image/*" onChange={handleImage} />
-      <button className='userimg' onClick={handleImageUpdate}>Upload</button>
-    </div>
+        <h2 className='Afont'>Change your Avatar</h2>
+        <h2>Choose your own unique profile image and make your Profile with a new look!</h2>
+        <input id="imageInput" className='upimg' type="file" accept="image/*" onChange={handleImage} />
+        <button className='userimg' onClick={handleImageUpdate}>Upload</button>
+      </div>
   );
 };
 

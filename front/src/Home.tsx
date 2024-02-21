@@ -154,6 +154,20 @@ function Home(): JSX.Element {
             console.log('in game', e)
         }
     }
+    // const [leaderboard, setLeaderboard] = useState([]);
+
+    // useEffect(() => {
+    //     const fetchLeaderboard = async () => {
+    //       try {
+    //         const response = await axios.get('/api/game/leaderboard');
+    //         setLeaderboard(response.data);
+    //       } catch (error) {
+    //         console.error('Error fetching leaderboard:', error);
+    //       }
+    //     };
+    
+    //     fetchLeaderboard();
+    //   }, []);
     
     return (
         <div className="parent">
@@ -179,10 +193,23 @@ function Home(): JSX.Element {
                 </ul>
             </Link>
             </div>
-            <div className="profile">
+            <div className="leaderb">
                 <h2 className="board">Leaderboard <FontAwesomeIcon icon={faTrophy} />:</h2>
+                {/* <ol>
+                    {leaderboard.map((player, index) => (
+                         <li key={player.id}>
+                         <span>{index + 1}. </span>
+                        <img src={player.image} alt={player.name} />
+                        <span>{player.name}</span>
+                        <span>XP: {player.xp}</span>
+                        </li>
+                    ))}
+                </ol> */}
             </div>
-            <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
+            <div className="anno" style={{ whiteSpace: 'pre-wrap' }}>
+                <h1>بكسل من المغرب احب نوم في الطابق ٣ في المدرسة&emsp;&emsp;&emsp;انا ريم من الدار البيضاء انا وصديقاتي نحب ريمي&emsp;&emsp;&emsp;اسمي يوسف ابيع نحاس حبال نشر ملابس لاشتري الاعاب&emsp;&emsp;&emsp;انا رياض احب الهاشمية&emsp;&emsp;&emsp;اسمي ريان احب القطط و الجبن</h1>
+            </div>
+
 
             {showPopup && isFirstLogin && <FirstPop close={closePopup} isFirstlog={isFirstLogin}/>}
             {/* {TwoFapop && <TWOFAPop ClosePop={setTwoFAPop} />} */}
