@@ -8,7 +8,7 @@ import FirstPop from "./Popup/firstLoginPop";
 import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
 import Notifs from "./Notifs";
-import TWOFAPop from "./Popup/TWOFAPop";
+import TWOFAPop from "./2fa";
 
 const socket = io(process.env.REACT_APP_backURL+'/game', {transports: ['websocket']})
 const notifSock = io(process.env.REACT_APP_backURL+'/notifs', {transports: ['websocket']})
@@ -184,7 +184,7 @@ function Home(): JSX.Element {
             <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
 
             {showPopup && isFirstLogin && <FirstPop close={closePopup} isFirstlog={isFirstLogin}/>}
-            {TwoFapop && <TWOFAPop ClosePop={setTwoFAPop} />}
+            {/* {TwoFapop && <TWOFAPop close={setTwoFAPop} />} */}
             {/* {showNotifs && <Notifs setShowNotifs={setShowNotifs} notifs={notifs} notifSocket={notifSock} gameSocket={socket}/> } */}
         </div>
     );

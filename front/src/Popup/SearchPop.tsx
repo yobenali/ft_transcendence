@@ -6,6 +6,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Profile from "../Profile";
 import toast, { Toaster } from 'react-hot-toast';
+import { get } from "http";
 
 interface SearchPopProps {
     ClosePop: (bool: boolean) => void;
@@ -15,17 +16,38 @@ function SearchPop({ ClosePop }: SearchPopProps) {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
 
+
+    // const getuserid = async (id:number, searchTermValue:any) => {
+     
+
+    // }
+
+
   const handleSearch = async (event) => {
       if (event.key === 'Enter') {
         const searchTermValue = event.target.value;
         const response = await axios.get(process.env.REACT_APP_backURL+'/profile/user/' + searchTermValue, { withCredentials: true });
-        console.log(" : ", response.data);
-        if(response.data === "user not found")
+        console.log("handle search : ", response.data);
+        // setid(response.data);
+        const id = response.data.id;
+        const data = response.data;
+        if(response.data === 'user not found')
             toast.error("user does not exist")
+   
         else{
-            navigate(`/profile/${searchTermValue}`, { state: { user: response.data } }); // Pass user data as state
-            ClosePop(false);
-            toast.success("user found")
+            // getuserid(id, searchTermValue);
+            // debugger;
+            const response = await axios.get(process.env.REACT_APP_backURL+'/profile/id/'+ id, { withCredentials: true })
+            .then(()=>{
+                navigate(`/profile/${searchTermValue}`, { state: { user: data} }); // Pass user data as state
+                ClosePop(false);
+                toast.success("user found")
+            }).catch((e)=>{
+                if (e.response.status == 403)
+                    toast.error("user is blocked")
+                else
+                    toast.error("user not found")
+            })
         }
       }
   };

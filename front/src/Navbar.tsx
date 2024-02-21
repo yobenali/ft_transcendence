@@ -75,13 +75,13 @@ const Navbar = () => {
         req.then((responce)=>{
             if (responce.status===200){
                 localStorage.setItem('Logged', 'false')
-                localStorage.setItem('show', 'true')
+                localStorage.setItem('2facheck', 'false')
                 window.location.reload()
             }
         }).catch((err)=>{
             if (err.code === "ERR_BAD_REQUEST"){
                 localStorage.setItem('Logged', 'false')
-                localStorage.setItem('show', 'true')
+                localStorage.setItem('2facheck', 'false')
                 window.location.reload()
             }
             console.log(err)

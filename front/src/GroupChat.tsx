@@ -115,6 +115,13 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
     // }
     // , [currUser]);
 
+    const el = document.getElementById('chitty');
+    useEffect(() => {
+        if (el) {
+            el.scrollTop = el.scrollHeight;
+        }
+    });
+
     const handleSelectChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         const selectedValue = event.target.value;
         // setSelects(selectedValue);
@@ -208,7 +215,7 @@ const GroupChat = ({selectedGroup, setMsg ,messages, newMsg, setNewMsg, sendMess
                 )}
                 {/* <p>wwswgrs</p> */}
                 {!Banned && (
-                  <div className="G_Msgs">
+                  <div className="G_Msgs" id="chitty">
                     {filteredMessages && Array.isArray(filteredMessages) && filteredMessages.map((value, index) => (
                       <div className={'G_bubbleContainer' + (currUser?.id == value.sendID ? ' right' : ' left')} key={index}>
                         <div className={'G_bubble' + (currUser?.id == value.sendID ? ' rightBubble' : ' leftBubble')}>

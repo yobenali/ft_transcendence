@@ -8,7 +8,7 @@ const History = ({ user }) => {
   useEffect(() => {
     const fetchGameHistory = async () => {
       try {
-        const response = await axios.get(`http://localhost:3003/game/history/${user.id}`);
+        const response = await axios.get(`http://10.14.57.132:3003/game/history/${user.id}`);
         console.log("the history", response.data);
         setGameHistory(response.data);
       } catch (error) {
