@@ -44,6 +44,10 @@ h2 {
   color: inherit;
 }
 
+.board {
+  color: inherit;
+}
+
 .friends-list {
   list-style: none;
   padding: 0;

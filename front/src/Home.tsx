@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import './Home.css'
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faGamepad } from '@fortawesome/free-solid-svg-icons'
+import { faGamepad, faTableTennisPaddleBall, faTrophy } from '@fortawesome/free-solid-svg-icons'
 import FirstPop from "./Popup/firstLoginPop";
 import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
@@ -174,13 +174,14 @@ function Home(): JSX.Element {
                         <span>{friend.login} </span>
                         <span>({friend.name})</span>
                         <span className="fStat">Status: {friend.status && friend.status.userState}</span>
-
                     </li>
                     ))}
                 </ul>
             </Link>
             </div>
-            <div className="profile"> </div>
+            <div className="profile">
+                <h2 className="board">Leaderboard <FontAwesomeIcon icon={faTrophy} />:</h2>
+            </div>
             <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
 
             {showPopup && isFirstLogin && <FirstPop close={closePopup} isFirstlog={isFirstLogin}/>}

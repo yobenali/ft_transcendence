@@ -140,10 +140,14 @@ const Profile: React.FC<Props> = ({ user }) => {
   const checkFriendReqStatus = async () => {
     try {
       const baseURL = process.env.REACT_APP_backURL;
-      const response = await axios.get(`${baseURL}/friend/isPendingReq/${incomingUser?.id}`, {
+      await axios.get(`${baseURL}/friend/isPendingReq/${incomingUser?.id}`, {
         withCredentials: true
-      });
-      setFriendRequestSent(true);
+      }).then((response) => {
+        if (response.data)
+          setFriendRequestSent(true);
+        else
+          setFriendRequestSent(false);
+      })
     } catch (error) {
       console.log("Error checking friend request status:", error);
     }
