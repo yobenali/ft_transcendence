@@ -9,12 +9,17 @@ export class UserService{
         private configService: ConfigService){}
 
 async logout(user: number){
+    const userCheck = await this.prisma.user.findFirst({
+        where:{
+            id: user
+        }
+    })
     await this.prisma.user.updateMany({
       where: {
         id: user,
     },data:{
         rt: null,
-        userState: 'DISCONNECTED'
+        userState: 'DISCONNECTED',
     }
 })
 }

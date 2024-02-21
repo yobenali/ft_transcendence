@@ -159,7 +159,7 @@ function Home(): JSX.Element {
         <div className="parent">
         {/* <button onClick={()=>{setShowNotifs(true)}}>See notifs</button> */}
             <div className="home">
-        <button className="gameBtn" onClick={handleJoinQ}><FontAwesomeIcon icon={faGamepad}/>Play</button>    
+            <button className="gameBtn" onClick={handleJoinQ}><FontAwesomeIcon icon={faGamepad}/>Play</button>    
             </div>
             <div className="friends">
             <Link to="/chat" className="chatlink"> 

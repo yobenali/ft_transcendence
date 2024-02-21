@@ -46,8 +46,8 @@ export class AuthController {
     // {
     //   res.redirect('https://10.14.2.1:3000/2fa')
     //   console.log('double auth is on')
-    // }
-    res.redirect(this.configServ.get<string>("frontURL") +"/home");
+    // }else
+      res.redirect(this.configServ.get<string>("frontURL") +"/home");
 
   }
     
@@ -64,5 +64,5 @@ export class AuthController {
       return {status: 200, msg: 'User Logged'}
     }
   }
-  
+
 }

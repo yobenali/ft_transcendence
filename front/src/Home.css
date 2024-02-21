@@ -190,8 +190,8 @@ h2 {
   position: fixed;
   bottom: 10px; 
   left: 50%;
-  transform: translateX(-50%);
-  background-color: #0d1b4280;
+  transform: translate(-50%, -50%);
+  background-color: #88888880;
   border: none;
   color: rgba(255, 255, 255, 0.411);
   padding: 12px 62px;
@@ -217,11 +217,19 @@ h2 {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   border-radius: 20px;
+  background-image: url('./assets/Components.png');
+  background-position: 50%;
+  background-size: 100%;
+  /* background-repeat: no-repeat; */
+  /* backdrop-filter: blur(5px); */
+  /* background-repeat: no-repeat; */
+  /* background-size: 100%; */
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
 }
+
 .anno { 
   background-color: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(5px);
@@ -236,11 +244,13 @@ h2 {
   content: "";
   position: absolute;
   z-index: -1;
+  /* bottom: 0; */
   filter: grayscale(100%);
   opacity: 0.6;
   background-image: url('./assets/home/Todo playing pong.png');
   background-repeat: no-repeat;
-  width: 50%;
+  /* background-color: #0d1b42; */
+  width: 100%;
 }
 
 .home::after {
