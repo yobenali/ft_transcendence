@@ -3,8 +3,9 @@ import React, { useEffect, useRef, useState } from "react"
 import { io, Socket } from 'socket.io-client';
 import './Game.css';
 import { Customs } from "./GameCustoms";
-import img from '../src/assets/home/Friends.png'
+import img from '../src/assets/Game Frame.png'
 import { User } from "./Chat";
+import { hrtime } from "process";
 
 interface socketRsp {
     Player1Y: number
@@ -111,6 +112,7 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   const [ballColor, setBallColor] = useState<string>()
   const [P1paddleColor, setP1paddleColor] = useState<string>()
   const [P2paddleColor, setP2paddleColor] = useState<string>()
+  const [map, setMap] = useState<string>()
   const [width, setWidth] = useState<number>()
   const [height, setHeight] = useState<number>()
   const [ballX, setBallX] = useState<number>(obj.ballX)
@@ -128,10 +130,14 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
   // })
 
   const drawMap = (context:CanvasRenderingContext2D) => {
-    // const img = document.getElementById('IMAGE') as HTMLImageElement;
-    // context.drawImage(img , 0, 0, width+30, height+20);
-    context.fillStyle = '#000000'
-    context.fillRect(0, 0, width, height)
+    if (map == "space"){
+
+      const img = document.getElementById('IMAGE') as HTMLImageElement;
+      context.drawImage(img , -10, -10, width+30, height+30);
+    }else{
+      context.fillStyle = '#000000'
+      context.fillRect(0, 0, width, height)
+    }
     context.fillStyle = '#FFFFFF'
     context.fillRect(5, 5, width-10, 10)
     context.fillRect(5, height-15,width-10, 10)
@@ -195,11 +201,11 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
       }
         
     const handlePress = (e: KeyboardEvent) =>{
-        if (e.key == "w" ){
+        if (e.key == "w" && player1Y -100*(height/720) > 40){
           socket.emit('UpdatePlayersY', 'moveUp')
 
           }
-          else if (e.key == 's'){  
+          else if (e.key == 's' && player1Y+100*(height/720) < 680){  
             // setPlayer1Y((player1Y)=> player1Y+10)
             socket.emit('UpdatePlayersY', 'moveDown')
       }
@@ -217,6 +223,7 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
     setBallColor(customs.ballColor)
     setP1paddleColor(customs.P1PaddleColor)
     setP2paddleColor(customs.P2PaddleColor)
+    setMap(customs.map)
     setGameSockets(obj)
     // if (gameSockets){
       window.addEventListener("keydown", handlePress)

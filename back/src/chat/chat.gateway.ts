@@ -25,7 +25,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
   @WebSocketServer() server: Server
   
   async handleConnection(client: Socket, ...args: any[]) {
-    console.log('====='+client.id)
+    // console.log('====='+client.id)
     if (client.handshake.headers.cookie){
       let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
       this.connected.set(userId, client)

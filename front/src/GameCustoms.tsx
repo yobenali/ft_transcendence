@@ -135,7 +135,7 @@ const handleBallColorChange = (color: string) => {
               <input
                 type="radio"
                 name="ballColor"
-                value="Red"
+                value="red"
                 checked={selectedBallColor === '#FF0000'}
                 onChange={() => handleBallColorChange('#FF0000')}
               />

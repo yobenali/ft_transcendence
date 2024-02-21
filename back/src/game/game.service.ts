@@ -136,6 +136,21 @@ export class GameService {
         return games
     }
     
+    async getLeaderboard(userId:number){
+        const users = await this.prisma.user.findMany({
+            orderBy:{
+                xp: 'desc'
+            },select:{
+                login: true,
+                image:true,
+                name: true,
+                xp: true
+            }
+        })
+        // console.log()
+        return users
+    }
+
     async setInGame(match: Game, stat: boolean){
         await this.prisma.user.update({
             where: {
