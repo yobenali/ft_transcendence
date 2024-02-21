@@ -40,6 +40,16 @@ export class BlockService {
                     }
                 }
             })
+            await this.prisma.friendReq.deleteMany({
+                where:{
+                    OR:[
+                        {receiveID: blckId, sendID:myId},{
+                        receiveID: myId, sendID: blckId
+                        }
+                    ],
+                    status: "ACCEPTED"
+                }
+            })
             await this.prisma.user.update({
               where:{
                 id: blckId

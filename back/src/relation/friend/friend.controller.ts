@@ -67,16 +67,23 @@ import { ChatService } from 'src/chat/chat.service';
   @UseGuards(AtGuard)
   async acceptFriendRequest(@GetUser() me, @Body() body, @Res() res){
     console.log(body.accepted)
-    this.profileService.getThisUserByLogin(body.accepted).then(async(user)=>{
-      console.log(user)
-      const friendReq = await this.friendService.acceptFriendReq(user, me).then().catch((e)=>{
-            // console.log(e)
-            res.status(404).json('apaaah',e.message)
-          }).then(()=>res.status(200).json("Success"))
-        }).catch((e)=>{
-          if (e)
-          res.status(404).json("not Found")
-    })
+    try{
+      const user = await this.profileService.getThisUserByLogin(body.accepted)
+      const req = await this.friendService.acceptFriendReq(user, me)
+      res.status(200).json("Success")
+    }catch(e){
+      res.status(404).json(e.message)
+    }
+    // this.profileService.getThisUserByLogin(body.accepted).then(async(user)=>{
+    //   console.log(user)
+    //   const friendReq = await this.friendService.acceptFriendReq(user, me).then().catch((e)=>{
+    //         // console.log(e)
+    //         res.status(404).json('apaaah',e.message)
+    //       }).then(()=>res.status(200).json("Success"))
+    //     }).catch((e)=>{
+    //       if (e)
+    //       res.status(404).json("not Found")
+    // })
   }
 
   @Post('refuse')

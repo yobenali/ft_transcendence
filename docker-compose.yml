@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  postgresql-db:
+    image: postgres:13
+    ports:
+      - 5432:5432
+    env_file:
+      - ./back/.env
+    # volumes:
+    #   - postgres-data:/var/lib/postgresql/data
+    networks:
+      - spaceNetwork
+  back:
+    container_name: back
+    build: 
+      context: ./back
+    ports:
+      - 3003:3003
+      # - 5555:5555
+    restart: always
+    depends_on:
+      - postgresql-db
+    env_file:
+      - ./back/.env
+    networks:
+      - spaceNetwork
+    # volumes:
+    #   - serverV:/app
+  front:
+    container_name: front
+    build:
+      context: ./front
+    ports:
+      - 3000:3000
+    # volumes:
+    #   - clientV:/app
+    depends_on:
+      - back
+    networks:
+      - spaceNetwork
+
+volumes:
+  postgres-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./back/Data
+  clientV:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./front/
+  serverV:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./back/
+
+networks:
+  spaceNetwork:
+    driver: bridge

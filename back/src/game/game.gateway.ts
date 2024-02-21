@@ -374,10 +374,10 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
       if (client.handshake.headers.cookie){
         let userID = this.chat.getUserFromSocket(client.handshake.headers.cookie)
         let match: Game= this.getMatch(+userID)
-        // console.log("=",this.getMatch(+userID), typeof userID, userID)
+        console.log("====>readyforGame received",body)
         if (match.P1ID == userID){
           if(this.customs.get(match.matchId) !== undefined){
-            // console.log("==2st P1")
+            console.log("==2st P1")
             let tmp = this.customs.get(match.matchId)
             tmp.P1BallColor = body.ballColor
             tmp.P1PaddleColor = body.paddleColor
@@ -385,7 +385,7 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
             this.customs.delete(match.matchId)
             this.customs.set(match.matchId, tmp)
           }else{
-            // console.log("==1st P1")
+            console.log("==1st P1")
             let data : Customs={
               matchId: match.matchId,
               P1BallColor: body.ballColor,
@@ -417,7 +417,7 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
         }
         
         let customs = this.customs.get(match.matchId)
-        // console.log("///half way////")
+        console.log("customs====>",customs)
         // this.customs.forEach((value, key)=>{
         //   console.log('key: ', key, 'value :',value)
         // })
@@ -426,15 +426,15 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
             // match
             let P1sock
             let P2sock
-            // console.log('ur customs: '+customs.P1BallColor+' '+customs.P2BallColor)
             this.connected.forEach((value, key)=>{
               if (key == match.P1ID)
-                P1sock = value
-              else if (key == match.P2ID)
-                P2sock = value
-              // console.log("==> key : ", key,' value : ',value.id)
-            })
-            // console.log('p1 sock:', P1sock.id, 'p2 sock:', P2sock.id)
+              P1sock = value
+            else if (key == match.P2ID)
+            P2sock = value
+          // console.log("==> key : ", key,' value : ',value.id)
+        })
+        // console.log('p1 sock:', P1sock.id, 'p2 sock:', P2sock.id)
+        console.log('ur customs: '+customs.P1PaddleColor+' '+customs.P2PaddleColor)
             this.server.to(P1sock.id)
             .emit('getCustoms',
                    {'ballColor': customs.P1BallColor,
@@ -466,7 +466,7 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
     if (cookie){
       let userId = this.chat.getUserFromSocket(cookie)
       let Game : Game = this.getMatch(userId)
-      if (Game === undefined || Game.P1ID === undefined || Game.P2ID === undefined)
+      if (Game == undefined || Game.P1ID == undefined || Game.P2ID == undefined)
       return
       // console.log('game instance in getTime:', Game.P1ID, typeof Game.P1ID, Game.P2ID, typeof Game.P2ID)
       let p1sock

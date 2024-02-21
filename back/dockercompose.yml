@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  postgresql-db:
+    image: postgres:13
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_NAME: ${POSTGRES_NAME}
+    networks:
+      - ft_transcendence
+networks:
+  ft_transcendence:
+
+  # docker-compose --env-file .env  up -d postgresql-db
+  # npm rebuild argon2 --build-from-source
