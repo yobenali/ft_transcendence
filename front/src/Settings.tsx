@@ -95,10 +95,9 @@ const Settings = () => {
 
   const handleNameUpdate = async () => {
     if (newUserName.trim() !== '') {
-      if (newUserName.length >= 5 && /^[a-zA-Z]+$/.test(newUserName) && !/\s/.test(newUserName)) { // Check if the newUserName meets the criteria
+      if (newUserName.length >= 5 && /^[a-zA-Z]+$/.test(newUserName) && !/\s/.test(newUserName)) {
         try {
           const response = await axios.post(process.env.REACT_APP_backURL+'/user/modify_name', { data: newUserName }, { withCredentials: true });
-          console.log(response);
           if (response.data === 'Username already exists') {
             toast.error('Username already exists');
           } else {
