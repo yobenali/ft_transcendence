@@ -94,32 +94,46 @@ const Settings = () => {
   };
 
   const handleNameUpdate = async () => {
-    if (newUserName.trim() !== '') { // Check if the trimmed newUserName is not empty
-      if (!/\s/.test(newUserName)) { // Check if the newUserName contains any white spaces
+    if (newUserName.trim() !== '') {
+      if (newUserName.length >= 5 && /^[a-zA-Z]+$/.test(newUserName) && !/\s/.test(newUserName)) {
         try {
           const response = await axios.post(process.env.REACT_APP_backURL+'/user/modify_name', { data: newUserName }, { withCredentials: true });
-          console.log(response);
-          toast.success('Name updated successfully');
-          setNewUserName('');
-          setIsUsernameValid(true);
-          fetchUser();
+          if (response.data === 'Username already exists') {
+            toast.error('Username already exists');
+          } else {
+            toast.success('Name updated successfully');
+            setNewUserName('');
+            setIsUsernameValid(true);
+            fetchUser();
+          }
         } catch (error) {
           console.error(error);
           setIsUsernameValid(false);
         }
       } else {
-        toast.error('Username cannot contain white spaces');
+        toast.error('Username should contain only characters, have a length of at least 5 characters, and should not contain white spaces');
       }
     } else {
       toast.error('Username cannot be empty');
     }
   };
   
+  
+  
   const handleImage = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files){
       let data = new FormData()
       data.append('photo', e.target.files[0], e.target.files[0].name)
-      setAvatar(data);
+      if(e.target.files[0].size > 10000000){
+        toast.error("Image size should be less than 10MB");
+        return;}
+      else if (e.target.files[0].type !== "image/jpeg" && e.target.files[0].type !== "image/png") {
+        toast.error("Image should be in .jpeg or .png format");
+        return;
+      }
+      else
+        setAvatar(data);
+
     }
   };
 
@@ -189,10 +203,11 @@ const Settings = () => {
       />
       <button className='nickname' onClick={handleNameUpdate}>Validate</button>
       <div className="change-img"/>
-      <h2>Choose your own unique profile image and make your Profile with a new look!</h2>
-      <input id="imageInput" className='upimg' type="file" accept="image/*" onChange={handleImage} />
-      <button className='userimg' onClick={handleImageUpdate}>Upload</button>
-    </div>
+        <h2 className='Afont'>Change your Avatar</h2>
+        <h2>Choose your own unique profile image and make your Profile with a new look!</h2>
+        <input id="imageInput" className='upimg' type="file" accept="image/*" onChange={handleImage} />
+        <button className='userimg' onClick={handleImageUpdate}>Upload</button>
+      </div>
   );
 };
 

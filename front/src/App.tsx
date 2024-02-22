@@ -12,6 +12,7 @@ import GameCustoms from './GameCustoms';
 import TWOFAPop from './2fa';
 import { io } from "socket.io-client";
 import axios from 'axios';
+import { Toaster } from 'react-hot-toast';
 
 const socket = io(process.env.REACT_APP_backURL + "/game", { transports: ['websocket'] });
 
@@ -73,6 +74,9 @@ const App: React.FC = () => {
       if (twoFaStatus === true) {
         setIs2fa(true);
       }
+      else 
+        localStorage.setItem('2facheck', 'false');
+        // setIs2faCheck(false);
     } catch (error) {
       console.error("Error checking 2FA status:", error);
     }
@@ -80,23 +84,26 @@ const App: React.FC = () => {
     useEffect(() => {
       setIs2faCheck(localStorage.getItem('2facheck') === 'true' ? true : false);
       console.log('2fa check : ', is2faCheck);
+      console.log('2fa : ', is2fa);
+      console.log('logged : ', isLogged);
+
     },[is2faCheck])
   return (
-    
-    (inGame ? <GameCustoms socket={socket} /> :
-      <Router>
-        <Routes>
-          <Route path="/" element={isLogged ? <Navigate to='/home' replace /> : <Login isLogged={isLogged} setIsLogged={setIsLogged} />} />
-          <Route path="/home" element={!isLogged ? <Navigate to='/' replace /> : (is2fa && !is2faCheck) ? <TWOFAPop close={setIs2fa} /> : <Home />} />
-          <Route path="/chat" element={!isLogged ? <Navigate to='/' replace /> : <Chat />} />
-          <Route path="/game" element={!isLogged ? <Navigate to='/' replace /> : <Game />} />
-          <Route path="/profile/:user" element={!isLogged ? <Navigate to='/' replace /> : <Profile />} />
-          <Route path="/settings" element={!isLogged ? <Navigate to='/' replace /> : <Settings />} />
-          <Route path="/queue" element={isLogged && inGame ? <JoinQ /> : <Navigate to='/home' replace />} />
-        </Routes>
-        {isLogged && <Navbar />}
-      </Router>
-    )
+    (inGame ? <GameCustoms socket={socket} /> : 
+    <Router>
+      <Toaster/>
+      {((isLogged && is2faCheck && is2fa) || (isLogged && !is2faCheck && !is2fa)) && <Navbar />}
+      <Routes>
+        <Route path="/" element={isLogged ? <Navigate to='/home' replace/> : <Login isLogged={isLogged} setIsLogged={setIsLogged} />} />
+        <Route path="/home" element={!isLogged ? <Navigate to='/' replace /> : (is2fa && !is2faCheck) ? <TWOFAPop close={setIs2fa} /> : <Home />} />
+        <Route path="/chat" element={!isLogged ? <Navigate to='/' replace/> : <Chat/>} />
+        <Route path="/game" element={!isLogged ? <Navigate to='/' replace/> : <Game/>} />
+        <Route path="/profile/:user" element={!isLogged ? <Navigate to='/' replace/> : <Profile/>} />
+        <Route path="/settings" element={!isLogged ? <Navigate to='/' replace/> : <Settings/>} />
+        <Route path="/queue" element={isLogged && inGame ? <JoinQ/> : <Navigate to='/home' replace/>} />
+      </Routes>
+    </Router>
+      )
   );
 };
 

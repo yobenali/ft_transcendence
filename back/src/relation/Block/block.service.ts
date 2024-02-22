@@ -61,19 +61,19 @@ export class BlockService {
                 }
               }
             })
-            await this.prisma.channel.deleteMany({
-                where:{
-                    type: "DUO",
-                    members:{
-                        every:{
-                            id :{
-                                in :[blckId, myId]
-                            }
+            // await this.prisma.channel.deleteMany({
+            //     where:{
+            //         type: "DUO",
+            //         members:{
+            //             every:{
+            //                 id :{
+            //                     in :[blckId, myId]
+            //                 }
 
-                        }
-                    }
-                }
-            })
+            //             }
+            //         }
+            //     }
+            // })
             console.log("####",user)
             return 'blocked'
         }

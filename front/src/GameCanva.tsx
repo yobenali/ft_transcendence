@@ -201,11 +201,11 @@ function Canvas({obj, socket, customs}: {obj: socketRsp, socket: Socket, customs
       }
         
     const handlePress = (e: KeyboardEvent) =>{
-        if (e.key == "w" && player1Y -100*(height/720) > 40){
+        if (e.key == "w"){
           socket.emit('UpdatePlayersY', 'moveUp')
 
           }
-          else if (e.key == 's' && player1Y+100*(height/720) < 680){  
+          else if (e.key == 's'){  
             // setPlayer1Y((player1Y)=> player1Y+10)
             socket.emit('UpdatePlayersY', 'moveDown')
       }

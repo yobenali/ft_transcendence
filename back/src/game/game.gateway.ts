@@ -474,6 +474,43 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
   }
 
   @SubscribeMessage("quitGame")
+  async forceQuitGame(@ConnectedSocket() client: Socket){
+    if (!client.handshake.headers.cookie)
+      return 
+    let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
+    this.Game.forEach((value)=>{
+      if (userId == value.P1ID || userId == value.P2ID){
+        let p1sock
+        let p2sock
+        this.connected.forEach((sock , key)=>{
+          // console.log('key', key, 'socket id:', value.id)
+          if (key == value.P1ID)
+            p1sock = sock.id
+          if (key == value.P2ID)
+            p2sock = sock.id
+        })
+
+        this.server.to([p1sock, p2sock]).emit('isgame', false)
+          //ADD MATCH DATA AND STUFF...
+          if (userId == value.P1ID)
+          {
+            value.P1score = 0
+            value.P2score = 5
+          }else{
+            
+            value.P1score = 5
+            value.P2score = 0
+          }
+          this.gameService.updateMatchData(value)
+          this.customs.delete(value.matchId)
+          this.gameService.setInGame(value, false)
+        this.Game.delete(value)
+      }
+    })
+  }
+
+
+
   async quitGame(@ConnectedSocket() client: Socket){
     if (!client.handshake.headers.cookie)
       return 
@@ -601,14 +638,14 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect{
     })    
     if (match.P1ID !== undefined && match.P2ID!==undefined){
       if (playerSocket.id == p1sock){
-        if (msg === 'moveUp' && match.play1Y-100 > 10)
+        if (msg === 'moveUp' && match.play1Y -100 > 25 )
           match.play1Y -= 10
-        else if (msg === 'moveDown' && match.play1Y+100 < 730)
+        else if (msg === 'moveDown' && match.play1Y +100 < 700)
           match.play1Y += 10
       }else if (playerSocket.id == p2sock){
-        if (msg === 'moveUp' && match.play2Y - 100 > 10)
+        if (msg === 'moveUp' && match.play2Y -100 > 25)
           match.play2Y -= 10
-        else if (msg == 'moveDown' && match.play2Y +100 < 730)
+        else if (msg == 'moveDown' && match.play2Y +100 < 700)
           match.play2Y += 10
       }
     }

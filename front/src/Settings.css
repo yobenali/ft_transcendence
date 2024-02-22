@@ -68,18 +68,19 @@
   margin-left: 2%;
   content: url("./assets/Settings/2FA.png");
   width: 20%;
-  margin-top: 5%;
+  margin-top: 3%;
+}
+
+.Afont{
+  margin-left: 2%;
+  content: url('./assets/Settings/ChangeAVATAR.png');
+  width: 50%;
+
 }
 
 .change-name {
   margin-left: 2%;  
   content: url("./assets/Settings/Change\ User\ Name.png");
-  width: 60%;
-  margin-top: 5%;
-}
-
-.change-background {
-  margin-left: 2%;
   width: 60%;
   margin-top: 5%;
 }

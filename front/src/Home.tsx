@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import './Home.css'
 import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faGamepad } from '@fortawesome/free-solid-svg-icons'
+import { faGamepad, faTableTennisPaddleBall, faTrophy } from '@fortawesome/free-solid-svg-icons'
 import FirstPop from "./Popup/firstLoginPop";
 import { io } from "socket.io-client";
 import JoinQ from "./joinQ";
@@ -161,6 +161,20 @@ function Home(): JSX.Element {
             console.log('in game', e)
         }
     }
+    const [leaderboard, setLeaderboard] = useState([]);
+
+    useEffect(() => {
+        const fetchLeaderboard = async () => {
+          try {
+            const response = await axios.get(process.env.REACT_APP_backURL+'/game/leaderboard', { withCredentials: true });
+            setLeaderboard(response.data);
+          } catch (error) {
+            console.error('Error fetching leaderboard:', error);
+          }
+        };
+    
+        fetchLeaderboard();
+      }, []);
     
     return (
         <div className="parent">
@@ -178,20 +192,34 @@ function Home(): JSX.Element {
                             <img src={friend.image} alt={friend.name} style={{ width: "50px", borderRadius: "50%" }} />
                             <span className={`status-indicator ${friend.status && friend.status.userState.toLowerCase()}`}></span>
                         </div>
-                        <span>{friend.name} </span>
-                        <span>({friend.login})</span>
+                        <span>{friend.login} </span>
+                        <span>({friend.name})</span>
                         <span className="fStat">Status: {friend.status && friend.status.userState}</span>
-
                     </li>
                     ))}
                 </ul>
             </Link>
             </div>
-            <div className="profile"> </div>
-            <div className="anno"><h1>Hated is Here YAAAAAAAAAAAAAY !!!!!!!</h1></div>
-            {/* {showgamePop && <GamePop gamestats={gamePop} setGamePop={setshowGamePop}/>} */}
+            <div className="leaderb">
+                <h2 className="board">Leaderboard <FontAwesomeIcon icon={faTrophy} />:</h2>
+                <ol className="Nleader">
+                    {leaderboard.map((player, index) => (
+                         <li key={player.id}>
+                         {/* <span>{index + 1}. </span> */}
+                        <img className="Pleader" src={player.image} alt={player.name} style={{width : "50px"}} />
+                        <span>  {player.name}</span>
+                        <span>   XP: {player.xp}</span>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+            <div className="anno" style={{ whiteSpace: 'pre-wrap' }}>
+                <h1>بكسل من المغرب احب نوم في الطابق ٣ في المدرسة&emsp;&emsp;&emsp;انا ريم من الدار البيضاء انا وصديقاتي نحب ريمي&emsp;&emsp;&emsp;اسمي يوسف ابيع نحاس حبال نشر ملابس لاشتري الاعاب&emsp;&emsp;&emsp;انا رياض احب الهاشمية&emsp;&emsp;&emsp;اسمي ريان احب القطط و الجبن</h1>
+            </div>
+
+
             {showPopup && isFirstLogin && <FirstPop close={closePopup} isFirstlog={isFirstLogin}/>}
-            {/* {TwoFapop && <TWOFAPop close={setTwoFAPop} />} */}
+            {/* {TwoFapop && <TWOFAPop ClosePop={setTwoFAPop} />} */}
             {/* {showNotifs && <Notifs setShowNotifs={setShowNotifs} notifs={notifs} notifSocket={notifSock} gameSocket={socket}/> } */}
         </div>
     );

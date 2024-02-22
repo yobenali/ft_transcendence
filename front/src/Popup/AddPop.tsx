@@ -48,7 +48,7 @@ function AddPop ({ ClosePop, SelectedGroup }) {
     return (
         <div>
             <div className="Addbg"> {/* Close popup when clicking outside */}
-            <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} />
+            {/* <Toaster position="top-center" toastOptions={{ style: { zIndex: 9999 } }} /> */}
             <div className="AddContainer">
             <div onClick={() => { ClosePop(false) }}>
                 <i className="fa-regular fa-circle-xmark" style={{ backgroundColor: 'transparent', border: 'none', marginRight:'auto' }}></i>

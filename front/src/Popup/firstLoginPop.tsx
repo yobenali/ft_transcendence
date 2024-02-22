@@ -5,6 +5,7 @@ import React, { ChangeEvent, useEffect, useState, useTransition } from "react";
 import './firstLoginPop.css';
 import exitBtn from '../Buttons/exitBtn.png';
 import User from '../Game'
+import toast from 'react-hot-toast';
 
 interface User {
     id: number,
@@ -103,7 +104,15 @@ function FirstPop({ close, isFirstLogin }: PopupProps){
                 let data = new FormData()
                 data.append('photo', e.target.files[0], e.target.files[0].name)
                 console.log(data);
-                setAvatar(data)
+                if(e.target.files[0].size > 10000000){
+                    toast.error("Image size should be less than 10MB");
+                    return;}
+                  else if (e.target.files[0].type !== "image/jpeg" && e.target.files[0].type !== "image/png") {
+                    toast.error("Image should be in .jpeg or .png format");
+                    return;
+                  }
+                  else
+                    setAvatar(data)
                 console.log(avatar)
                 console.log(User?.image);
             }        }

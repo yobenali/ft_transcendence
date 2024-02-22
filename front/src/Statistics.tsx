@@ -49,7 +49,7 @@ const Statistics = ({ user }) => {
             alt="User"
             style={{ width: "50px", borderRadius: "50px" }}
           />
-          {user ? user.name : ""}
+          {user ? user.login : ""}
         </li>
     <canvas id="winRateChart" width="200" height="200"></canvas>
         <li className="userlist">Matches Played: {match}</li>

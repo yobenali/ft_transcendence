@@ -55,8 +55,16 @@ function ListPop({ ClosePop, SelectedGroup}) {
   const handleGImage = async (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       let data = new FormData();
-      data.append('photo', e.target.files[0], e.target.files[0].name);
-      setImage(data);
+      data.append('photo', e.target.files[0], e.target.files[0].name);    
+      if(e.target.files[0].size > 10000000){
+        toast.error("Image size should be less than 10MB");
+        return;}
+        else if (e.target.files[0].type !== "image/jpeg" && e.target.files[0].type !== "image/png") {
+          toast.error("Image should be in .jpeg or .png format");
+          return;
+        }
+        else
+          setImage(data);
       console.log("=> ",e.target.files[0]);
     }
     if (image) {
@@ -70,6 +78,19 @@ function ListPop({ ClosePop, SelectedGroup}) {
 
   const handleNameUpdate = async () => {
     console.log("groupName : ",groupName);
+    if (groupName.trim() === "") {
+      toast.error("Group name is cannot be empty!");
+      return;
+    }
+    if (groupName.length < 4) {
+      toast.error("Group name is too short!");
+      return;
+    }
+    let strRegex = new RegExp(/^[a-z0-9]+$/i);
+    if (!strRegex.test(groupName)) {
+      toast.error("Group name should contain only letters and numbers!");
+      return;
+    }
     if (groupName) {
       axios.post(process.env.REACT_APP_backURL+'/chat/change_grpname', {room:SelectedGroup.id, newName:groupName}, {withCredentials:true}).then((rsp) => {
         console.log("Current status : ",rsp);
