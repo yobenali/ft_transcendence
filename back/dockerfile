@@ -6,20 +6,6 @@ COPY . .
 RUN npm install
 RUN npm install argon2
 
-ENV jwtPWD=lmodpas
-ENV POSTGRES_USER="xAn4ss"
-ENV POSTGRES_PASSWORD="1234"
-ENV POSTGRES_NAME="mydb"
-ENV DATABASE_URL="postgresql://xAn4ss:1234@10.14.57.132:5432/mydb?schema=public"
-ENV backURL="http://10.14.57.132:3003"
-ENV frontURL="http://10.14.57.132:3000"
-ENV callbackURL="http://10.14.57.132:3003/auth/42/callback"
-ENV clientID="u-s4t2ud-4d200b1517048fecc777655aa50ced0d27260dd98dca7141804cd1ff52e6b4e6"
-ENV clientSecret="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"
-ENV jwtPWD="lmodpas"
-
-
-
 EXPOSE 3003
 
 ENTRYPOINT ["sh", "entry.sh"]

@@ -11,6 +11,7 @@ export class GameService {
     constructor(private prisma: PrismaService){}
 
     async updateMatchData(match: Game){
+        await new Promise(resolve =>setTimeout(resolve, 100))
         const grp = await this.prisma.match.findFirst({
             where:{
                 P1ID: +match.P1ID,

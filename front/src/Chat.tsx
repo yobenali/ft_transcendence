@@ -14,6 +14,7 @@ import ListBlock from './Popup/ListBlock';
 import ChatPlaceHolder from './ChatPlaceHolder';
 import './Chat.css'
 import { SocketAddress } from 'net';
+import { measureMemory } from 'vm';
 
 
 const socket = io(process.env.REACT_APP_backURL, {
@@ -51,7 +52,7 @@ const Chat = () => {
     const [groups, setGroups] = useState<Group | null>(null);
     // const [activeGroup, setActiveGroup] = useState<string | null>(null);
     const [SelectedUser, setSelectedUser] = useState<User | null>(null);
-    const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+    const [selectedGroup, setSelectedGroup] = useState<Group | null>(null);
     const [users, setUser] = useState<User[] | null >([]);
     
     const[JoinBool, setJoinBool] = useState(false);
@@ -73,13 +74,13 @@ const Chat = () => {
     const handleFriendClick = (user: User) => {
       setSelectedUser(user);
       setSelectedGroup(null)
-      // console.log("this is the user id in ChatTsx", SelectedUser);
+      console.log("this is the user id in ChatTsx", SelectedUser);
 
     };
     const handleGroupClick = (group: Group) => {
       setSelectedGroup(group);
       setSelectedUser(null);
-      // console.log("this is the group id in ChatTsx", selectedGroup);
+      console.log("this is the group id in ChatTsx", selectedGroup);
     };
 
     const ListFriends = () => {
@@ -99,6 +100,7 @@ const Chat = () => {
           console.error("Error fetching groups:", error);
         });
     };
+
   const joinGroup = () =>{
       socket.emit('join_group')
     }
@@ -106,32 +108,52 @@ const Chat = () => {
       ListFriends();
       ListGroups();
     }, [JoinBool,CreateBool, BlockBool, selectedGroup]);
+ 
     
     useEffect(() => {
       // if (SelectedUser){
-      //   axios.get("http://192.168.8.130:3003/chat/" + SelectedUser?.channelID  , { withCredentials: true })
-      //   .then((response) => {
-      //     setMsg(response.data);
-      //   })
-      // }
-      // else if (selectedGroup){
-      //   axios.get("http://192.168.8.1300:3003/chat/" + selectedGroup?.id, { withCredentials: true })
-      //   .then((response) => {
-      //     setMsg(response.data);
-      //   })
-      // }
-      socket.on('message', (message:Msg) => {
-        // console.log('messages :', messages);
-        // console.log('message : ', message );
-          setMsg((prevMessages) => [...prevMessages, message]);
-    // sendMessage();
-        // fetch();
-        console.log('new message');
-        return () => {
-          socket.removeAllListeners('message');
-        }
-    });
-}, []);
+        //   axios.get("http://192.168.8.130:3003/chat/" + SelectedUser?.channelID  , { withCredentials: true })
+        //   .then((response) => {
+          //     setMsg(response.data);
+          //   })
+          // }
+          socket.on('message', (message:Msg) => {
+            let room:string|undefined
+            if (selectedGroup && !SelectedUser)
+              room = selectedGroup?.id
+            else if (!selectedGroup && SelectedUser)
+              room = SelectedUser?.channelID
+            
+          // selectedGroup ? room = selectedGroup.channelID: room = SelectedUser?.channelID
+            // console.log('message 454454545: ', message );
+            // if (message.roomName == SelectedUser?.channelID && message.roomName != selectedGroup?.id 
+            //   || message.roomName != SelectedUser?.channelID && message.roomName == selectedGroup?.id){
+              
+            //     }
+            console.log(room, '==========>>>>>>>>>>', message.roomName);
+            if (room === message.roomName){
+              setMsg((prevMessages) => [...prevMessages, message]);
+              console.log('new message');
+            }
+            
+            
+            // sendMessage();
+            // fetch();
+          });
+          // else if (selectedGroup){
+            //   axios.get("http://192.168.8.1300:3003/chat/" + selectedGroup?.id, { withCredentials: true })
+            //   .then((response) => {
+              //     setMsg(response.data);
+              //   })
+              // }
+              console.log('selectedGrp on socket erijgeeairg:', selectedGroup?.id);
+              console.log('selectedUsr on socket erijgeeairg:', SelectedUser?.channelID);
+              return () => {
+                socket.removeAllListeners('message');
+              }
+
+
+});
 
   
   //TODO:Instead of using Name, let's use login for optimal resizability.

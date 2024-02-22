@@ -198,6 +198,18 @@ export class FriendService {
                 }
             ]}
         })
+        await this.prisma.channel.deleteMany({
+            where:{
+                type: "DUO",
+                members:{
+                    every:{
+                     id: {
+                        in: [friend.id, me.id]
+                     }
+                    }
+                }
+            }
+        })
             
     }
     async isFriendReqPending(meID: number, userID:number){

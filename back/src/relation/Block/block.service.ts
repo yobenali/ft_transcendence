@@ -60,7 +60,20 @@ export class BlockService {
                     disconnect: [{id: myId}]
                 }
               }
-        })
+            })
+            await this.prisma.channel.deleteMany({
+                where:{
+                    type: "DUO",
+                    members:{
+                        every:{
+                            id :{
+                                in :[blckId, myId]
+                            }
+
+                        }
+                    }
+                }
+            })
             console.log("####",user)
             return 'blocked'
         }

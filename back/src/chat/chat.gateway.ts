@@ -1,6 +1,6 @@
 import {  UseGuards, Req } from '@nestjs/common';
 import { Request } from "express";
-import { ConnectedSocket, MessageBody, OnGatewayConnection, OnGatewayDisconnect, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
+import { ConnectedSocket, MessageBody, OnGatewayConnection, OnGatewayDisconnect, OnGatewayInit, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
 import { AtGuard } from 'src/auth/guards/at.guard';
 import { GetUser } from 'src/user/user.decorator';
@@ -25,18 +25,21 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
   @WebSocketServer() server: Server
   
   async handleConnection(client: Socket, ...args: any[]) {
-    // console.log('====='+client.id)
+    console.log('chat socket ====='+client.id)
     if (client.handshake.headers.cookie){
       let userId = this.chat.getUserFromSocket(client.handshake.headers.cookie)
       this.connected.set(userId, client)
 
       const channels = await this.chat.getChannels(userId)
+      console.log(userId,"has those channels ",channels)
+
       channels.forEach((channel)=>{
-        // console.log(channel.id,'===')
         // console.log(this.connected.get(userId).rooms.has(channel.id))
-        if(!this.connected.get(userId).rooms.has(channel.id))
+        if(!this.connected.get(userId).rooms.has(channel.id)){
+
+          console.log("??????",this.connected.get(userId).rooms.has(channel.id))
           this.connected.get(userId).join(channel.id)
-        // console.log(this.connected.get(userId).rooms.has(channel.id))
+        }
       })
     }
 
@@ -76,14 +79,14 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect{
 
   @SubscribeMessage('message')
   async handleMessage(@ConnectedSocket() socket: Socket, @MessageBody() msg){
-    console.log('=>', msg)
     const user = this.chat.getUserFromSocket(socket.handshake.headers.cookie)
-    console.log('=>', user)
+    console.log('the user is =>', user)
+    console.log('msg object =>', msg)
         //POST MSG
+        console.log('=>obj', { sendID: user ,msg: msg.msg, roomName: msg.roomName})
     await this.chat.createMsg(msg.roomName, user, msg.msg)
     this.server.to(msg.roomName).emit('message', { sendID: user ,msg: msg.msg, roomName: msg.roomName})
-    console.log('=>room', msg.roomName)
-    console.log('=>obj', { sendID: user ,msg: msg.msg, roomName: msg.roomName})
+    // console.log('=>room', msg.roomName)
     //TODO should create a socket room == channelID right after choosin user to have a conv with
       // then send msg to ckjsdgfgsdfglient socket through room(channelID)
   }

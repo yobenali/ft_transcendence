@@ -8,6 +8,7 @@ import JoinPOP from './Popup/JoinPop';
 import { Context } from './Chat';
 import axios from 'axios';
 import { setgroups } from 'process';
+import { group } from 'console';
 
 interface User {
   id: number;

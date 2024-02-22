@@ -119,7 +119,7 @@ export class ChatService {
         })
         
         const msgs = msg.map((value)=>{
-            console.log(value)
+            // console.log(value)
             return { sendID: value.authorID,
                 roomName: value.room,
                 msg: value.content
